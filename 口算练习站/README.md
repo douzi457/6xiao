@@ -20,7 +20,7 @@ AIGC:
 - **板块化脚本**：每类练习对应独立 JS 模块（如 `count-quiz.js` 数数、`shape-quiz.js` 数图形、`poem-quiz.js` + `poems-data.js` 古诗词、`english-quiz.js` 英语、`stroke-quiz.js` + `stroke-data.js` 笔顺、`quiz-v2.js` / `quiz-v3.js` 答题框架）。
 - **数据与题库**：`chinese-data.js`、`english-data.js`? 以 `*-data.js` 形式提供题库，`premium*.js` 为进阶/增强模块。
 - **站点工具函数**：`common.js`、`api-module.js` / `api拓展-data.js` 提供公共交互与数据接口层。
-- **配套物料**：`xiaochengxu.jpg`、`xiaochengxu2.jpg`（小程序二维码）、`zanshang.png`（赞赏码），页面提供"微信小程序"按钮与收藏功能。
+- **配套物料**：小程序码与赞赏码图片已于 2026-12-09 取消，入口改为文字指引（微信搜索「小知便民工具」）。
 
 ## 目录结构要点
 

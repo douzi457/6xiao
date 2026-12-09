@@ -850,7 +850,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
                 <span class="feature-tag">学习报告</span>
               </div>
             </div>
-            <button class="btn-qrcode" onclick="showMiniProgram()">查看小程序码</button>
+            <button class="btn-qrcode" onclick="showMiniProgram()">打开小程序</button>
           </div>
         </div>
         <p class="slogan">让每个孩子爱上学习 🌟</p>
@@ -880,16 +880,9 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
     <span class="modal-close" onclick="closeMiniProgram()">&times;</span>
     <h3>微信小程序版</h3>
     <div class="mini-programs">
-      <div class="mini-program-item" onclick="showToast('已保存图片')">
-        <img src="xiaochengxu.jpg" alt="口算练习小程序">
-        <span>口算练习</span>
-      </div>
-      <div class="mini-program-item" onclick="showToast('已保存图片')">
-        <img src="xiaochengxu2.jpg" alt="小学数学练习">
-        <span>小学数学</span>
-      </div>
+      <p class="mini-text">打开微信，搜索「小知便民工具」小程序即可使用</p>
     </div>
-    <p class="mini-hint">长按图片保存，微信扫一扫即可使用</p>
+    <p class="mini-hint">口算练习、小学数学、错题本都在里面</p>
   </div>
 </div>
 
@@ -1816,37 +1809,6 @@ function createWatermarkSVG(text) {
   </svg>`;
 }
 
-// ============================================================
-//  支持弹窗
-// ============================================================
-function showSupportModal() {
-  let el = document.getElementById('pw-support-modal');
-  if (el) { el.remove(); }
-  el = document.createElement('div');
-  el.id = 'pw-support-modal';
-  el.className = 'pw-modal-overlay';
-  el.innerHTML = `
-    <div class="pw-modal">
-      <button class="pw-modal-close" onclick="this.parentElement.parentElement.remove()">✕</button>
-      <div class="pw-modal-icon">💖</div>
-      <div class="pw-modal-title">感谢支持</div>
-      <div class="pw-modal-body">
-        <p>小学数学练习站完全免费<br>无广告 · 不收一分钱</p>
-        <p style="color:#888;font-size:13px;margin:12px 0">如果这个工具帮到了您<br>可以扫下面的码请我喝杯咖啡 ☕</p>
-        <div class="pw-zanshang">
-          <img src="zanshang.png" alt="赞赏码" />
-        </div>
-        <p class="pw-zanshang-tip">打开微信扫一扫即可</p>
-        <div class="pw-divider"></div>
-        <p class="pw-hint">感谢您让这个项目继续下去 ❤️</p>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(el);
-  el.addEventListener('click', function(e) {
-    if (e.target === el) el.remove();
-  });
-}
 
 function applyWatermark() {
   const input = document.getElementById('pw-watermark-input');

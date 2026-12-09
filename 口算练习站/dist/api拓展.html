@@ -1528,21 +1528,8 @@ select:focus, input:focus {
   margin: 8px 0;
 }
 
-.pw-zanshang {
-  margin: 24px 0;
-}
 
-.pw-zanshang img {
-  width: 200px;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(178,59,27,0.15);
-}
 
-.pw-zanshang-tip {
-  font-size: 12px;
-  color: #8a7d75;
-  margin-top: 8px;
-}
 
 .pw-divider {
   height: 1px;
@@ -1574,22 +1561,8 @@ select:focus, input:focus {
   margin: 8px 0;
 }
 
-.pw-zanshang {
-  margin: 20px 0;
-}
 
-.pw-zanshang img {
-  width: 220px;
-  border-radius: 16px;
-  box-shadow: 0 8px 24px rgba(178,59,27,0.2);
-}
 
-.pw-zanshang-tip {
-  margin-top: 12px;
-  font-size: 13px;
-  color: #b23b1b;
-  font-weight: 500;
-}
 
 .pw-divider {
   height: 1px;
@@ -1633,7 +1606,6 @@ select:focus, input:focus {
     </div>
   <div class="sidebar-bottom">
     <button class="btn-gen" onclick="generate()">⚡ 生成题目</button>
-    <button class="btn-support" onclick="showSupportModal()" style="margin-top:8px;width:100%">❤️ 支持我们</button>
   </div>
   </div>
   </div>
@@ -2638,37 +2610,6 @@ function createWatermarkSVG(text) {
   </svg>`;
 }
 
-// ============================================================
-//  支持弹窗
-// ============================================================
-function showSupportModal() {
-  let el = document.getElementById('pw-support-modal');
-  if (el) { el.remove(); }
-  el = document.createElement('div');
-  el.id = 'pw-support-modal';
-  el.className = 'pw-modal-overlay';
-  el.innerHTML = `
-    <div class="pw-modal">
-      <button class="pw-modal-close" onclick="this.parentElement.parentElement.remove()">✕</button>
-      <div class="pw-modal-icon">💖</div>
-      <div class="pw-modal-title">感谢支持</div>
-      <div class="pw-modal-body">
-        <p>小学数学练习站完全免费<br>无广告 · 不收一分钱</p>
-        <p style="color:#888;font-size:13px;margin:12px 0">如果这个工具帮到了您<br>可以扫下面的码请我喝杯咖啡 ☕</p>
-        <div class="pw-zanshang">
-          <img src="zanshang.png" alt="赞赏码" />
-        </div>
-        <p class="pw-zanshang-tip">打开微信扫一扫即可</p>
-        <div class="pw-divider"></div>
-        <p class="pw-hint">感谢您让这个项目继续下去 ❤️</p>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(el);
-  el.addEventListener('click', function(e) {
-    if (e.target === el) el.remove();
-  });
-}
 
 function applyWatermark() {
   const input = document.getElementById('pw-watermark-input');

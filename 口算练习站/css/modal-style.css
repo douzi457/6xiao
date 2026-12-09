@@ -74,22 +74,8 @@
   margin: 8px 0;
 }
 
-.pw-zanshang {
-  margin: 20px 0;
-}
 
-.pw-zanshang img {
-  width: 220px;
-  border-radius: 16px;
-  box-shadow: 0 8px 24px rgba(178,59,27,0.2);
-}
 
-.pw-zanshang-tip {
-  margin-top: 12px;
-  font-size: 13px;
-  color: #b23b1b;
-  font-weight: 500;
-}
 
 .pw-divider {
   height: 1px;

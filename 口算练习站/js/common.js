@@ -921,37 +921,6 @@ function createWatermarkSVG(text) {
   </svg>`;
 }
 
-// ============================================================
-//  支持弹窗
-// ============================================================
-function showSupportModal() {
-  let el = document.getElementById('pw-support-modal');
-  if (el) { el.remove(); }
-  el = document.createElement('div');
-  el.id = 'pw-support-modal';
-  el.className = 'pw-modal-overlay';
-  el.innerHTML = `
-    <div class="pw-modal">
-      <button class="pw-modal-close" onclick="this.parentElement.parentElement.remove()">✕</button>
-      <div class="pw-modal-icon">💖</div>
-      <div class="pw-modal-title">感谢支持</div>
-      <div class="pw-modal-body">
-        <p>小学数学练习站完全免费<br>无广告 · 不收一分钱</p>
-        <p style="color:#888;font-size:13px;margin:12px 0">如果这个工具帮到了您<br>可以扫下面的码请我喝杯咖啡 ☕</p>
-        <div class="pw-zanshang">
-          <img src="zanshang.png" alt="赞赏码" />
-        </div>
-        <p class="pw-zanshang-tip">打开微信扫一扫即可</p>
-        <div class="pw-divider"></div>
-        <p class="pw-hint">感谢您让这个项目继续下去 ❤️</p>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(el);
-  el.addEventListener('click', function(e) {
-    if (e.target === el) el.remove();
-  });
-}
 
 function applyWatermark() {
   const input = document.getElementById('pw-watermark-input');
