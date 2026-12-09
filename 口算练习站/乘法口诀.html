@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>乘法口诀专项练习</title>
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/common.css">
+
+<!-- 赞赏区块样式 -->
+
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <span class="m-title">乘法口诀专项</span>
+  <a class="m-home" href="index.html">首页</a>
+</div>
+<div class="sidebar-overlay"></div>
+<div class="sidebar">
+  <div class="sidebar-scroll">
+    <a class="nav-back" href="index.html"><span class="arrow">←</span> 返回工具箱</a>
+    <h1>乘法口诀专项</h1>
+    <p class="subtitle">九九乘法表 · 背诵 + 抽测</p>
+
+    <div class="sgroup">
+      <label>练习模式</label>
+      <select id="mode" onchange="onModeChange()">
+        <option value="sequential">顺序背诵（2~9 按行轮流）</option>
+        <option value="random" selected>随机抽测（混合出题）</option>
+      </select>
+    </div>
+
+    <div class="row2">
+      <div class="sgroup">
+        <label>每天题数</label>
+        <input type="number" id="perDay" value="20" min="1" max="100">
+      </div>
+      <div class="sgroup">
+        <label>练习天数</label>
+        <input type="number" id="days" value="30" min="1" max="200">
+      </div>
+    </div>
+
+    <div class="sgroup">
+      <label><input type="checkbox" id="showTable" checked style="width:15px;height:15px;vertical-align:middle;margin-right:5px;accent-color:var(--accent);cursor:pointer">附带九九乘法表（第 1 页）</label>
+      <p class="hint">打印一张完整的乘法表，可贴墙或夹在课本里随时查</p>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sub-label">排版输出</div>
+
+    <div class="sgroup">
+      <label>每页天数</label>
+      <input type="number" id="perPageDays" value="3" min="1" max="10">
+    </div>
+
+    <div class="sgroup">
+      <label>字号</label>
+      <select id="fontSize">
+        <option value="13pt">小（13pt）</option>
+        <option value="15pt" selected>中（15pt）</option>
+        <option value="18pt">大（18pt）</option>
+      </select>
+    </div>
+
+    <div class="sgroup">
+      <label>信息栏</label>
+      <div class="checks">
+        <label><input type="checkbox" id="infoClass"> 班级</label>
+        <label><input type="checkbox" id="infoName"> 姓名</label>
+        <label><input type="checkbox" id="infoDate" checked> 日期</label>
+        <label><input type="checkbox" id="infoTime" checked> 用时</label>
+        <label><input type="checkbox" id="infoScore" checked> 得分</label>
+      </div>
+    </div>
+
+    <div class="sgroup">
+      <label><input type="checkbox" id="showAnswer" style="width:15px;height:15px;vertical-align:middle;margin-right:5px;accent-color:var(--accent);cursor:pointer">附答案（单独几页）</label>
+    </div>
+
+    <div class="sidebar-bottom">
+      <button class="btn-gen" onclick="generate()">⚡ 生成题目</button>
+      <button class="btn-support" onclick="showSupportModal()" style="margin-top:8px;width:100%">❤️ 支持我们</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="toolbar">
+    <span class="info" id="previewInfo">设置完成后点击「生成题目」</span>
+    <button class="btn-print" onclick="window.print()">🖨 打印 / 导出PDF</button>
+  </div>
+  <div class="preview-wrap">
+    <div id="worksheet">
+      <div class="empty-state">
+        <h2>选择口诀行，点击生成</h2>
+        <p>顺序背诵：按行练习 · 随机抽测：混合出题</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+  <script>
+
+const TOOL_FIELDS = ['mode','perDay','days','perPageDays','fontSize',
+  'infoClass','infoName','infoDate','infoTime','infoScore','showAnswer','showTable'];
+
+function onModeChange() { saveSettingsTool('mulTool', TOOL_FIELDS); }
+
+function genMulProblem(a, b, miss) {
+  if (miss && Math.random() < 0.3) {
+    if (Math.random() < 0.5) return {expr: `${a} × ___ = ${a*b}`, ans: b};
+    return {expr: `___ × ${b} = ${a*b}`, ans: a};
+  }
+  return {expr: `${a} × ${b} = ___`, ans: a*b};
+}
+
+function generateDayProblems(dayIdx, cfg) {
+  const probs = [];
+  const seen = new Set();
+  if (cfg.mode === 'sequential') {
+    const row = cfg.mulRow;
+    if (row === 'all') {
+      // Cycle through rows 2-9 across days
+      const rows = [2,3,4,5,6,7,8,9];
+      const currentRow = rows[dayIdx % rows.length];
+      for (let b = 1; b <= 9; b++) probs.push(genMulProblem(currentRow, b, false));
+      // If not enough, repeat with different rows
+      while (probs.length < cfg.perDay) {
+        const r = pick(rows);
+        const b = ri(1, 9);
+        const p = genMulProblem(r, b, true);
+        if (!seen.has(p.expr)) { seen.add(p.expr); probs.push(p); }
+      }
+    } else {
+      const r = parseInt(row);
+      for (let b = 1; b <= 9; b++) probs.push(genMulProblem(r, b, false));
+      while (probs.length < cfg.perDay) {
+        const b = ri(1, 9);
+        const p = genMulProblem(r, b, true);
+        if (!seen.has(p.expr)) { seen.add(p.expr); probs.push(p); }
+      }
+    }
+  } else {
+    // Random mode
+    const rows = cfg.mulRow === 'all' ? [2,3,4,5,6,7,8,9] : [parseInt(cfg.mulRow)];
+    for (let i = 0; i < cfg.perDay; i++) {
+      let p, tries = 0;
+      do {
+        const a = pick(rows), b = ri(1, 9);
+        p = genMulProblem(a, b, Math.random() < 0.2);
+        tries++;
+      } while (seen.has(p.expr) && tries < 50);
+      seen.add(p.expr);
+      probs.push(p);
+    }
+  }
+  return shuffle(probs).slice(0, cfg.perDay);
+}
+
+
+
+// 九九乘法表：完整 9×9 表格，独立第一页
+function renderMulTable() {
+  let h = '<div class="sheet"><div class="page-head"><div><span class="title">九九乘法表</span><span class="sub">可贴墙背诵 · 横看竖看都是乘法口诀</span></div><span class="pgnum">附表</span></div>';
+  h += '<div class="mul-table-wrap"><table class="mul-table"><thead><tr><th>×</th>';
+  for (let c = 1; c <= 9; c++) h += `<th>${c}</th>`;
+  h += '</tr></thead><tbody>';
+  for (let r = 2; r <= 9; r++) {
+    h += `<tr><th>${r}</th>`;
+    for (let c = 1; c <= 9; c++) {
+      h += `<td>${r}×${c}=${r*c}</td>`;
+    }
+    h += '</tr>';
+  }
+  h += '</tbody></table></div></div>';
+  return h;
+}
+
+function generate() {
+  const cfg = {
+    mode: document.getElementById('mode').value,
+    mulRow: 'all',
+    perDay: parseInt(document.getElementById('perDay').value) || 20,
+    days: parseInt(document.getElementById('days').value) || 30,
+    perPageDays: parseInt(document.getElementById('perPageDays').value) || 3,
+    fontSize: document.getElementById('fontSize').value,
+    infoClass: document.getElementById('infoClass').checked,
+    infoName: document.getElementById('infoName').checked,
+    infoDate: document.getElementById('infoDate').checked,
+    infoTime: document.getElementById('infoTime').checked,
+    infoScore: document.getElementById('infoScore').checked,
+    showAnswer: document.getElementById('showAnswer').checked,
+    showTable: document.getElementById('showTable').checked,
+  };
+  const rowLabel = '2~9口诀';
+  const modeLabel = cfg.mode === 'sequential' ? '顺序背诵' : '随机抽测';
+
+  const allDays = [];
+  for (let d = 0; d < cfg.days; d++) allDays.push(generateDayProblems(d, cfg));
+  const totalProbs = allDays.reduce((s,d)=>s+d.length, 0);
+  const cols = cfg.perPageDays >= 4 ? 5 : 4;
+  const fs = cfg.fontSize || '15pt';
+
+  let html = '', probCounter = 0;
+  // 九九乘法表（可选，独立第一页）
+  if (cfg.showTable) {
+    html += renderMulTable();
+  }
+  const dpp = cfg.perPageDays;
+  const totalSheets = Math.ceil(allDays.length / dpp);
+  for (let s = 0; s < totalSheets; s++) {
+    const start = s * dpp, end = Math.min(start + dpp, allDays.length);
+    html += `<div class="sheet" style="--cols:${cols};font-size:${fs}">`;
+    html += `<div class="page-head"><div><span class="title">乘法口诀练习</span><span class="sub">${modeLabel} · ${rowLabel} · ${cfg.days}天 · 每天${cfg.perDay}题</span></div><span class="pgnum">第 ${s+1} / ${totalSheets} 页</span></div>`;
+    html += '<div class="days">';
+    for (let d = start; d < end; d++) {
+      const probs = allDays[d];
+      let meta = '';
+      if (cfg.infoClass) meta += '班级<span class="fill"></span>';
+      if (cfg.infoName) meta += '姓名<span class="fill"></span>';
+      if (cfg.infoDate) meta += '日期<span class="fill"></span>';
+      if (cfg.infoTime) meta += '用时<span class="fill"></span>分';
+      if (cfg.infoScore) meta += `正确<span class="fill"></span>/${probs.length}`;
+      if (!meta) meta = '&nbsp;';
+      let inner = probs.map((p,i) => `<div class="problem"><span class="expr">${p.expr}</span></div>`).join('');
+      html += `<div class="day"><div class="day-head"><span class="day-tag">第 ${d+1} 天</span><span class="day-meta">${meta}</span></div><div class="problems">${inner}</div></div>`;
+    }
+    html += '</div>' + '</div>';
+  }
+
+  if (cfg.showAnswer) {
+    const perSheet = 12;
+    const sheets = Math.ceil(allDays.length / perSheet);
+    for (let s = 0; s < sheets; s++) {
+      const start = s * perSheet, end = Math.min(start + perSheet, allDays.length);
+      html += `<div class="sheet" style="font-size:11pt">`;
+      html += `<div class="page-head"><div><span class="title">答案</span><span class="sub">乘法口诀 · ${rowLabel}</span></div><span class="pgnum">答案 ${s+1}/${sheets}</span></div>`;
+      html += '<div class="days">';
+      for (let d = start; d < end; d++) {
+        const probs = allDays[d];
+        let items = probs.map((p,i) => `<span class="ans-item"><span class="ai-n">${i+1}.</span><span class="ai-v">${p.ans}</span></span>`).join('');
+        html += `<div class="ans-block"><div class="ans-day">第${d+1}天</div><div class="ans-grid">${items}</div></div>`;
+      }
+      html += '</div></div>';
+    }
+  }
+
+  document.getElementById('worksheet').innerHTML = html;
+  document.getElementById('previewInfo').innerHTML = `<b>乘法口诀</b> · ${modeLabel} · ${rowLabel} · 共 <b>${totalProbs}</b> 题 · 约 <b>${totalSheets}</b> 页${cfg.showAnswer ? '（含答案页）' : ''}`;
+  saveSettingsTool('mulTool', TOOL_FIELDS);
+}
+
+function init() {
+  loadSettingsTool('mulTool', TOOL_FIELDS);
+  generate();
+}
+
+init();
+  </script>
+
+</body>
+</html>

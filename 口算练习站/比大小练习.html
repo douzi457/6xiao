@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>比大小练习 · 小学练习</title>
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/common.css">
+
+<!-- 赞赏区块样式 -->
+
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <span class="m-title">比大小练习</span>
+  <a class="m-home" href="index.html">首页</a>
+</div>
+<div class="sidebar-overlay"></div>
+<div class="sidebar">
+  <div class="sidebar-scroll">
+    <a class="nav-back" href="index.html"><span class="arrow">←</span> 返回工具箱</a>
+    <h1>比大小练习</h1>
+    <p class="subtitle">填 &gt; &lt; = · 按年级出题</p>
+
+    <div class="sgroup">
+      <label>年级</label>
+      <select id="grade" onchange="onGradeChange()">
+        <option value="1">一年级（100以内）</option>
+        <option value="2" selected>二年级（100以内+乘法）</option>
+        <option value="3">三年级（万以内+算式）</option>
+        <option value="4">四年级（大数+算式）</option>
+        <option value="5">五年级（小数+分数）</option>
+        <option value="6">六年级（分数+小数）</option>
+      </select>
+      <p class="hint" id="gradeHint">数字比大小 + 乘法算式比大小</p>
+    </div>
+
+    <div class="sgroup">
+      <label>比较类型（可多选）</label>
+      <div class="checks">
+        <label><input type="checkbox" id="typeNum" checked> 数字比大小</label>
+        <label><input type="checkbox" id="typeExpr"> 算式比大小</label>
+        <label><input type="checkbox" id="typeMul"> 乘法比大小</label>
+        <label><input type="checkbox" id="typeFrac"> 分数比大小</label>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="sgroup">
+        <label>每天题数</label>
+        <input type="number" id="perDay" value="20" min="1" max="100">
+      </div>
+      <div class="sgroup">
+        <label>练习天数</label>
+        <input type="number" id="days" value="30" min="1" max="200">
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sub-label">排版输出</div>
+
+    <div class="sgroup">
+      <label>每页天数</label>
+      <input type="number" id="perPageDays" value="3" min="1" max="10">
+    </div>
+
+    <div class="sgroup">
+      <label>字号</label>
+      <select id="fontSize">
+        <option value="13pt">小（13pt）</option>
+        <option value="15pt" selected>中（15pt）</option>
+        <option value="18pt">大（18pt）</option>
+      </select>
+    </div>
+
+    <div class="sgroup">
+      <label>信息栏</label>
+      <div class="checks">
+        <label><input type="checkbox" id="infoClass"> 班级</label>
+        <label><input type="checkbox" id="infoName"> 姓名</label>
+        <label><input type="checkbox" id="infoDate" checked> 日期</label>
+        <label><input type="checkbox" id="infoTime" checked> 用时</label>
+        <label><input type="checkbox" id="infoScore" checked> 得分</label>
+      </div>
+    </div>
+
+    <div class="sgroup">
+      <label><input type="checkbox" id="showAnswer" style="width:15px;height:15px;vertical-align:middle;margin-right:5px;accent-color:var(--accent);cursor:pointer">附答案（单独几页）</label>
+    </div>
+
+    <div class="sidebar-bottom">
+      <button class="btn-gen" onclick="generate()">⚡ 生成题目</button>
+      <button class="btn-support" onclick="showSupportModal()" style="margin-top:8px;width:100%">❤️ 支持我们</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="toolbar">
+    <span class="info" id="previewInfo">设置完成后点击「生成题目」</span>
+    <button class="btn-print" onclick="window.print()">🖨 打印 / 导出PDF</button>
+  </div>
+  <div class="preview-wrap">
+    <div id="worksheet">
+      <div class="empty-state">
+        <h2>选择年级，点击生成</h2>
+        <p>填 &gt; &lt; = · 数字/算式/分数比大小</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+  <script>
+
+const TOOL_FIELDS = ['grade','perDay','days','perPageDays','fontSize',
+  'infoClass','infoName','infoDate','infoTime','infoScore','showAnswer',
+  'typeNum','typeExpr','typeMul','typeFrac'];
+
+const GRADE_CFG = {
+  1: { max: 20, desc: '20以内数字比大小' },
+  2: { max: 100, desc: '100以内数字 + 表内乘法比大小' },
+  3: { max: 10000, desc: '万以内数字 + 算式比大小' },
+  4: { max: 100000, desc: '大数 + 算式比大小' },
+  5: { max: 100, desc: '小数 + 分数比大小' },
+  6: { max: 100, desc: '分数 + 小数 + 百分数比大小' },
+};
+
+function onGradeChange() {
+  const g = parseInt(document.getElementById('grade').value);
+  (document.getElementById('gradeHint')||{}).textContent = GRADE_CFG[g].desc;
+  // Auto-check appropriate types
+  const frac = document.getElementById('typeFrac');
+  const mul = document.getElementById('typeMul');
+  const expr = document.getElementById('typeExpr');
+  if (g <= 1) { frac.checked = false; mul.checked = false; expr.checked = false; }
+  if (g >= 2) mul.checked = true;
+  if (g >= 3) expr.checked = true;
+  if (g >= 5) frac.checked = true;
+  saveSettingsTool('cmpTool', TOOL_FIELDS);
+}
+
+function genCompareProblem(grade) {
+  const cfg = GRADE_CFG[grade];
+  const types = [];
+  if (document.getElementById('typeNum').checked) types.push('num');
+  if (document.getElementById('typeExpr').checked && grade >= 3) types.push('expr');
+  if (document.getElementById('typeMul').checked && grade >= 2) types.push('mul');
+  if (document.getElementById('typeFrac').checked && grade >= 5) types.push('frac');
+  if (types.length === 0) types.push('num');
+  const type = pick(types);
+
+  if (type === 'num') {
+    let a, b;
+    if (grade <= 2) { a = ri(0, cfg.max); b = ri(0, cfg.max); }
+    else if (grade <= 4) { a = ri(100, cfg.max); b = ri(100, cfg.max); }
+    else { a = (ri(0, cfg.max*10)/10).toFixed(1); b = (ri(0, cfg.max*10)/10).toFixed(1); }
+    const ans = parseFloat(a) > parseFloat(b) ? '>' : parseFloat(a) < parseFloat(b) ? '<' : '=';
+    return { expr: `${a} ○ ${b}`, ans };
+  }
+  if (type === 'mul') {
+    const a1 = ri(2,9), b1 = ri(2,9), a2 = ri(2,9), b2 = ri(2,9);
+    const r1 = a1*b1, r2 = a2*b2;
+    const ans = r1 > r2 ? '>' : r1 < r2 ? '<' : '=';
+    return { expr: `${a1}×${b1} ○ ${a2}×${b2}`, ans };
+  }
+  if (type === 'expr') {
+    let a1, b1, a2, b2;
+    if (grade <= 3) { a1=ri(10,99); b1=ri(10,99); a2=ri(10,99); b2=ri(10,99); }
+    else { a1=ri(100,999); b1=ri(100,999); a2=ri(100,999); b2=ri(100,999); }
+    const ops = ['+','-'];
+    const o1 = pick(ops), o2 = pick(ops);
+    const r1 = o1==='+' ? a1+b1 : a1-b1;
+    const r2 = o2==='+' ? a2+b2 : a2-b2;
+    const ans = r1 > r2 ? '>' : r1 < r2 ? '<' : '=';
+    return { expr: `${a1}${o1}${b1} ○ ${a2}${o2}${b2}`, ans };
+  }
+  if (type === 'frac') {
+    const d1 = ri(2,9), n1 = ri(1, d1-1);
+    const d2 = ri(2,9), n2 = ri(1, d2-1);
+    const v1 = n1/d1, v2 = n2/d2;
+    const ans = v1 > v2 ? '>' : v1 < v2 ? '<' : '=';
+    return { expr: `${fracHTML(n1,d1)} ○ ${fracHTML(n2,d2)}`, ans };
+  }
+  return { expr: '1 ○ 1', ans: '=' };
+}
+
+
+
+function generate() {
+  const grade = parseInt(document.getElementById('grade').value);
+  const cfg = {
+    grade, perDay: parseInt(document.getElementById('perDay').value) || 20,
+    days: parseInt(document.getElementById('days').value) || 30,
+    perPageDays: parseInt(document.getElementById('perPageDays').value) || 3,
+    fontSize: document.getElementById('fontSize').value,    infoClass: document.getElementById('infoClass').checked,
+    infoName: document.getElementById('infoName').checked,
+    infoDate: document.getElementById('infoDate').checked,
+    infoTime: document.getElementById('infoTime').checked,
+    infoScore: document.getElementById('infoScore').checked,
+    showAnswer: document.getElementById('showAnswer').checked,
+  };
+  const gradeLabel = GRADE_NAMES[grade-1] + '年级';
+
+  const allDays = [];
+  for (let d = 0; d < cfg.days; d++) {
+    const probs = [];
+    const seen = new Set();
+    for (let i = 0; i < cfg.perDay; i++) {
+      let p, tries = 0;
+      do { p = genCompareProblem(grade); tries++; } while (seen.has(p.expr) && tries < 50);
+      seen.add(p.expr);
+      probs.push(p);
+    }
+    allDays.push(probs);
+  }
+  const totalProbs = allDays.reduce((s,d)=>s+d.length, 0);
+  const cols = cfg.perPageDays >= 4 ? 5 : 4;
+  const fs = cfg.fontSize || '15pt';
+
+  let html = '';
+  const dpp = cfg.perPageDays;
+  const totalSheets = Math.ceil(allDays.length / dpp);
+  for (let s = 0; s < totalSheets; s++) {
+    const start = s * dpp, end = Math.min(start + dpp, allDays.length);
+    html += `<div class="sheet" style="--cols:${cols};font-size:${fs}">`;
+    html += `<div class="page-head"><div><span class="title">比大小练习</span><span class="sub">${gradeLabel} · ${cfg.days}天 · 每天${cfg.perDay}题</span></div><span class="pgnum">第 ${s+1} / ${totalSheets} 页</span></div>`;
+    html += '<div class="days">';
+    for (let d = start; d < end; d++) {
+      const probs = allDays[d];
+      let meta = '';      if (cfg.infoClass) meta += '班级<span class="fill"></span>';
+
+      if (cfg.infoName) meta += '姓名<span class="fill"></span>';
+      if (cfg.infoDate) meta += '日期<span class="fill"></span>';
+      if (cfg.infoTime) meta += '用时<span class="fill"></span>分';
+      if (cfg.infoScore) meta += `正确<span class="fill"></span>/${probs.length}`;
+      if (!meta) meta = '&nbsp;';
+      // 使用圆圈占位符，替换后不显示原始○字符
+      let inner = probs.map(p => `<div class="problem"><span class="expr">${p.expr.replace('○', '<span class="circle"></span>')}</span></div>`).join('');
+      html += `<div class="day"><div class="day-head"><span class="day-tag">第 ${d+1} 天</span><span class="day-meta">${meta}</span></div><div class="problems">${inner}</div></div>`;
+    }
+    html += '</div>' + '</div>';
+  }
+
+  if (cfg.showAnswer) {
+    const perSheet = 12;
+    const sheets = Math.ceil(allDays.length / perSheet);
+    for (let s = 0; s < sheets; s++) {
+      const start = s * perSheet, end = Math.min(start + perSheet, allDays.length);
+      html += `<div class="sheet" style="font-size:11pt">`;
+      html += `<div class="page-head"><div><span class="title">答案</span><span class="sub">比大小 · ${gradeLabel}</span></div><span class="pgnum">答案 ${s+1}/${sheets}</span></div>`;
+      html += '<div class="days">';
+      for (let d = start; d < end; d++) {
+        const probs = allDays[d];
+        let items = probs.map((p,i) => `<span class="ans-item"><span class="ai-n">${i+1}.</span><span class="ai-v">${p.ans}</span></span>`).join('');
+        html += `<div class="ans-block"><div class="ans-day">第${d+1}天</div><div class="ans-grid">${items}</div></div>`;
+      }
+      html += '</div></div>';
+    }
+  }
+
+  document.getElementById('worksheet').innerHTML = html;
+  document.getElementById('previewInfo').innerHTML = `<b>比大小</b> · ${gradeLabel} · 共 <b>${totalProbs}</b> 题 · 约 <b>${totalSheets}</b> 页${cfg.showAnswer ? '（含答案页）' : ''}`;
+  saveSettingsTool('cmpTool', TOOL_FIELDS);
+}
+
+function init() {
+  loadSettingsTool('cmpTool', TOOL_FIELDS);
+  onGradeChange();
+  generate();
+}
+
+init();
+  </script>
+
+</body>
+</html>

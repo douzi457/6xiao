@@ -1,0 +1,98 @@
+/* 赞赏弹窗样式 */
+.pw-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.pw-modal {
+  background: white;
+  border-radius: 24px;
+  max-width: 400px;
+  width: 100%;
+  padding: 32px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.pw-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #f2efe7;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  color: #6f6a61;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.pw-modal-close:hover {
+  background: #eae6dc;
+  color: #17150f;
+}
+
+.pw-modal-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #b23b1b;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.pw-modal-body {
+  text-align: center;
+}
+
+.pw-modal-body p {
+  color: #6f6a61;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+.pw-zanshang {
+  margin: 20px 0;
+}
+
+.pw-zanshang img {
+  width: 220px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(178,59,27,0.2);
+}
+
+.pw-zanshang-tip {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #b23b1b;
+  font-weight: 500;
+}
+
+.pw-divider {
+  height: 1px;
+  background: #eae6dc;
+  margin: 16px 0;
+}

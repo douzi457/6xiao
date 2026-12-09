@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>汉字笔画练习 · 选择题</title>
+<style>:root {
+  --bg: #f0f1f4;
+  --panel: #ffffff;
+  --border: #e2e4ea;
+  --border-strong: #c8ccd4;
+  --text: #1f2329;
+  --text-mid: #4b5563;
+  --text-muted: #8b90a0;
+  --accent: #e85d04;
+  --accent-hover: #d44f03;
+  --accent-light: #fff4e6;
+  --radius: 8px;
+  --radius-sm: 5px;
+  --poem-green: #52c41a;
+  --poem-red: #ff4d4f;
+  --poem-accent: #e85d04;
+}
+html, body { height: 100%; }
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  overflow: hidden;
+}
+button { font-family: inherit; cursor: pointer; }
+input, select { font-family: inherit; }
+
+/* ============ NAV BACK ============ */
+.nav-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-bottom: 10px;
+  transition: color 0.15s;
+}
+.nav-back:hover { color: var(--accent); }
+.nav-back .arrow { font-size: 14px; }
+
+/* ============ MOBILE TOGGLE ============ */
+.mobile-bar { display: none; }
+
+/* ============ SETTINGS PANEL ============ */
+.sidebar {
+  width: 320px;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.sidebar-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px 20px 8px;
+}
+.sidebar-bottom {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  background: #fafbfc;
+}
+.sidebar h1 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+.sidebar .subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  margin-bottom: 22px;
+}
+.sgroup { margin-bottom: 16px; }
+.sgroup > label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 7px;
+}
+.sgroup .hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+select {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  background: #fff;
+  color: var(--text);
+  transition: border-color 0.15s;
+}
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(232,93,4,0.12);
+}
+
+.btn-gen {
+  width: 100%;
+  padding: 13px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: background 0.15s, transform 0.1s;
+}
+.btn-gen:hover { background: var(--accent-hover); }
+.btn-gen:active { transform: scale(0.98); }
+
+.divider { height: 1px; background: var(--border); margin: 18px 0; }
+
+/* ============ PREVIEW AREA ============ */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+.toolbar-v2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 24px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.quiz-progress-bar {
+  height: 8px;
+  background: linear-gradient(90deg, var(--border) 0%, var(--border-strong) 100%);
+  border-radius: 4px;
+  overflow: hidden;
+  flex: 1;
+  margin: 0 14px;
+}
+.quiz-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent) 0%, #ff8c42 100%);
+  border-radius: 4px;
+  transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.quiz-timer-bar {
+  height: 8px;
+  background: linear-gradient(90deg, #ff6b6b 0%, #ffd93d 50%, #6bcf7f 100%);
+  border-radius: 4px;
+  overflow: hidden;
+  width: 120px;
+}
+.quiz-timer-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6bcf7f 0%, #ffd93d 50%, #ff6b6b 100%);
+  border-radius: 4px;
+  transition: width 1s linear;
+}
+.quiz-timer-fill.warn { background: #ffd93d; }
+.quiz-timer-fill.danger { background: #ff6b6b; }
+
+.preview-wrap {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  position: relative;
+}
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-muted);
+}
+.empty-state h2 { font-size: 18px; margin-bottom: 8px; color: var(--text-mid); }
+
+/* ============ 汉字笔画练习专属 ============ */
+.stroke-quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--qcols, 3), 1fr);
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.stroke-q-row {
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+.stroke-q-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--border-strong);
+  transition: background 0.3s;
+}
+.stroke-q-row:hover:not(.correct):not(.wrong) {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(232,93,4,0.15);
+}
+.stroke-q-row::before:hover { background: var(--accent); }
+
+.stroke-q-row.correct {
+  background: linear-gradient(135deg, #f6ffed 0%, #d9f7be 100%);
+  border-color: var(--poem-green);
+  animation: correctBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.stroke-q-row.correct::before { background: var(--poem-green); }
+
+.stroke-q-row.wrong {
+  background: linear-gradient(135deg, #fff1f0 0%, #ffccc7 100%);
+  border-color: var(--poem-red);
+  animation: wrongShake 0.5s ease;
+}
+.stroke-q-row.wrong::before { background: var(--poem-red); }
+
+@keyframes correctBounce {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.05) rotate(-1deg); }
+  50% { transform: scale(0.98) rotate(1deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px) rotate(-1deg); }
+  40% { transform: translateX(6px) rotate(1deg); }
+  60% { transform: translateX(-4px) rotate(-0.5deg); }
+  80% { transform: translateX(4px) rotate(0.5deg); }
+}
+
+.stroke-q-num {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 700;
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  background: var(--bg);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+.stroke-q-char {
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+  margin: 8px 0;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.05);
+}
+.stroke-q-question {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.stroke-choice-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+}
+.stroke-choice-btn {
+  padding: 10px 12px;
+  border: 2px solid var(--border-strong);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.stroke-choice-btn:hover:not(.disabled) {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  transform: scale(1.05);
+}
+.stroke-choice-btn.correct {
+  border-color: var(--poem-green);
+  background: #f6ffed;
+  color: var(--poem-green);
+}
+.stroke-choice-btn.wrong {
+  border-color: var(--poem-red);
+  background: #fff1f0;
+  color: var(--poem-red);
+  text-decoration: line-through;
+}
+.stroke-choice-btn.disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.stroke-choice-btn.disabled:hover {
+  transform: none;
+}
+
+.stroke-q-result {
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 20px;
+  text-align: center;
+}
+.stroke-result-correct { color: var(--poem-green); }
+.stroke-result-wrong { color: var(--poem-red); }
+
+/* 结果页 */
+.stroke-result-container {
+  max-width: 600px;
+  margin: 0 auto;
+  animation: fadeInUp 0.6s ease;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.stroke-result-header {
+  background: linear-gradient(135deg, #fff 0%, var(--accent-light) 100%);
+  border-radius: 20px;
+  padding: 48px 36px;
+  border: 2px solid var(--border);
+  box-shadow: 0 8px 32px rgba(232,93,4,0.12);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.stroke-result-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--accent), #ff8c42, var(--poem-green));
+}
+.stroke-result-score {
+  font-size: 96px;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 4px;
+  letter-spacing: -3px;
+}
+.stroke-result-label {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+.stroke-result-stars {
+  font-size: 40px;
+  margin: 16px 0;
+  letter-spacing: 8px;
+}
+.stroke-result-encouragement {
+  font-size: 18px;
+  color: var(--text-mid);
+  margin-top: 12px;
+  font-weight: 600;
+}
+.stroke-result-stats {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin: 28px 0;
+  padding: 24px;
+  background: #fff;
+  border-radius: 16px;
+  border: 2px solid var(--border);
+}
+.stroke-stat-item { text-align: center; }
+.stroke-stat-num { font-size: 32px; font-weight: 800; line-height: 1; }
+.stroke-stat-num.stroke-stat-green { color: var(--poem-green); }
+.stroke-stat-num.stroke-stat-red { color: var(--poem-red); }
+.stroke-stat-num.stroke-stat-blue { color: var(--accent); }
+.stroke-stat-num.stroke-stat-orange { color: #faad14; }
+.stroke-stat-label { font-size: 12px; color: var(--text-muted); margin-top: 6px; font-weight: 500; }
+.stroke-result-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.stroke-btn-primary {
+  padding: 14px 32px;
+  background: linear-gradient(135deg, var(--accent) 0%, #ff8c42 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 4px 16px rgba(232,93,4,0.3);
+  font-family: inherit;
+}
+.stroke-btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 24px rgba(232,93,4,0.4);
+}
+.stroke-btn-secondary {
+  padding: 14px 28px;
+  background: #fff;
+  border: 2px solid var(--border-strong);
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.stroke-btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+.stroke-wrong-list {
+  max-width: 600px;
+  margin: 24px auto 0;
+  text-align: left;
+  background: #fff;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  padding: 24px;
+}
+.stroke-wrong-list h3 {
+  font-size: 16px;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+.stroke-wrong-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+.stroke-wrong-item:hover { background: var(--accent-light); }
+.stroke-wrong-item:last-child { border-bottom: none; }
+.stroke-wrong-char {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 36px;
+  text-align: center;
+}
+.stroke-wrong-arrow { color: var(--text-muted); }
+.stroke-wrong-correct {
+  color: var(--poem-green);
+  font-weight: 700;
+}
+
+/* 连击toast */
+.combo-toast {
+  position: fixed;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.8);
+  color: #fff;
+  font-size: 24px;
+  font-weight: 800;
+  padding: 12px 32px;
+  border-radius: 50px;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  letter-spacing: 1px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+.combo-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* 移动端 */
+@media (max-width: 768px) {
+  .mobile-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+  }
+  .m-title { font-size: 15px; font-weight: 700; }
+  .m-home { font-size: 13px; color: var(--accent); text-decoration: none; }
+  .menu-btn { background: none; border: none; font-size: 22px; color: var(--text); }
+  .sidebar {
+    position: fixed;
+    left: -320px;
+    top: 0;
+    bottom: 0;
+    z-index: 100;
+    transition: left 0.3s;
+  }
+  .sidebar.open { left: 0; }
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 99;
+    display: none;
+  }
+  .sidebar-overlay.show { display: block; }
+  .stroke-quiz-grid { grid-template-columns: 1fr; padding: 12px; }
+  .stroke-choice-options { grid-template-columns: 1fr 1fr; }
+  .stroke-result-stats { flex-wrap: wrap; gap: 16px; }
+}
+
+/* 打印 */
+@media print {
+  .sidebar, .mobile-bar, .toolbar-v2, .btn-gen { display: none !important; }
+  .main { margin: 0; }
+  .preview-wrap { padding: 0; overflow: visible; }
+  .stroke-q-row { break-inside: avoid; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <span class="m-title">汉字笔画练习</span>
+  <a class="m-home" href="index.html">首页</a>
+</div>
+<div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<div class="sidebar">
+  <div class="sidebar-scroll">
+    <a class="nav-back" href="index.html"><span class="arrow">←</span> 返回工具箱</a>
+    <h1>汉字笔画练习</h1>
+    <p class="subtitle">看汉字 · 选笔画数 · 在线答题</p>
+
+    <div class="sgroup">
+      <label>年级</label>
+      <select id="grade" onchange="onGradeChange()">
+        <option value="1">一年级</option>
+        <option value="2">二年级</option>
+        <option value="3" selected>三年级</option>
+        <option value="4">四年级</option>
+        <option value="5">五年级</option>
+        <option value="6">六年级</option>
+      </select>
+      <p class="hint" id="gradeHint">三年级常用汉字</p>
+    </div>
+
+    <div class="sgroup">
+      <label>题数</label>
+      <select id="count">
+        <option value="5">5 题</option>
+        <option value="10" selected>10 题</option>
+        <option value="15">15 题</option>
+        <option value="20">20 题</option>
+        <option value="30">30 题</option>
+      </select>
+    </div>
+
+    <div class="sgroup">
+      <label>限时</label>
+      <select id="timeLimit">
+        <option value="0">不限时</option>
+        <option value="120">2 分钟</option>
+        <option value="180" selected>3 分钟</option>
+        <option value="300">5 分钟</option>
+        <option value="600">10 分钟</option>
+      </select>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sgroup">
+      <label>提示</label>
+      <p class="hint">点击选项即可答题，答对绿色提示，答错红色提示并显示正确答案</p>
+    </div>
+
+    <div class="sidebar-bottom">
+      <button class="btn-gen" id="startBtn" onclick="startQuiz()">⚡ 开始练习</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="toolbar-v2" id="quizToolbar" style="display:none">
+    <span class="info" id="quizProgress" style="font-variant-numeric:tabular-nums;font-weight:600;min-width:70px">0 / 0</span>
+    <div class="quiz-progress-bar">
+      <div class="quiz-progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+    <div class="quiz-timer-bar">
+      <div class="quiz-timer-fill" id="timerFill" style="width:100%"></div>
+    </div>
+    <span class="info" id="timerText" style="font-variant-numeric:tabular-nums;font-weight:700;min-width:52px;text-align:right;color:var(--accent)">3:00</span>
+    <button class="btn-print" id="submitBtn" onclick="submitQuiz()">✓ 交卷</button>
+  </div>
+  <div class="preview-wrap" id="quizArea">
+    <div class="empty-state">
+      <h2>选择年级，点击「开始练习」</h2>
+      <p>看汉字，选择正确的笔画数</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  通用工具函数
+// ============================================================
+function toggleSidebar() {
+  document.querySelector('.sidebar').classList.toggle('open');
+  document.querySelector('.sidebar-overlay').classList.toggle('show');
+}
+
+function loadSettings(name, fields) {
+  try {
+    const s = localStorage.getItem('settings_' + name);
+    return s ? JSON.parse(s) : {};
+  } catch(e) { return {}; }
+}
+
+function saveSettings(name, fields) {
+  const data = {};
+  fields.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    data[id] = el.type === 'checkbox' ? el.checked : el.value;
+  });
+  localStorage.setItem('settings_' + name, JSON.stringify(data));
+}
+
+function showToast(msg, duration = 2000) {
+  const el = document.createElement('div');
+  el.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1f2329;color:#fff;padding:12px 24px;border-radius:8px;font-size:14px;z-index:9999;animation:pwSlideUp 0.2s ease;box-shadow:0 4px 12px rgba(0,0,0,0.15);';
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.3s'; setTimeout(() => el.remove(), 300); }, duration);
+}
+
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function readCfg() {
+  return {
+    grade: document.getElementById('grade').value,
+    count: document.getElementById('count').value,
+    timeLimit: parseInt(document.getElementById('timeLimit').value),
+  };
+}
+
+function getCols(count) {
+  if (count <= 6) return 2;
+  if (count <= 12) return 3;
+  if (count <= 20) return 4;
+  return 5;
+}
+
+function onGradeChange() {
+  const grade = document.getElementById('grade').value;
+  const hints = {
+    '1': '一年级常用汉字（简单笔画）',
+    '2': '二年级常用汉字',
+    '3': '三年级常用汉字',
+    '4': '四年级常用汉字',
+    '5': '五年级常用汉字',
+    '6': '六年级常用汉字（较难笔画）',
+  };
+  document.getElementById('gradeHint').textContent = hints[grade] || '';
+  saveSettings('strokeQuizTool', TOOL_FIELDS);
+}
+
+// ============================================================
+//  加载保存的设置
+// ============================================================
+(function() {
+  const saved = loadSettings('strokeQuizTool', TOOL_FIELDS);
+  if (saved.grade) document.getElementById('grade').value = saved.grade;
+  if (saved.count) document.getElementById('count').value = saved.count;
+  if (saved.timeLimit) document.getElementById('timeLimit').value = saved.timeLimit;
+  onGradeChange();
+})();
+</script>
+<script src="js/stroke-data.js"></script>
+<script src="js/stroke-quiz.js"></script>
+</body>
+</html>

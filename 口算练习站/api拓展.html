@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API 学习拓展 · 在线查询</title>
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/common.css">
+
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <span class="m-title">API 学习拓展</span>
+  <a class="m-home" href="index.html">首页</a>
+</div>
+<div class="sidebar-overlay"></div>
+<div class="sidebar">
+  <div class="sidebar-scroll">
+    <a class="nav-back" href="index.html"><span class="arrow">←</span> 返回工具箱</a>
+    <h1>API 学习拓展</h1>
+    <p class="subtitle">在线查询 · 扩展学习</p>
+
+    <div class="sgroup">
+      <label>查询类型</label>
+      <div class="api-tabs">
+        <button class="api-tab active" onclick="switchTab('vocab')">📖 英语词汇</button>
+        <button class="api-tab" onclick="switchTab('chengyu')">📝 成语查询</button>
+        <button class="api-tab" onclick="switchTab('poetry')">🎋 诗词查询</button>
+        <button class="api-tab" onclick="switchTab('pinyin')">🔤 拼音查询</button>
+      </div>
+    </div>
+
+    <div class="sgroup">
+      <label>API 状态</label>
+      <div class="promo-preview" id="apiStatus">
+        <div class="api-status"><span class="dot"></span> 英语词汇 API 正常</div>
+        <div class="api-status error"><span class="dot"></span> 成语 API 离线（使用本地数据）</div>
+        <div class="api-status error"><span class="dot"></span> 诗词 API 离线（使用本地数据）</div>
+      </div>
+    </div>
+  <div class="sidebar-bottom">
+    <button class="btn-gen" onclick="generate()">⚡ 生成题目</button>
+    <button class="btn-support" onclick="showSupportModal()" style="margin-top:8px;width:100%">❤️ 支持我们</button>
+  </div>
+  </div>
+  </div>
+
+<div class="main">
+  <div class="toolbar">
+    <span class="info">在线查询 · 扩展学习</span>
+    <button class="btn-print" onclick="window.print()">🖨 打印</button>
+  </div>
+  <div class="preview-wrap">
+    <!-- 英语词汇查询 -->
+    <div class="api-section" id="section-vocab">
+      <h2>📖 英语词汇查询 <span class="badge">在线API</span></h2>
+      <div class="api-card">
+        <h3>查询单词</h3>
+        <div class="api-input-row">
+          <input type="text" id="vocabInput" placeholder="输入英语单词，如: apple" onkeydown="if(event.key==='Enter')queryVocab()">
+          <button class="api-btn" onclick="queryVocab()">查询</button>
+        </div>
+        <div class="api-result" id="vocabResult">输入单词点击查询，将显示音标、释义和例句</div>
+        <div class="api-history" id="vocabHistory" style="display:none">
+          <h4>查询历史</h4>
+          <div id="vocabHistoryList"></div>
+        </div>
+        <div class="api-info">
+          💡 使用 Free Dictionary API，无需注册，无额度限制
+        </div>
+      </div>
+    </div>
+
+    <!-- 成语查询 -->
+    <div class="api-section" id="section-chengyu" style="display:none">
+      <h2>📝 成语查询 <span class="badge">本地数据</span></h2>
+      <div class="api-card">
+        <h3>查询成语</h3>
+        <div class="api-input-row">
+          <input type="text" id="chengyuInput" placeholder="输入成语，如: 守株待兔" onkeydown="if(event.key==='Enter')queryChengyu()">
+          <button class="api-btn" onclick="queryChengyu()">查询</button>
+        </div>
+        <div class="api-result" id="chengyuResult">成语查询使用本地数据，支持离线使用</div>
+        <div class="api-info">
+          💡 当前使用本地成语库，如需在线查询可对接成语API
+        </div>
+      </div>
+    </div>
+
+    <!-- 诗词查询 -->
+    <div class="api-section" id="section-poetry" style="display:none">
+      <h2>🎋 诗词查询 <span class="badge">本地数据</span></h2>
+      <div class="api-card">
+        <h3>查询诗词</h3>
+        <div class="api-input-row">
+          <input type="text" id="poetryInput" placeholder="输入诗词标题或作者，如: 静夜思" onkeydown="if(event.key==='Enter')queryPoetry()">
+          <button class="api-btn" onclick="queryPoetry()">查询</button>
+        </div>
+        <div class="api-result" id="poetryResult">诗词查询使用本地数据，支持离线使用</div>
+        <div class="api-info">
+          💡 当前使用本地诗词库，如需在线查询可对接诗词API
+        </div>
+      </div>
+    </div>
+
+    <!-- 拼音查询 -->
+    <div class="api-section" id="section-pinyin" style="display:none">
+      <h2>🔤 拼音查询 <span class="badge">本地库</span></h2>
+      <div class="api-card">
+        <h3>查询拼音</h3>
+        <div class="api-input-row">
+          <input type="text" id="pinyinInput" placeholder="输入汉字，如: 好好学习" onkeydown="if(event.key==='Enter')queryPinyin()">
+          <button class="api-btn" onclick="queryPinyin()">查询</button>
+        </div>
+        <div class="api-result" id="pinyinResult">拼音查询使用本地库，支持离线使用</div>
+        <div class="api-info">
+          💡 拼音库包含常用汉字，适合小学生学习
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+  <script>
+
+// ===== api-module.js (inlined) =====
+/**
+ * 学习工具 API 模块
+ * 提供在线数据查询，失败时自动降级到本地数据
+ */
+
+// ============================================================
+// 1. 英语词汇 API
+// ============================================================
+const EnglishVocabAPI = {
+  // 基础API地址（免费、无需认证）
+  BASE_URL: 'https://api.dictionaryapi.dev/api/v2/entries/en/',
+  
+  /**
+   * 查询英语单词
+   * @param {string} word - 单词
+   * @returns {Promise<Object|null>} - 返回单词信息或null
+   */
+  async query(word) {
+    try {
+      const response = await fetch(this.BASE_URL + encodeURIComponent(word));
+      if (!response.ok) return null;
+      
+      const data = await response.json();
+      if (!data || data.length === 0) return null;
+      
+      const entry = data[0];
+      return {
+        word: entry.word,
+        phonetic: entry.phonetic || this._getPhonetic(entry.phonetics),
+        audio: this._getAudioUrl(entry.phonetics),
+        meanings: this._extractMeanings(entry.meanings),
+        origin: entry.etymology || null
+      };
+    } catch (e) {
+      console.warn('英语词汇API查询失败:', e.message);
+      return null;
+    }
+  },
+  
+  _getPhonetic(phonetics) {
+    if (!phonetics) return '';
+    const us = phonetics.find(p => p.audio && p.audio.includes('-us.'));
+    const uk = phonetics.find(p => p.audio && p.audio.includes('-uk.'));
+    return us ? us.text : (uk ? uk.text : (phonetics[0]?.text || ''));
+  },
+  
+  _getAudioUrl(phonetics) {
+    if (!phonetics) return '';
+    const us = phonetics.find(p => p.audio && p.audio.includes('-us.'));
+    return us?.audio || '';
+  },
+  
+  _extractMeanings(meanings) {
+    if (!meanings) return [];
+    return meanings.map(m => ({
+      partOfSpeech: m.partOfSpeech,
+      definitions: m.definitions?.slice(0, 3).map(d => ({
+        definition: d.definition,
+        example: d.example || null
+      }))
+    })).filter(m => m.definitions.length > 0);
+  }
+};
+
+// ============================================================
+// 2. 拼音 API（使用本地库，避免网络依赖）
+// ============================================================
+const PinyinAPI = {
+  // 常用汉字拼音映射表（简化版）
+  _pinyinMap: null,
+  
+  async init() {
+    // 尝试加载完整拼音库
+    try {
+      const response = await fetch('https://cdn.jsdelivr.net/npm/pinyin@latest/pinyin.js');
+      if (response.ok) {
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/pinyin@latest/pinyin.js';
+        document.head.appendChild(script);
+      }
+    } catch (e) {
+      console.warn('拼音库加载失败，使用简化版');
+    }
+  },
+  
+  /**
+   * 查询汉字拼音
+   * @param {string} char - 单个汉字
+   * @returns {string} - 拼音
+   */
+  query(char) {
+    // 简化版拼音映射（常用字）
+    const simpleMap = {
+      '一':'yī','二':'èr','三':'sān','四':'sì','五':'wǔ','六':'liù','七':'qī','八':'bā','九':'jiǔ','十':'shí',
+      '春':'chūn','夏':'xià','秋':'qiū','冬':'dōng',
+      '床':'chuáng','前':'qián','光':'guāng','明月':'míng yuè',
+      '疑':'yí','是':'shì','地':'dì','霜':'shuāng',
+      '举':'jǔ','头':'tóu','望':'wàng','低':'dī','思':'sī','故':'gù','乡':'xiāng'
+    };
+    
+    return simpleMap[char] || char;
+  },
+  
+  /**
+   * 查询句子拼音
+   * @param {string} text - 文本
+   * @returns {string} - 拼音
+   */
+  querySentence(text) {
+    return text.split('').map(c => this.query(c)).join(' ');
+  }
+};
+
+// ============================================================
+// 3. 成语查询 API
+// ============================================================
+const ChengyuAPI = {
+  BASE_URL: 'https://api.chengyuapi.com/api/chengyu',
+  
+  /**
+   * 查询成语
+   * @param {string} chengyu - 成语
+   * @returns {Promise<Object|null>}
+   */
+  async query(chengyu) {
+    try {
+      const response = await fetch(`${this.BASE_URL}?name=${encodeURIComponent(chengyu)}`);
+      if (!response.ok) return null;
+      
+      const data = await response.json();
+      if (!data || data.code !== 200) return null;
+      
+      const item = data.data;
+      return {
+        chengyu: item.chengyu,
+        pinyin: item.pinyin,
+        meaning: item.meaning,
+        source: item.source || '',
+        example: item.example || ''
+      };
+    } catch (e) {
+      console.warn('成语API查询失败，使用本地数据');
+      return null;
+    }
+  }
+};
+
+// ============================================================
+// 4. 诗词查询 API
+// ============================================================
+const PoetryAPI = {
+  BASE_URL: 'https://api.shicimingju.com/api',
+  
+  /**
+   * 查询诗词
+   * @param {string} title - 标题
+   * @param {string} author - 作者
+   * @returns {Promise<Object|null>}
+   */
+  async query(title, author) {
+    try {
+      const response = await fetch(`${this.BASE_URL}/poem?title=${encodeURIComponent(title)}&author=${encodeURIComponent(author)}`);
+      if (!response.ok) return null;
+      
+      const data = await response.json();
+      if (!data || data.code !== 200) return null;
+      
+      return data.data;
+    } catch (e) {
+      console.warn('诗词API查询失败，使用本地数据');
+      return null;
+    }
+  },
+  
+  /**
+   * 获取诗词列表
+   * @param {number} page - 页码
+   * @param {number} size - 每页数量
+   * @returns {Promise<Array|null>}
+   */
+  async list(page = 1, size = 20) {
+    try {
+      const response = await fetch(`${this.BASE_URL}/poems?page=${page}&size=${size}`);
+      if (!response.ok) return null;
+      
+      const data = await response.json();
+      if (!data || data.code !== 200) return null;
+      
+      return data.data;
+    } catch (e) {
+      console.warn('诗词列表API查询失败');
+      return null;
+    }
+  }
+};
+
+// ============================================================
+// 5. 综合查询工具
+// ============================================================
+const StudyAPI = {
+  /**
+   * 智能查询（自动降级）
+   * @param {string} type - 类型: 'vocab' | 'pinyin' | 'chengyu' | 'poetry'
+   * @param {string} query - 查询内容
+   * @param {Object} options - 额外参数
+   */
+  async query(type, query, options = {}) {
+    switch(type) {
+      case 'vocab':
+        return await EnglishVocabAPI.query(query);
+      case 'pinyin':
+        return PinyinAPI.query(query);
+      case 'chengyu':
+        // 先尝试API，失败返回null让调用方使用本地数据
+        return await ChengyuAPI.query(query) || { chengyu: query };
+      case 'poetry':
+        // 先尝试API，失败返回null让调用方使用本地数据
+        return await PoetryAPI.query(options.title, options.author) || { title: query };
+      default:
+        return null;
+    }
+  },
+  
+  /**
+   * 批量查询
+   */
+  async batchQuery(type, queries, options = {}) {
+    const results = [];
+    for (const q of queries) {
+      const result = await this.query(type, q, options);
+      results.push({ query: q, result });
+    }
+    return results;
+  }
+};
+
+// 导出
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { EnglishVocabAPI, PinyinAPI, ChengyuAPI, PoetryAPI, StudyAPI };
+}
+
+
+  </script>
+  <script>
+
+const TOOL_FIELDS = ['lastQuery'];
+let queryHistory = { vocab: [], chengyu: [], poetry: [], pinyin: [] };
+
+// 本地数据
+const LOCAL_CHENGYU = {
+  '守株待兔': { pinyin: 'shǒu zhū dài tù', meaning: '比喻死守狭隘经验，不知变通。', source: '韩非子', example: '我们不要守株待兔，要主动寻找机会。' },
+  '亡羊补牢': { pinyin: 'wáng yáng bǔ láo', meaning: '比喻出了问题以后想办法补救。', source: '战国策', example: '虽然失败了，但亡羊补牢为时不晚。' },
+  '画蛇添足': { pinyin: 'huà shé tiān zú', meaning: '比喻做了多余的事，反而不恰当。', source: '战国策', example: '这篇文章已经很好了，不要再画蛇添足。' },
+  '掩耳盗铃': { pinyin: 'yǎn ěr dào líng', meaning: '比喻自己欺骗自己。', source: '吕氏春秋', example: '这样做只是掩耳盗铃，问题依然存在。' },
+  '井底之蛙': { pinyin: 'jǐng dǐ zhī wā', meaning: '比喻见识狭窄的人。', source: '庄子', example: '我们要多读书，不要做井底之蛙。' },
+  '狐假虎威': { pinyin: 'hú jiǎ hǔ wēi', meaning: '比喻倚仗别人的势力欺压人。', source: '战国策', example: '他不过是狐假虎威，真正有能力的是他背后的人。' },
+  '对牛弹琴': { pinyin: 'duì niú tán qín', meaning: '比喻对不懂道理的人讲道理。', source: '庄子', example: '跟他说这些道理，简直是对牛弹琴。' },
+  '拔苗助长': { pinyin: 'bá miáo zhù zhǎng', meaning: '比喻违反事物发展的客观规律，急于求成。', source: '孟子', example: '教育孩子要循序渐进，不能拔苗助长。' },
+  '自相矛盾': { pinyin: 'zì xiāng máo dùn', meaning: '比喻自己的言行前后抵触。', source: '韩非子', example: '你的说法自相矛盾，让人难以相信。' },
+  '杯弓蛇影': { pinyin: 'bēi gōng shé yǐng', meaning: '比喻疑神疑鬼，自己吓自己。', source: '晋书', example: '不要因为一点小事就杯弓蛇影。' },
+};
+
+const LOCAL_PoETRY = {
+  '静夜思': { author: '李白', dynasty: '唐', lines: ['床前明月光', '疑是地上霜', '举头望明月', '低头思故乡'] },
+  '春晓': { author: '孟浩然', dynasty: '唐', lines: ['春眠不觉晓', '处处闻啼鸟', '夜来风雨声', '花落知多少'] },
+  '咏鹅': { author: '骆宾王', dynasty: '唐', lines: ['鹅，鹅，鹅', '曲项向天歌', '白毛浮绿水', '红掌拨清波'] },
+  '登鹳雀楼': { author: '王之涣', dynasty: '唐', lines: ['白日依山尽', '黄河入海流', '欲穷千里目', '更上一层楼'] },
+  '悯农': { author: '李绅', dynasty: '唐', lines: ['锄禾日当午', '汗滴禾下土', '谁知盘中餐', '粒粒皆辛苦'] },
+};
+
+const LOCAL_PINYIN = {
+  '好': 'hǎo', '学': 'xué', '习': 'xí', '天': 'tiān', '天': 'tiān',
+  '上': 'shàng', '海': 'hǎi', '我': 'wǒ', '爱': 'ài', '你': 'nǐ',
+  '中': 'zhōng', '国': 'guó', '一': 'yī', '二': 'èr', '三': 'sān',
+  '四': 'sì', '五': 'wǔ', '六': 'liù', '七': 'qī', '八': 'bā', '九': 'jiǔ', '十': 'shí',
+};
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.api-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.api-section').forEach(s => s.style.display = 'none');
+  
+  const activeBtn = btn || document.querySelector(`.api-tab[onclick*="${tab}"]`);
+  if (activeBtn) activeBtn.classList.add('active');
+  document.getElementById('section-' + tab).style.display = 'block';
+}
+
+async function queryVocab() {
+  const input = document.getElementById('vocabInput').value.trim();
+  const result = document.getElementById('vocabResult');
+  
+  if (!input) {
+    result.className = 'api-result error';
+    result.textContent = '请输入单词';
+    return;
+  }
+  
+  result.className = 'api-result loading';
+  result.textContent = '查询中...';
+  
+  const data = await EnglishVocabAPI.query(input);
+  
+  if (data) {
+    let html = `<div class="phonetic">${data.word} ${data.phonetic}</div>`;
+    if (data.audio) {
+      html += `<audio controls src="${data.audio}" style="margin:8px 0"></audio>`;
+    }
+    if (data.meanings && data.meanings.length > 0) {
+      data.meanings.slice(0, 2).forEach(m => {
+        html += `<div class="meaning"><b>${m.partOfSpeech}</b>: ${m.definitions[0]?.definition || '暂无释义'}</div>`;
+        if (m.definitions[0]?.example) {
+          html += `<div class="example">例: ${m.definitions[0].example}</div>`;
+        }
+      });
+    }
+    result.className = 'api-result success';
+    result.innerHTML = html;
+    
+    // 添加到历史
+    addToHistory('vocab', input, data.word);
+  } else {
+    result.className = 'api-result error';
+    result.textContent = '未找到该单词，请检查拼写';
+  }
+}
+
+function queryChengyu() {
+  const input = document.getElementById('chengyuInput').value.trim();
+  const result = document.getElementById('chengyuResult');
+  
+  if (!input) {
+    result.className = 'api-result error';
+    result.textContent = '请输入成语';
+    return;
+  }
+  
+  const data = LOCAL_CHENGYU[input];
+  if (data) {
+    result.className = 'api-result success';
+    result.innerHTML = `
+      <div style="font-size:18px;font-weight:700;margin-bottom:4px">${input}</div>
+      <div style="color:var(--accent);margin-bottom:8px">${data.pinyin}</div>
+      <div class="meaning"><b>释义</b>: ${data.meaning}</div>
+      <div class="example"><b>出处</b>: ${data.source}</div>
+      <div class="example"><b>例句</b>: ${data.example}</div>
+    `;
+    addToHistory('chengyu', input, input);
+  } else {
+    result.className = 'api-result error';
+    result.textContent = '本地数据中未找到该成语，建议扩大成语库';
+  }
+}
+
+function queryPoetry() {
+  const input = document.getElementById('poetryInput').value.trim();
+  const result = document.getElementById('poetryResult');
+  
+  if (!input) {
+    result.className = 'api-result error';
+    result.textContent = '请输入诗词标题';
+    return;
+  }
+  
+  let data = null;
+  for (const [title, poem] of Object.entries(LOCAL_PoETRY)) {
+    if (title.includes(input) || input.includes(title)) {
+      data = poem;
+      break;
+    }
+  }
+  
+  if (data) {
+    result.className = 'api-result success';
+    result.innerHTML = `
+      <div style="font-size:18px;font-weight:700;margin-bottom:4px">${input}</div>
+      <div style="color:var(--text-muted);margin-bottom:12px">${data.dynasty} · ${data.author}</div>
+      <div class="meaning">${data.lines.join('<br>')}</div>
+    `;
+    addToHistory('poetry', input, input);
+  } else {
+    result.className = 'api-result error';
+    result.textContent = '本地数据中未找到该诗词，建议扩大诗词库';
+  }
+}
+
+function queryPinyin() {
+  const input = document.getElementById('pinyinInput').value.trim();
+  const result = document.getElementById('pinyinResult');
+  
+  if (!input) {
+    result.className = 'api-result error';
+    result.textContent = '请输入汉字';
+    return;
+  }
+  
+  let html = '';
+  for (const char of input) {
+    const pinyin = LOCAL_PINYIN[char];
+    if (pinyin) {
+      html += `<span style="margin:0 4px">${char}<sub style="font-size:10px;color:var(--accent)">${pinyin}</sub></span>`;
+    } else {
+      html += `<span style="margin:0 4px">${char}</span>`;
+    }
+  }
+  
+  result.className = 'api-result success';
+  result.innerHTML = `<div style="font-size:24px;letter-spacing:4px">${html}</div>`;
+  addToHistory('pinyin', input, input);
+}
+
+function addToHistory(type, query, result) {
+  if (!queryHistory[type]) queryHistory[type] = [];
+  if (!queryHistory[type].includes(query)) {
+    queryHistory[type].unshift(query);
+    if (queryHistory[type].length > 10) queryHistory[type].pop();
+    renderHistory(type);
+  }
+}
+
+function renderHistory(type) {
+  const container = document.getElementById(type + 'HistoryList');
+  const wrapper = document.getElementById(type + 'History');
+  if (!container || !wrapper) return;
+  
+  const items = queryHistory[type] || [];
+  if (items.length === 0) {
+    wrapper.style.display = 'none';
+    return;
+  }
+  
+  wrapper.style.display = 'block';
+  container.innerHTML = items.map(q => 
+    `<span class="api-history-item" onclick="reuseQuery('${type}', '${q}')">${q}</span>`
+  ).join('');
+}
+
+function reuseQuery(type, query) {
+  document.getElementById(type + 'Input').value = query;
+  if (type === 'vocab') queryVocab();
+  else if (type === 'chengyu') queryChengyu();
+  else if (type === 'poetry') queryPoetry();
+  else if (type === 'pinyin') queryPinyin();
+}
+
+// 初始化
+document.addEventListener('DOMContentLoaded', function() {
+  switchTab('vocab');
+  PinyinAPI.init();
+});
+
+  </script></body>
+</html>

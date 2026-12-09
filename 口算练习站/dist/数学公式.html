@@ -1,0 +1,2914 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学公式定理 · 小学1-6年级</title>
+<style>/* ============================================================
+   小学数学练习站 — 设计系统 v3（统一变量源）
+   配色：toolbox 设计语言（2026-12-08 定，8 站统一）
+   暖纸底 #f2efe7 / 砖红 #b23b1b / 赭金 #8a6011 / 深绿 #2c6446 / 墨字 #17150f
+   ============================================================ */
+
+/* ---- 色彩系统 ---- */
+:root {
+  /* 主色：砖红（只用在关键词、眉标、当前态、选中边） */
+  --accent: #b23b1b;           /* 砖红 */
+  --accent-hover: #a3301a;
+  --accent-light: #faf0ea;     /* 砖红 50 */
+  --accent-secondary: #2c6446; /* 深绿 */
+
+  /* 语义色：仅砖红/赭金/深绿三色编码 */
+  --accent-green: #2c6446;     /* 成功绿 → 深绿 */
+  --accent-pink: #d99a7e;      /* 点缀 → 砖红 300 */
+  --accent-yellow: #8a6011;    /* 提示黄 → 赭金 */
+  --accent-purple: #8a6011;    /* 分类紫 → 赭金 */
+
+  /* 背景色 */
+  --bg: #f2efe7;               /* 暖纸底 */
+  --bg-card: #fbfaf5;          /* 米白卡片 */
+  --bg-pattern: #eae6dc;       /* 暖米灰 */
+
+  /* 文字色 */
+  --text: #17150f;
+  --text-mid: #56514a;
+  --text-muted: #8a7d75;
+
+  /* 边框色 */
+  --border: #dcd6c8;           /* 暖米灰 */
+  --border-strong: #c2bba9;
+
+  /* 圆角（儿童站保留圆润手感） */
+  --radius: 20px;
+  --radius-sm: 12px;
+  --radius-lg: 28px;
+
+  /* 阴影（中性墨色，不再带橙色） */
+  --shadow-sm: 0 1px 2px rgba(23, 21, 15, 0.06), 0 2px 8px rgba(23, 21, 15, 0.06);
+  --shadow-md: 0 2px 4px rgba(23, 21, 15, 0.08), 0 6px 18px rgba(23, 21, 15, 0.07);
+  --shadow-lg: 0 2px 4px rgba(23, 21, 15, 0.08), 0 14px 32px rgba(23, 21, 15, 0.12);
+  --shadow-glow: 0 0 30px rgba(178, 59, 27, 0.2);
+
+  /* 字体 */
+  --font-display: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+  --font-body: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+
+  /* 吉祥物 */
+  --mascot-color: #b23b1b;
+  --mascot-dark: #a3301a;
+}
+
+/* ---- 基础重置 ---- */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(180deg, #fbfaf5 0%, #f2efe7 36%, #f2efe7 100%);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+button { cursor: pointer; }
+
+/* ---- 容器 ---- */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Footer - 独立居中 ---- */
+footer {
+  text-align: center;
+  padding: 56px 24px 40px;
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-top: 24px;
+  border-top: 1px solid var(--border);
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+footer p {
+  margin: 0;
+}
+</style>
+<style>/* ============================================================
+   小学数学练习站 — 公共样式（工具页侧边栏、预览区等）
+   设计变量来自 design-system.css，不在此重复定义
+   ============================================================ */
+
+html, body {
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+}
+
+/* ============ NAV BACK ============ */
+.nav-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-bottom: 14px;
+  transition: all 0.2s;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-light);
+}
+
+.nav-back:hover { 
+  color: var(--accent);
+  background: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-back .arrow { 
+  font-size: 16px;
+  transition: transform 0.2s;
+}
+
+.nav-back:hover .arrow {
+  transform: translateX(-3px);
+}
+
+/* ============ MOBILE TOGGLE ============ */
+.mobile-bar { 
+  display: none; 
+}
+
+/* ============ SETTINGS PANEL ============ */
+.sidebar {
+  width: 280px;
+  min-width: 280px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #fbfaf5 100%);
+  border-right: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+  box-shadow: 4px 0 20px rgba(178, 59, 27, 0.05);
+}
+
+.sidebar-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 22px 12px;
+}
+
+.sidebar-bottom {
+  padding: 18px 22px;
+  border-top: 2px dashed var(--border);
+  background: linear-gradient(180deg, rgba(255,251,245,0.5) 0%, rgba(255,245,238,0.8) 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-bottom .btn-gen {
+  width: 100%;
+}
+
+.sidebar-bottom .btn-support {
+  width: 100%;
+  margin-top: 0;
+}
+
+.sidebar h1 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.sidebar .subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border);
+}
+
+.sgroup {
+  margin-bottom: 22px;
+}
+
+.sgroup > label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.sgroup .hint {
+  font-size: 12px;
+  color: var(--text-mid);
+  margin-top: 6px;
+  line-height: 1.6;
+  padding: 6px 10px;
+  background: var(--accent-light);
+  border-radius: 6px;
+}
+
+select, input[type="number"], input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  background: #FFFFFF;
+  color: var(--text);
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+select:focus, input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(178, 59, 27, 0.12);
+}
+
+.row2 { 
+  display: flex; 
+  gap: 12px; 
+}
+
+.row2 .sgroup { 
+  flex: 1; 
+}
+
+.checks { 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 8px 16px; 
+}
+
+.checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.checks label:hover {
+  background: var(--accent-light);
+}
+
+.checks input[type="checkbox"] {
+  width: 16px; 
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.range-row { 
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+}
+
+.range-row input { 
+  width: 90px; 
+  text-align: center; 
+}
+
+.range-row span { 
+  color: var(--text-muted); 
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.btn-gen {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--accent) 0%, #d99a7e 100%);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: all 0.25s;
+  box-shadow: 0 4px 16px rgba(178, 59, 27, 0.3);
+}
+
+.btn-gen:hover { 
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(178, 59, 27, 0.4);
+}
+
+.btn-gen:active { 
+  transform: scale(0.98); 
+}
+
+.divider { 
+  height: 2px; 
+  background: linear-gradient(90deg, var(--border) 0%, transparent 100%);
+  margin: 20px 0; 
+}
+
+.sub-label { 
+  font-size: 11px; 
+  color: var(--text-muted); 
+  text-transform: uppercase; 
+  letter-spacing: 1.5px; 
+  margin-bottom: 12px; 
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sub-label::before {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ============ PREVIEW AREA ============ */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(180deg, #fbfaf5 0%, #fbfaf5 100%);
+  min-width: 0;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 28px;
+  background: linear-gradient(180deg, white 0%, #fbfaf5 100%);
+  border-bottom: 2px solid var(--border);
+  flex-shrink: 0;
+  box-shadow: 0 2px 12px rgba(178, 59, 27, 0.08);
+  gap: 12px;
+}
+
+.toolbar .info { 
+  font-size: 13px; 
+  color: var(--text-mid); 
+}
+
+.toolbar .info b { 
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.btn-print {
+  padding: 10px 24px;
+  background: linear-gradient(135deg, var(--accent-secondary) 0%, #2c6446 100%);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+  box-shadow: 0 2px 12px rgba(44, 100, 70, 0.3);
+}
+
+.btn-print:hover { 
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(44, 100, 70, 0.4);
+}
+
+.preview-wrap {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+  padding: 32px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 100px 40px;
+  color: var(--text-muted);
+  min-width: 400px;
+}
+
+.empty-state h2 { 
+  font-size: 20px; 
+  margin-bottom: 10px; 
+  color: var(--text-mid);
+  font-weight: 600;
+}
+
+/* ============ WORKSHEET (screen + print shared) ============ */
+.sheet {
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto 24px;
+  padding: 15mm 18mm;
+  box-sizing: border-box;
+  border-radius: 4px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  page-break-after: page;
+  break-after: page;
+}
+
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 5mm;
+  margin-bottom: 5mm;
+  border-bottom: 2px solid var(--accent);
+  flex-shrink: 0;
+}
+
+.page-head .title { 
+  font-size: 14pt; 
+  font-weight: 800; 
+  letter-spacing: 0.5px;
+  color: var(--accent);
+}
+
+.page-head .sub { 
+  font-size: 9pt; 
+  color: #6f6a61; 
+  margin-left: 3mm; 
+  font-weight: 400;
+}
+
+.page-head .pgnum { 
+  font-size: 9pt; 
+  color: var(--text-muted); 
+  font-variant-numeric: tabular-nums;
+}
+
+.days {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.day {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  min-height: 0;
+  margin-bottom: 6mm;
+  padding-bottom: 6mm;
+  border-bottom: 1px dashed var(--border);
+}
+
+.day:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.day-head {
+  display: flex;
+  align-items: center;
+  gap: 5mm;
+  margin-bottom: 3mm;
+  flex-shrink: 0;
+}
+
+.day-tag {
+  font-size: 10pt;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent) 0%, #d99a7e 100%);
+  padding: 1mm 4mm;
+  border-radius: 4mm;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(178, 59, 27, 0.3);
+}
+
+.day-meta {
+  font-size: 8.5pt;
+  color: #56514a;
+  font-variant-numeric: tabular-nums;
+  flex: 1;
+  white-space: nowrap;
+}
+
+.day-meta .fill {
+  display: inline-block;
+  border-bottom: 1px solid #8a7d75;
+  min-width: 14mm;
+  margin: 0 1mm;
+  height: 1em;
+}
+
+.problems {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), 1fr);
+  gap: 3mm 2mm;
+  align-content: space-between;
+}
+
+/* 混合运算时减少列数 */
+.problems.mix-mode {
+  grid-template-columns: repeat(calc(var(--cols, 4) - 1), 1fr);
+  gap: 2.5mm 1.5mm;
+}
+
+.problem {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3px;
+  padding: 1mm 0.5mm;
+  display: flex;
+  align-items: baseline;
+  line-height: 1.6;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.problem .pnum { 
+  font-size: 0.8em; 
+  color: #8a7d75; 
+  margin-right: 1.5mm; 
+  min-width: 5mm; 
+  flex-shrink: 0; 
+}
+
+.problem .expr { 
+  flex: 1; 
+  min-width: 0;
+  overflow: visible;
+  font-size: inherit;
+}
+
+/* 混合运算时让表达式自适应缩小 */
+.mix-mode .problem {
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
+.mix-mode .problem .expr { 
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.problem .circle {
+  display: inline-block;
+  width: 10mm;
+  height: 10mm;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  margin: 0 2mm;
+  vertical-align: middle;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.problem .eq { 
+  margin: 0 1mm; 
+}
+
+.problem .ans {
+  display: inline-block;
+  flex: 1;
+  border-bottom: 1.5px solid var(--accent);
+  min-width: 10mm;
+  height: 1.1em;
+}
+
+.problems-flat {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 5), 1fr);
+  gap: 3.5mm 2mm;
+  align-content: space-between;
+}
+
+/* 混合运算时调整布局 */
+.problems-flat.mix-mode {
+  grid-template-columns: repeat(calc(var(--cols, 5) - 1), 1fr);
+  gap: 2.5mm 1.5mm;
+}
+
+/* fraction rendering */
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  text-align: center;
+  line-height: 1.05;
+  font-size: 0.82em;
+  margin: 0 1.5px;
+}
+
+.frac .fn { 
+  border-bottom: 1.5px solid var(--accent); 
+  padding: 0 3px 0.5px; 
+}
+
+.frac .fd { 
+  padding: 0.5px 3px 0; 
+}
+
+/* ============ 思维理解类题型 ============ */
+/* 竖式计算：单独占整行 */
+.problem-vertical {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+  padding: 2mm 0.5mm;
+}
+
+.v-box {
+  display: flex;
+  flex-direction: column;
+  min-width: calc(var(--vd, 4) * 4.5mm);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.v-num { 
+  text-align: right; 
+  letter-spacing: 0.5px; 
+  font-size: 1.1em;
+}
+
+.v-row { 
+  display: flex; 
+  align-items: baseline; 
+}
+
+.v-op { 
+  width: 5mm; 
+  text-align: center; 
+  font-size: 1.05em;
+}
+
+.v-line {
+  display: block;
+  border-top: 1.5px solid var(--accent);
+  margin: 0.5mm 0;
+}
+
+.v-ans {
+  display: block;
+  height: 1.1em;
+  min-height: 5mm;
+}
+
+/* 生活应用题：整行 + 答题线 */
+.problem-word {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2mm 3mm;
+  white-space: normal;
+  padding: 1.5mm 0.5mm;
+}
+
+.word-text { 
+  font-size: 1em; 
+}
+
+.word-answer { 
+  display: inline-flex; 
+  align-items: baseline; 
+  gap: 1.5mm; 
+  margin-left: 4mm; 
+}
+
+.word-fill {
+  display: inline-block;
+  border-bottom: 1.5px solid var(--accent);
+  width: 28mm;
+  height: 1.1em;
+}
+
+/* 算理理解题 */
+.problem-reasoning {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2mm;
+  padding: 1.5mm 0.5mm;
+  white-space: normal;
+}
+
+.problem-reasoning .expr {
+  flex: 1 1 auto;
+  font-weight: 500;
+  min-width: 60mm;
+}
+
+.r-hint {
+  font-size: 0.78em;
+  color: #6f6a61;
+  background: var(--accent-light);
+  padding: 1px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-weight: 400;
+}
+
+/* 九九乘法表 */
+.mul-table-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mul-table {
+  width: 100%;
+  max-width: 165mm;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.mul-table th, .mul-table td {
+  border: 0.5px solid var(--border);
+  padding: 2mm 1mm;
+  text-align: center;
+  font-size: 11pt;
+  line-height: 1.4;
+}
+
+.mul-table thead th {
+  background: linear-gradient(135deg, var(--accent-light) 0%, white 100%);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.mul-table tbody th {
+  background: linear-gradient(135deg, var(--accent-light) 0%, white 100%);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.mt-row {
+  display: grid;
+  grid-template-columns: 14mm repeat(9, 1fr);
+  border-bottom: 0.4px solid var(--border);
+}
+
+.mt-row:last-child { 
+  border-bottom: none; 
+}
+
+.mt-cell {
+  padding: 2.2mm 1mm;
+  text-align: center;
+  font-size: 11.5pt;
+  border-right: 0.4px solid var(--border);
+}
+
+.mt-cell:last-child { 
+  border-right: none; 
+}
+
+.mt-head { 
+  background: var(--accent-light); 
+  border-bottom: 1px solid var(--border);
+}
+
+.mt-h { 
+  font-weight: 700; 
+  color: var(--accent);
+}
+
+.mt-corner { 
+  font-weight: 700; 
+  color: var(--text-muted); 
+  background: var(--accent-light);
+}
+
+/* answer sheet */
+.ans-block { 
+  margin-bottom: 3mm; 
+}
+
+.ans-block .ans-day {
+  font-size: 9pt; 
+  font-weight: 700; 
+  color: var(--accent); 
+  margin-bottom: 1mm;
+}
+
+.ans-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.5mm 3mm;
+  font-size: 9pt;
+  font-variant-numeric: tabular-nums;
+}
+
+.ans-grid .ans-item { 
+  white-space: nowrap; 
+}
+
+.ans-grid .ans-item .ai-n { 
+  color: var(--text-muted); 
+  margin-right: 1mm; 
+}
+
+.ans-grid .ans-item .ai-v { 
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* promo footer on sheets */
+.sheet-footer {
+  margin-top: 2mm;
+  padding-top: 2mm;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 8pt;
+  color: #8a7d75;
+  flex-shrink: 0;
+}
+
+.sheet-footer a { 
+  color: var(--accent); 
+  text-decoration: none; 
+  font-weight: 600;
+}
+
+/* ============ DESKTOP WORKSHEET LAYOUT ============ */
+@media screen and (min-width: 769px) {
+  .sheet {
+    min-height: auto;
+    width: 210mm;
+    max-width: 210mm;
+  }
+}
+
+/* ============ PRINT ============ */
+@media print {
+  @page { 
+    size: A4 portrait; 
+    margin: 12mm 15mm; 
+  }
+  
+  body { 
+    background: #fff; 
+    display: block; 
+    overflow: visible; 
+  }
+  
+  .sidebar, .toolbar { 
+    display: none !important; 
+  }
+  
+  .main { 
+    display: block; 
+  }
+  
+  .preview-wrap { 
+    padding: 0; 
+    overflow: visible; 
+  }
+  
+  .sheet {
+    width: auto;
+    min-height: auto;
+    height: 273mm;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    border-radius: 0;
+    border: none;
+    page-break-after: always;
+    break-after: page;
+  }
+  
+  .sheet:last-child { 
+    page-break-after: auto; 
+    break-after: auto; 
+  }
+  
+  .day-tag { 
+    background: var(--accent) !important;
+    -webkit-print-color-adjust: exact; 
+    print-color-adjust: exact;
+  }
+  
+  * { 
+    -webkit-print-color-adjust: exact; 
+    print-color-adjust: exact; 
+  }
+}
+
+/* ============ MOBILE ============ */
+@media screen and (max-width: 768px) {
+  body { 
+    flex-direction: column; 
+    overflow: hidden; 
+  }
+
+  /* Mobile top bar with toggle */
+  .mobile-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: linear-gradient(180deg, white 0%, #fbfaf5 100%);
+    border-bottom: 2px solid var(--border);
+    flex-shrink: 0;
+    z-index: 100;
+  }
+  
+  .mobile-bar .menu-btn {
+    width: 40px; 
+    height: 40px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: white;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  
+  .mobile-bar .menu-btn:active { 
+    background: var(--accent-light);
+    border-color: var(--accent);
+  }
+  
+  .mobile-bar .m-title {
+    font-size: 16px;
+    font-weight: 700;
+    flex: 1;
+  }
+  
+  .mobile-bar .m-home {
+    font-size: 14px;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    flex-shrink: 0;
+    padding: 6px 12px;
+    background: var(--accent-light);
+    border-radius: var(--radius-sm);
+  }
+
+  /* Sidebar becomes overlay drawer */
+  .sidebar {
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    bottom: 0;
+    width: 320px;
+    max-width: 90vw;
+    z-index: 200;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 4px 0 30px rgba(0,0,0,0.15);
+  }
+  
+  .sidebar.open { 
+    transform: translateX(0); 
+  }
+
+  /* Overlay backdrop */
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 150;
+    backdrop-filter: blur(2px);
+  }
+  
+  .sidebar-overlay.show { 
+    display: block; 
+  }
+
+  /* Hide desktop nav-back on mobile */
+  .nav-back { 
+    display: none; 
+  }
+
+  /* Preview area */
+  .main { 
+    flex: 1; 
+    overflow: hidden; 
+  }
+  
+  .toolbar {
+    padding: 10px 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .toolbar .info { 
+    font-size: 12px; 
+  }
+  
+  .toolbar .btn-print { 
+    padding: 8px 16px; 
+    font-size: 13px; 
+  }
+  
+  .preview-wrap { 
+    padding: 16px; 
+  }
+
+  /* Worksheet scales down on mobile */
+  .sheet {
+    width: 100%;
+    min-height: auto;
+    padding: 8mm 6mm;
+  }
+
+  /* Touch-friendly form controls */
+  select, input[type="number"], input[type="text"] {
+    padding: 12px 14px;
+    font-size: 15px;
+    min-height: 44px;
+  }
+  
+  .checks label { 
+    font-size: 14px; 
+    padding: 6px 10px;
+  }
+  
+  .checks input[type="checkbox"] { 
+    width: 18px; 
+    height: 18px; 
+  }
+  
+  .btn-gen { 
+    padding: 16px; 
+    font-size: 16px; 
+  }
+}
+
+/* 辅助类 */
+.btn-support {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-support:hover {
+  border-color: var(--accent-pink);
+  color: var(--accent-pink);
+  background: #faf0ea;
+}
+
+/* 滚动条美化 */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+.preview-wrap::-webkit-scrollbar {
+  width: 8px;
+}
+
+.preview-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.preview-wrap::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+/* ============================================================
+   数图形练习 - SVG 容器样式
+   ============================================================ */
+.shape-svg-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px 0;
+  min-height: 220px;
+}
+
+.shape-svg-container svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ============================================================
+   诗词卡片样式
+   ============================================================ */
+.poem-sheet, .ci-sheet, .chengyu-sheet {
+  padding: 20px;
+}
+
+.poem-card {
+  background: linear-gradient(135deg, #fff 0%, #fbfaf5 100%);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.poem-card:last-child {
+  margin-bottom: 0;
+}
+
+.poem-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.poem-author {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+.poem-lines {
+  font-size: 16px;
+  line-height: 2;
+  text-align: center;
+  color: var(--text);
+}
+
+.poem-lines .line {
+  padding: 2px 0;
+}
+
+.poem-card-sm {
+  display: inline-block;
+  width: 180px;
+  background: linear-gradient(135deg, #fff 0%, #fbfaf5 100%);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 8px;
+  vertical-align: top;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.poem-title-sm {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.poem-author-sm {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.poem-lines-sm {
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: center;
+  color: var(--text);
+}
+
+.poem-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0;
+}
+
+/* 拼音样式 */
+.pinyin {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 500;
+  margin-right: 4px;
+}
+
+/* 词的特殊样式 */
+.ci-lines .ci-line {
+  font-style: italic;
+  color: var(--text-mid);
+}
+
+/* 成语卡片样式 */
+.chengyu-card {
+  background: linear-gradient(135deg, #fbfaf5 0%, #fbfaf5 100%);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(178,59,27,0.08);
+}
+
+.chengyu-card:last-child {
+  margin-bottom: 0;
+}
+
+.chengyu-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.chengyu-meaning {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.chengyu-source {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  text-align: right;
+}
+
+.chengyu-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+/* ============================================================
+   英语词汇卡片样式
+   ============================================================ */
+.word-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  padding: 16px;
+}
+
+.word-card {
+  background: linear-gradient(135deg, #fff 0%, #fbfaf5 100%);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 12px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  transition: all 0.2s;
+}
+
+.word-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border-color: var(--accent);
+}
+
+.wc-en {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.wc-cn {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.blank-cn {
+  color: var(--border-strong);
+  font-style: italic;
+}
+
+.word-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.word-table th {
+  background: var(--accent-light);
+  color: var(--accent);
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid var(--border);
+}
+
+.word-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.word-table tr:hover td {
+  background: var(--accent-light);
+}
+
+.section-row td {
+  background: var(--bg-pattern) !important;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.wc-num {
+  color: var(--text-muted);
+  width: 30px;
+}
+
+.wc-en {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.wc-cn {
+  color: var(--text-mid);
+}
+
+/* ============================================================
+   数学公式卡片样式
+   ============================================================ */
+.formula-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  padding: 20px;
+}
+
+.formula-card {
+  background: linear-gradient(135deg, #fff 0%, #fbfaf5 100%);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.formula-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(178,59,27,0.12);
+}
+
+.formula-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.formula-rule {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+.formula-example {
+  font-size: 13px;
+  color: var(--text-mid);
+  background: var(--accent-light);
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.formula-tip {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.preview-wrap::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+/* 赞赏弹窗样式 */
+/* 赞赏弹窗样式 */
+.pw-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.pw-modal {
+  background: white;
+  border-radius: 24px;
+  max-width: 400px;
+  width: 100%;
+  padding: 32px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.pw-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #f2efe7;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  color: #6f6a61;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.pw-modal-close:hover {
+  background: #eae6dc;
+  color: #17150f;
+}
+
+.pw-modal-icon {
+  font-size: 48px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.pw-modal-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #b23b1b;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.pw-modal-body {
+  text-align: center;
+  color: #56514a;
+  line-height: 1.8;
+}
+
+.pw-modal-body p {
+  margin: 8px 0;
+}
+
+.pw-zanshang {
+  margin: 24px 0;
+}
+
+.pw-zanshang img {
+  width: 200px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(178,59,27,0.15);
+}
+
+.pw-zanshang-tip {
+  font-size: 12px;
+  color: #8a7d75;
+  margin-top: 8px;
+}
+
+.pw-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, #eae6dc, transparent);
+  margin: 20px 0;
+}
+
+.pw-hint {
+  font-size: 13px;
+  color: #8a7d75;
+  margin-top: 8px;
+}
+
+.pw-modal-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #b23b1b;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.pw-modal-body {
+  text-align: center;
+}
+
+.pw-modal-body p {
+  color: #6f6a61;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+.pw-zanshang {
+  margin: 20px 0;
+}
+
+.pw-zanshang img {
+  width: 220px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(178,59,27,0.2);
+}
+
+.pw-zanshang-tip {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #b23b1b;
+  font-weight: 500;
+}
+
+.pw-divider {
+  height: 1px;
+  background: #eae6dc;
+  margin: 16px 0;
+}
+</style>
+
+<!-- 赞赏区块样式 -->
+
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <span class="m-title">数学公式定理</span>
+  <a class="m-home" href="index.html">首页</a>
+</div>
+<div class="sidebar-overlay"></div>
+<div class="sidebar">
+  <div class="sidebar-scroll">
+    <a class="nav-back" href="index.html"><span class="arrow">←</span> 返回工具箱</a>
+    <h1>数学公式定理</h1>
+    <p class="subtitle">应知应会公式 · 按年级整理</p>
+
+    <div class="sgroup">
+      <label>年级</label>
+      <select id="grade" onchange="onGradeChange()">
+        <option value="1">一年级</option>
+        <option value="2">二年级</option>
+        <option value="3" selected>三年级</option>
+        <option value="4">四年级</option>
+        <option value="5">五年级</option>
+        <option value="6">六年级</option>
+      </select>
+      <p class="hint" id="gradeHint">公式定理参考表</p>
+    </div>
+
+    <div class="sgroup">
+      <label>分类</label>
+      <div class="checks" id="categoryChecks"></div>
+    </div>
+
+    <div class="sgroup">
+      <label>展示方式</label>
+      <select id="displayMode">
+        <option value="table">公式表</option>
+        <option value="cards">卡片式</option>
+      </select>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sub-label">排版输出</div>
+
+    <div class="sgroup">
+      <label>字号</label>
+      <select id="fontSize">
+        <option value="10pt">小（10pt）</option>
+        <option value="12pt" selected>中（12pt）</option>
+        <option value="14pt">大（14pt）</option>
+      </select>
+    </div>
+    <div class="sgroup">
+      <label><input type="checkbox" id="showExample" checked style="width:15px;height:15px;vertical-align:middle;margin-right:5px;accent-color:var(--accent);cursor:pointer">显示示例</label>
+    </div>
+
+    <div class="sidebar-bottom">
+      <button class="btn-gen" onclick="generate()">⚡ 生成题目</button>
+      <button class="btn-support" onclick="showSupportModal()" style="margin-top:8px;width:100%">❤️ 支持我们</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="toolbar">
+    <span class="info" id="previewInfo">设置完成后点击「生成公式表」</span>
+    <button class="btn-print" onclick="window.print()">🖨 打印 / 导出PDF</button>
+  </div>
+  <div class="preview-wrap">
+    <div id="worksheet">
+      <div class="empty-state">
+        <h2>选择年级和分类，点击生成</h2>
+        <p>公式定理参考表 · 打印背诵用</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  GRADE PRESETS — 基于义务教育数学课程标准(2022版) + 人教/北师大教材
+// ============================================================
+const PRESETS = {
+  '1上': {
+    label: '一年级 · 上学期', desc: '10以内加减法、20以内进位加法',
+    ops: { add:true, sub:false, mul:false, div:false, mix:false },
+    addMax: 20, subMax: 0,
+    mulA: [0,0], mulB: [0,0], divD: [0,0], divQ: [0,0],
+    features: { carry:true, borrow:false, remainder:false, decimal:false, fraction:false, mixSteps:0 }
+  },
+  '1下': {
+    label: '一年级 · 下学期', desc: '20以内退位减法、100以内加减法',
+    ops: { add:true, sub:true, mul:false, div:false, mix:false },
+    addMax: 100, subMax: 100,
+    mulA: [0,0], mulB: [0,0], divD: [0,0], divQ: [0,0],
+    features: { carry:true, borrow:true, remainder:false, decimal:false, fraction:false, mixSteps:0 }
+  },
+  '2上': {
+    label: '二年级 · 上学期', desc: '100以内加减混合、表内乘除法',
+    ops: { add:true, sub:true, mul:true, div:true, mix:false },
+    addMax: 100, subMax: 100,
+    mulA: [1,9], mulB: [1,9], divD: [2,9], divQ: [1,9],
+    features: { carry:true, borrow:true, remainder:false, decimal:false, fraction:false, mixSteps:0 }
+  },
+  '2下': {
+    label: '二年级 · 下学期', desc: '有余数除法、万以内加减法、两位数乘一位数',
+    ops: { add:true, sub:true, mul:true, div:true, mix:false },
+    addMax: 10000, subMax: 10000,
+    mulA: [10,99], mulB: [2,9], divD: [2,9], divQ: [2,9],
+    features: { carry:false, borrow:false, remainder:true, decimal:false, fraction:false, mixSteps:0 }
+  },
+  '3上': {
+    label: '三年级 · 上学期', desc: '两三位数乘除一位数、两步混合运算',
+    ops: { add:true, sub:true, mul:true, div:true, mix:true },
+    addMax: 10000, subMax: 10000,
+    mulA: [100,999], mulB: [2,9], divD: [2,9], divQ: [50,999],
+    features: { carry:false, borrow:false, remainder:true, decimal:false, fraction:false, mixSteps:2 }
+  },
+  '3下': {
+    label: '三年级 · 下学期', desc: '两位数乘两位数、除数一位数除法',
+    ops: { add:true, sub:true, mul:true, div:true, mix:true },
+    addMax: 10000, subMax: 10000,
+    mulA: [10,99], mulB: [10,99], divD: [2,9], divQ: [10,99],
+    features: { carry:false, borrow:false, remainder:true, decimal:false, fraction:false, mixSteps:2 }
+  },
+  '4上': {
+    label: '四年级 · 上学期', desc: '三位数乘两位数、除数两位数除法',
+    ops: { add:true, sub:true, mul:true, div:true, mix:true },
+    addMax: 100000, subMax: 100000,
+    mulA: [100,999], mulB: [10,99], divD: [10,99], divQ: [10,99],
+    features: { carry:false, borrow:false, remainder:true, decimal:false, fraction:false, mixSteps:3 }
+  },
+  '4下': {
+    label: '四年级 · 下学期', desc: '四则运算（含中括号）、小数加减法',
+    ops: { add:true, sub:true, mul:true, div:true, mix:true },
+    addMax: 100000, subMax: 100000,
+    mulA: [100,999], mulB: [10,99], divD: [10,99], divQ: [10,99],
+    features: { carry:false, borrow:false, remainder:true, decimal:true, fraction:false, mixSteps:3 }
+  },
+  '5上': {
+    label: '五年级 · 上学期', desc: '小数乘除法',
+    ops: { add:true, sub:true, mul:true, div:true, mix:true },
+    addMax: 100, subMax: 100,
+    mulA: [2,9], mulB: [2,9], divD: [2,9], divQ: [2,9],
+    features: { carry:false, borrow:false, remainder:false, decimal:true, fraction:false, mixSteps:3 }
+  },
+  '5下': {
+    label: '五年级 · 下学期', desc: '分数加减法、异分母通分',
+    ops: { add:true, sub:true, mul:false, div:false, mix:true },
+    addMax: 100, subMax: 100,
+    mulA: [0,0], mulB: [0,0], divD: [0,0], divQ: [0,0],
+    features: { carry:false, borrow:false, remainder:false, decimal:false, fraction:true, mixSteps:2 }
+  },
+  '6上': {
+    label: '六年级 · 上学期', desc: '分数乘除法、分数小数混合',
+    ops: { add:true, sub:true, mul:true, div:true, mix:true },
+    addMax: 100, subMax: 100,
+    mulA: [2,9], mulB: [2,9], divD: [2,9], divQ: [2,9],
+    features: { carry:false, borrow:false, remainder:false, decimal:true, fraction:true, mixSteps:3 }
+  },
+  '6下': {
+    label: '六年级 · 下学期', desc: '百分数运算、比例计算',
+    ops: { add:true, sub:true, mul:true, div:true, mix:true },
+    addMax: 100, subMax: 100,
+    mulA: [2,9], mulB: [2,9], divD: [2,9], divQ: [2,9],
+    features: { carry:false, borrow:false, remainder:false, decimal:true, fraction:true, mixSteps:3 }
+  },
+};
+
+// 附加年级编号（用于新题型按年级匹配）
+Object.keys(PRESETS).forEach(k => { PRESETS[k].gradeNum = parseInt(k); });
+
+// ============================================================
+//  UTILITIES
+// ============================================================
+function ri(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function shuffle(a) { for (let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]];} return a; }
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;}
+function hasCarry(a,b){return (a%10)+(b%10)>=10;}
+function hasBorrow(a,b){return (a%10)<(b%10);}
+function pick(arr){return arr[ri(0,arr.length-1)];}
+
+// ============================================================
+//  PROBLEM GENERATORS — each returns {expr, answer, answerStr}
+// ============================================================
+function genAdd(cfg, fmt) {
+  let max = cfg.addMax, min = cfg.rangeMin || 0;
+  for (let t=0;t<300;t++){
+    let a = ri(min, Math.min(max, max));
+    let b = ri(min, max);
+    if (a+b>max) { if(a>b){[a,b]=[b,a];} if(a+b>max) continue; }
+    if (cfg.features.carry && cfg.carryMode!=='any' && a>=10 && b>=10) {
+      let c = hasCarry(a,b);
+      if (cfg.carryMode==='must' && !c) continue;
+      if (cfg.carryMode==='none' && c) continue;
+    }
+    if (fmt==='miss') {
+      if (Math.random()<0.5) return {expr:`${a} + ___ = ${a+b}`, ans:b};
+      return {expr:`___ + ${b} = ${a+b}`, ans:a};
+    }
+    return {expr:`${a} + ${b} = ___`, ans:a+b};
+  }
+  let a=ri(min,max), b=ri(min,Math.max(1,max-a)); return {expr:`${a} + ${b} = ___`, ans:a+b};
+}
+
+function genSub(cfg, fmt) {
+  let max = cfg.subMax, min = cfg.rangeMin || 0;
+  for (let t=0;t<300;t++){
+    let a = ri(min, max), b = ri(min, a);
+    if (cfg.features.borrow && cfg.carryMode!=='any' && a>=10 && b>=10) {
+      let br = hasBorrow(a,b);
+      if (cfg.carryMode==='must' && !br) continue;
+      if (cfg.carryMode==='none' && br) continue;
+    }
+    if (fmt==='miss') {
+      let r = Math.random();
+      if (r<0.33) return {expr:`${a} - ___ = ${a-b}`, ans:b};
+      if (r<0.66) return {expr:`___ - ${b} = ${a-b}`, ans:a};
+      return {expr:`${a} - ${b} = ___`, ans:a-b};
+    }
+    return {expr:`${a} - ${b} = ___`, ans:a-b};
+  }
+  let a=ri(min,max), b=ri(0,a); return {expr:`${a} - ${b} = ___`, ans:a-b};
+}
+
+function genMul(cfg, fmt) {
+  let [aMin,aMax]=cfg.mulA,[bMin,bMax]=cfg.mulB;
+  let a=ri(aMin,aMax), b=ri(bMin,bMax);
+  if (fmt==='miss') {
+    let r=Math.random();
+    if(r<0.5) return {expr:`${a} × ___ = ${a*b}`, ans:b};
+    return {expr:`___ × ${b} = ${a*b}`, ans:a};
+  }
+  return {expr:`${a} × ${b} = ___`, ans:a*b};
+}
+
+function genDiv(cfg, fmt) {
+  let [dMin,dMax]=cfg.divD,[qMin,qMax]=cfg.divQ;
+  let wantRemainder = cfg.divMode==='remainder' || (cfg.divMode==='mixed' && Math.random()<0.4);
+  let d=ri(dMin,dMax), q=ri(qMin,qMax);
+  let a=d*q;
+  if (cfg.features.remainder && wantRemainder) {
+    let r=ri(1,d-1); a=d*q+r;
+    if (fmt==='miss') return {expr:`${a} ÷ ___ = ${q} ⋯ ${r}`, ans:d};
+    return {expr:`${a} ÷ ${d} = ___ ⋯ ___`, ans:`${q} ⋯ ${r}`};
+  }
+  if (fmt==='miss') {
+    let r=Math.random();
+    if(r<0.5) return {expr:`${a} ÷ ___ = ${q}`, ans:d};
+    return {expr:`___ ÷ ${d} = ${q}`, ans:a};
+  }
+  return {expr:`${a} ÷ ${d} = ___`, ans:q};
+}
+
+function genDecimal(cfg, op, fmt) {
+  let max = Math.min(cfg.addMax, 100);
+  let aInt=ri(0,max), aDec=ri(0,9);
+  let bInt=ri(0,max), bDec=ri(0,9);
+  let a=(aInt*10+aDec)/10, b=(bInt*10+bDec)/10;
+  let result, expr;
+  if (op==='add') { result=(a+b).toFixed(1); expr=`${a.toFixed(1)} + ${b.toFixed(1)} = ___`; }
+  else if (op==='sub') { if(a<b){[a,b]=[b,a];} result=(a-b).toFixed(1); expr=`${a.toFixed(1)} - ${b.toFixed(1)} = ___`; }
+  else if (op==='mul') { let c=ri(2,9); result=(a*c).toFixed(1); expr=`${a.toFixed(1)} × ${c} = ___`; }
+  else if (op==='div') { let c=ri(2,9); let dividend=(c*ri(1,max)*10).toFixed(0)/10; result=(dividend/c).toFixed(1); expr=`${dividend.toFixed(1)} ÷ ${c} = ___`; }
+  return {expr, ans:result};
+}
+
+function fracHTML(n,d){return `<span class="frac"><span class="fn">${n}</span><span class="fd">${d}</span></span>`;}
+function simplifyFrac(n,d){let g=gcd(n,d);return [n/g,d/g];}
+function fracToStr(n,d){let[sr,sd]=simplifyFrac(n,d);if(sd===1)return `${sr}`;if(sr>=sd){let w=Math.floor(sr/sd),r=sr%sd;return r===0?`${w}`:`${w}又${r}/${sd}`;}return `${sr}/${sd}`;}
+
+function genFraction(cfg, op, fmt) {
+  let denom=ri(2,9), a=ri(1,denom-1), b=ri(1,denom-1);
+  let expr, ans;
+  if (op==='add') {
+    let [sn,sd]=simplifyFrac(a+b,denom);
+    ans = sd===1?`${sn}`:(sn>=sd?fracToStr(a+b,denom):`${sn}/${sd}`);
+    expr = `${fracHTML(a,denom)} + ${fracHTML(b,denom)} = ___`;
+  } else if (op==='sub') {
+    if (a<=b) b=ri(1,a-1)||1; if(b>=a)b=a-1;
+    if(b<1){b=1;a=2;denom=3;}
+    let [sn,sd]=simplifyFrac(a-b,denom);
+    ans = sd===1?`${sn}`:`${sn}/${sd}`;
+    expr = `${fracHTML(a,denom)} - ${fracHTML(b,denom)} = ___`;
+  } else if (op==='mul') {
+    let c=ri(2,9);
+    let [sn,sd]=simplifyFrac(a*c,denom);
+    ans = sd===1?`${sn}`:`${sn}/${sd}`;
+    expr = `${fracHTML(a,denom)} × ${c} = ___`;
+  } else if (op==='div') {
+    let c=ri(2,9);
+    let [sn,sd]=simplifyFrac(a,c);
+    ans = sd===1?`${sn}`:`${sn}/${sd}`;
+    expr = `${fracHTML(a,denom)} ÷ ${c} = ___`;
+  }
+  return {expr, ans};
+}
+
+function genMixed(cfg, fmt) {
+  let max = Math.min(cfg.addMax, 1000);
+  let steps = cfg.features.mixSteps || 2;
+  let patterns = [
+    () => { let a=ri(1,max),b=ri(1,max),c=ri(1,max); return {e:`${a} + ${b} + ${c}`, a:a+b+c}; },
+    () => { let a=ri(1,max),b=ri(1,max); let s=a+b,c=ri(1,Math.min(s-1,max)); return {e:`${a} + ${b} - ${c}`, a:s-c}; },
+    () => { let a=ri(1,max),b=ri(1,Math.min(a,max)); let d=a-b,c=ri(1,max); return {e:`${a} - ${b} + ${c}`, a:d+c}; },
+    () => { let a=ri(1,max),b=ri(1,Math.min(a-1,max)); let d=a-b,c=ri(1,Math.min(d-1,max)||1); return {e:`${a} - ${b} - ${c}`, a:d-c}; },
+    () => { let a=ri(2,9),b=ri(2,9),p=a*b,c=ri(1,max); return {e:`${a} × ${b} + ${c}`, a:p+c}; },
+    () => { let a=ri(2,9),b=ri(2,9),p=a*b,c=ri(1,Math.min(p-1,max)); return {e:`${a} × ${b} - ${c}`, a:p-c}; },
+    () => { let d=ri(2,9),q=ri(2,9),a=d*q,c=ri(1,max); return {e:`${a} ÷ ${d} + ${c}`, a:q+c}; },
+    () => { let d=ri(2,9),q=ri(2,9),a=d*q,c=ri(1,q-1); return {e:`${a} ÷ ${d} - ${c}`, a:q-c}; },
+  ];
+  let p = pick(patterns)();
+  return {expr: p.e + ' = ___', ans: p.a};
+}
+
+// ============================================================
+//  NEW-TYPE GENERATORS — 思维理解类题型（算理/竖式/应用）
+//  返回 {type, ...} 结构，渲染时按 type 分支处理
+// ============================================================
+// 算理理解题：凑十法 / 拆数 / 乘法分配律的填空式说理
+function genReasoning(preset) {
+  const g = preset.gradeNum;
+  const mk = (expr, ans, hint) => ({ type:'reasoning', expr, ans, hint });
+  if (g <= 1) {
+    // 凑十法：9 + 5 = 10 + ___
+    const a = ri(2,9), b = ri(2,9);
+    const need = 10 - a;            // 拆 b 补 a 成 10
+    if (b <= need) return mk(`${a} + ${b} = ___`, a+b, '想：先拆数凑十');
+    const rest = b - need;
+    return mk(`${a} + ${b} = 10 + ___`, rest, '想：把' + b + '拆成' + need + '和' + rest);
+  }
+  if (g === 2) {
+    // 拆数加法：46 + 25 = 46 + 20 + ___
+    const tens = ri(1,9), ones = ri(1,9);
+    const a = ri(1,9)*10 + ri(0,9), b = tens*10 + ones;
+    if (ones === 0) return mk(`${a} + ${b} = ${a} + ___`, tens*10, '想：25 = 20 + 5');
+    return mk(`${a} + ${b} = ${a} + ${tens*10} + ___`, ones, '想：先加整十，再加个位');
+  }
+  if (g === 3) {
+    // 乘法分配律：25 × 4 = 20 × 4 + ___ × 4
+    const a = ri(2,9)*10 + ri(1,9), m = ri(2,9);
+    const base = Math.floor(a/10)*10, rest = a - base;
+    if (rest === 0) return mk(`${a} × ${m} = ___`, a*m, '想：' + a + '×' + m);
+    return mk(`${a} × ${m} = ${base} × ${m} + ___ × ${m}`, rest, '想：' + a + ' = ' + base + ' + ' + rest);
+  }
+  // 4年级+：乘法分配律（两位数拆成整十+个位）
+  const a = ri(2,9), b = ri(1,9)*10 + ri(1,9);
+  const base = Math.floor(b/10)*10, rest = b - base;
+  if (rest === 0) return mk(`${a} × ${b} = ___`, a*b, '想：' + a + '×' + b);
+  return mk(`${a} × ${b} = ${a} × ${base} + ${a} × ___`, rest, '想：' + b + ' = ' + base + ' + ' + rest);
+}
+
+// 竖式计算：返回 {type:'vertical', a, b, op, ans, expr}
+function genVertical(preset) {
+  const g = preset.gradeNum;
+  if (g <= 1) {
+    // 两位数 ± 一位数 / 整十数
+    const r = Math.random();
+    if (r < 0.5) {
+      const a = ri(11,99), b = ri(2,9);
+      return { type:'vertical', a, b, op:'+', ans:a+b, expr:`${a} + ${b} = ___` };
+    }
+    const a = ri(11,99), b = ri(2,9);
+    return { type:'vertical', a, b, op:'-', ans:a-b, expr:`${a} - ${b} = ___` };
+  }
+  if (g === 2) {
+    const r = Math.random();
+    if (r < 0.5) {
+      const a = ri(11,99), b = ri(11,99);
+      if (a+b > 200) b = ri(11, Math.max(11, 200-a));
+      return { type:'vertical', a, b, op:'+', ans:a+b, expr:`${a} + ${b} = ___` };
+    }
+    const a = ri(11,99), b = ri(11,a);
+    return { type:'vertical', a, b, op:'-', ans:a-b, expr:`${a} - ${b} = ___` };
+  }
+  if (g === 3) {
+    const r = Math.random();
+    if (r < 0.5) {
+      const a = ri(11,99), b = ri(2,9);
+      return { type:'vertical', a, b, op:'×', ans:a*b, expr:`${a} × ${b} = ___` };
+    }
+    const d = ri(2,9), q = ri(11,99), a = d*q;
+    return { type:'vertical', a, b:d, op:'÷', ans:q, expr:`${a} ÷ ${d} = ___` };
+  }
+  // 4年级
+  const r = Math.random();
+  if (r < 0.5) {
+    const a = ri(101,999), b = ri(2,9);
+    return { type:'vertical', a, b, op:'×', ans:a*b, expr:`${a} × ${b} = ___` };
+  }
+  const a = ri(11,99), b = ri(11,99), s = a*b;
+  return { type:'vertical', a:s, b, op:'÷', ans:a, expr:`${s} ÷ ${b} = ___` };
+}
+
+// 生活应用题：真实情境，按年级选模板。expr 为完整题干（用于去重/在线答题）
+function genWordProblem(preset) {
+  const g = preset.gradeNum;
+  const mk = (text, question, ans) => ({ type:'word', text, question, ans, expr:text + question });
+  if (g <= 1) {
+    const a = ri(2,9), b = ri(2,9);
+    return mk(`小明有 ${a} 个苹果，妈妈又买了 ${b} 个，`, `现在一共有多少个苹果？`, a+b);
+  }
+  if (g === 2) {
+    const r = Math.random();
+    if (r < 0.5) {
+      const a = ri(20,99), b = ri(1,Math.min(19,a-1));
+      return mk(`图书角有 ${a} 本书，借走了 ${b} 本，`, `还剩多少本？`, a-b);
+    }
+    const a = ri(2,9), b = ri(2,9);
+    return mk(`每排坐 ${a} 人，有 ${b} 排，`, `一共可以坐多少人？`, a*b);
+  }
+  if (g === 3) {
+    const r = Math.random();
+    if (r < 0.5) {
+      const d = ri(2,9), q = ri(11,99), a = d*q;
+      return mk(`学校买来 ${a} 本练习本，平均分给 ${d} 个班，`, `每班分到多少本？`, q);
+    }
+    const a = ri(2,9), b = ri(11,99);
+    return mk(`一盒彩笔 ${a} 元，买 ${b} 盒，`, `一共要付多少元？`, a*b);
+  }
+  if (g === 4) {
+    const a = ri(11,99), b = ri(2,9), c = ri(10,100);
+    return mk(`每本笔记本 ${a} 元，买 ${b} 本，付了 ${c} 元，`, `应找回多少元？`, Math.max(0, c - a*b));
+  }
+  if (g === 5) {
+    const a = ri(2,9), b = ri(2,9), c = ri(2,9);
+    return mk(`修一条长 ${a*b} 米的路，每天修 ${b} 米，`, `修了 ${c} 天后还剩多少米？`, Math.max(0, a*b - b*c));
+  }
+  // 6年级
+  const a = ri(11,99), b = ri(2,9);
+  return mk(`一箱苹果重 ${a} 千克，卖出其中的 ${1}/${b}，`, `卖出多少千克？`, Math.round(a/b*10)/10);
+}
+
+// ============================================================
+//  DISTRIBUTION & DAY GENERATION (supports multi-preset review mode)
+// ============================================================
+function generateDay(cfg, count, dayIdx) {
+  const presets = cfg.activePresets;
+  const formats = [];
+  if (cfg.fmtStd) formats.push('std');
+  if (cfg.fmtMiss) formats.push('miss');
+  if (formats.length === 0) formats.push('std');
+
+  const problems = [];
+  const seen = new Set();
+  let fallbackIdx = 0;
+  const FALLBACKS = [
+    { expr: '3 + 5 = ___', ans: 8 },
+    { expr: '9 - 4 = ___', ans: 5 },
+    { expr: '2 × 3 = ___', ans: 6 },
+    { expr: '8 ÷ 2 = ___', ans: 4 },
+  ];
+
+  for (let i = 0; i < count; i++) {
+    // 尝试所有 preset，直到找到可用且不重复的题目
+    let p = null;
+    let attempts = 0;
+    const maxAttempts = Math.max(presets.length * 6, 12); // 放宽尝试次数
+    
+    while (attempts < maxAttempts && !p) {
+      const preset = pick(presets);
+      attempts++;
+      
+      // Determine available ops: user-checked ∩ preset-supported
+      const availOps = [];
+      if (cfg.ops.add && preset.ops.add) availOps.push('add');
+      if (cfg.ops.sub && preset.ops.sub) availOps.push('sub');
+      if (cfg.ops.mul && preset.ops.mul) availOps.push('mul');
+      if (cfg.ops.div && preset.ops.div) availOps.push('div');
+      if (cfg.ops.mix && preset.ops.mix) availOps.push('mix');
+      // 思维理解类题型（算理/竖式/应用）
+      if (cfg.ops.reasoning && preset.gradeNum <= 6) availOps.push('reasoning');
+      if (cfg.ops.vertical && preset.gradeNum <= 4) availOps.push('vertical');
+      if (cfg.ops.word && preset.gradeNum >= 1) availOps.push('word');
+      
+      if (availOps.length === 0) continue;
+
+      const op = pick(availOps);
+      const fmt = formats.length > 1 ? pick(formats) : formats[0];
+
+      // Build per-problem config: preset's natural ranges, capped by user rangeMax
+      const effMax = cfg.rangeMax || preset.addMax;
+      const addMax = Math.min(preset.addMax, effMax);
+      const subMax = Math.min(preset.subMax || preset.addMax, effMax);
+      const pcfg = {
+        ops: cfg.ops,
+        addMax, subMax,
+        rangeMin: cfg.rangeMin,
+        mulA: preset.mulA, mulB: preset.mulB,
+        divD: preset.divD, divQ: preset.divQ,
+        divMode: cfg.divMode,
+        carryMode: cfg.carryMode,
+        features: preset.features,
+      };
+
+      // 生成题目
+      if (op==='reasoning') {
+        p = genReasoning(preset);
+      } else if (op==='vertical') {
+        p = genVertical(preset);
+      } else if (op==='word') {
+        p = genWordProblem(preset);
+      } else if (preset.features.decimal && (op==='add'||op==='sub'||op==='mul'||op==='div')) {
+        p = genDecimal(pcfg, op, fmt==='miss'?'std':fmt);
+      } else if (preset.features.fraction && (op==='add'||op==='sub'||op==='mul'||op==='div')) {
+        p = genFraction(pcfg, op, fmt==='miss'?'std':fmt);
+      } else if (op==='add') {
+        p = genAdd(pcfg, fmt);
+      } else if (op==='sub') {
+        p = genSub(pcfg, fmt);
+      } else if (op==='mul') {
+        p = genMul(pcfg, fmt);
+      } else if (op==='div') {
+        p = genDiv(pcfg, fmt);
+      } else if (op==='mix') {
+        p = genMixed(pcfg, fmt);
+      }
+      
+      // 去重检查：重复则继续重试
+      if (p && seen.has(p.expr)) { p = null; }
+    }
+    
+    // 确保题目不重复
+    if (p) {
+      seen.add(p.expr);
+      problems.push(p);
+    } else {
+      // 兜底：用备选题（循环使用，避免完全一样）
+      const fb = FALLBACKS[fallbackIdx % FALLBACKS.length];
+      fallbackIdx++;
+      if (seen.has(fb.expr)) {
+        // 备选题也重复时，尝试换一个
+        let alt = null;
+        for (const f of FALLBACKS) {
+          if (!seen.has(f.expr)) { alt = f; break; }
+        }
+        problems.push(alt || fb);
+        if (alt) seen.add(alt.expr);
+      } else {
+        seen.add(fb.expr);
+        problems.push(fb);
+      }
+    }
+  }
+  return shuffle(problems);
+}
+
+// ============================================================
+//  RENDERING
+// ============================================================
+
+
+function renderWorksheet(allDays, cfg) {
+  const fs = cfg.fontSize || '13pt';
+  const cols = cfg.mode === 'daily' ? (cfg.perPageDays >= 4 ? 5 : 4) : 6;
+
+  let html = '';
+  let probCounter = 0;
+  const totalProbs = allDays.reduce((s,d)=>s+d.length, 0);
+
+  // ---- Daily mode ----
+  if (cfg.mode === 'daily') {
+    const dpp = cfg.perPageDays;
+    const totalSheets = Math.ceil(allDays.length / dpp);
+    for (let s = 0; s < totalSheets; s++) {
+      const start = s * dpp, end = Math.min(start + dpp, allDays.length);
+      html += `<div class="sheet" style="--cols:${cols};font-size:${fs}">`;
+      html += renderHead(cfg, s+1, totalSheets, totalProbs, allDays.length);
+      html += '<div class="days">';
+      for (let d = start; d < end; d++) {
+        const probs = allDays[d];
+        html += renderDay(d+1, probs, cfg, ++probCounter - probs.length);
+      }
+      html += '</div>' + '</div>';
+    }
+  } else {
+    // ---- Flat mode ----
+    const all = allDays.flat();
+    const pps = cfg.perPageCount;
+    const totalSheets = Math.ceil(all.length / pps);
+    for (let s = 0; s < totalSheets; s++) {
+      const start = s * pps, end = Math.min(start + pps, all.length);
+      const chunk = all.slice(start, end);
+      html += `<div class="sheet" style="--cols:${cols};font-size:${fs}">`;
+      html += renderHead(cfg, s+1, totalSheets, totalProbs, 0);
+      const mixCls = cfg.ops.mix ? ' mix-mode' : '';
+      html += `<div class="problems-flat${mixCls}">`;
+      for (let i = 0; i < chunk.length; i++) {
+        const idx = start + i + 1;
+        html += renderProblem(chunk[i], idx, cfg, 'flat');
+      }
+      html += '</div>' + '</div>';
+    }
+  }
+
+  // ---- Answer sheets ----
+  if (cfg.showAnswer) {
+    html += renderAnswerSheets(allDays, cfg, cols);
+  }
+
+  return html;
+}
+
+function renderHead(cfg, pgNum, totalSheets, totalProbs, totalDays) {
+  let sub = cfg.mode === 'daily'
+    ? `${cfg.gradeLabel} · ${totalDays}天 · 每天${cfg.perDay}题`
+    : `${cfg.gradeLabel} · 共${totalProbs}题`;
+  return `<div class="page-head">
+    <div><span class="title">${cfg.gradeLabel}口算练习</span><span class="sub">${sub}</span></div>
+    <span class="pgnum">第 ${pgNum} / ${totalSheets} 页</span>
+  </div>`;
+}
+
+function renderDay(dayNum, probs, cfg, startIdx) {
+  let meta = '';
+  if (cfg.infoClass) meta += '班级<span class="fill"></span>';
+  if (cfg.infoName) meta += '姓名<span class="fill"></span>';
+  if (cfg.infoDate) meta += '日期<span class="fill"></span>';
+  if (cfg.infoTime) meta += '用时<span class="fill"></span>分';
+  if (cfg.infoScore) meta += `正确<span class="fill"></span>/${probs.length}`;
+  if (!meta) meta = '&nbsp;';
+
+  let inner = '';
+  for (let i = 0; i < probs.length; i++) {
+    inner += renderProblem(probs[i], startIdx + i + 1, cfg, 'daily');
+  }
+  const mixCls = cfg.ops.mix ? ' mix-mode' : '';
+  return `<div class="day">
+    <div class="day-head"><span class="day-tag">第 ${dayNum} 天</span><span class="day-meta">${meta}</span></div>
+    <div class="problems${mixCls}">${inner}</div>
+  </div>`;
+}
+
+function renderProblem(p, idx, cfg, mode) {
+  const showNum = mode === 'flat';
+  const numHtml = showNum ? `<span class="pnum">${idx}.</span>` : '';
+
+  // 竖式计算：CSS 网格竖式排版
+  if (p.type === 'vertical') {
+    const digitsA = String(p.a).length, digitsB = String(p.b).length;
+    const width = Math.max(digitsA, digitsB) + 2;
+    return `<div class="problem problem-vertical" style="--vd:${width}">
+      ${numHtml}
+      <span class="v-box">
+        <span class="v-num">${p.a}</span>
+        <span class="v-row"><span class="v-op">${p.op}</span><span class="v-num">${p.b}</span></span>
+        <span class="v-line"></span>
+        <span class="v-ans"></span>
+      </span>
+    </div>`;
+  }
+
+  // 生活应用题：整行显示
+  if (p.type === 'word') {
+    return `<div class="problem problem-word">
+      ${numHtml}
+      <span class="word-text">${p.text}${p.question}</span>
+      <span class="word-answer">答：<span class="word-fill"></span></span>
+    </div>`;
+  }
+
+  // 算理理解题：带提示
+  if (p.type === 'reasoning') {
+    return `<div class="problem problem-reasoning">
+      ${numHtml}
+      <span class="expr">${p.expr}</span>
+      ${p.hint ? `<span class="r-hint">${p.hint}</span>` : ''}
+    </div>`;
+  }
+
+  return `<div class="problem">
+    ${numHtml}
+    <span class="expr">${p.expr}</span>
+  </div>`;
+}
+
+function renderAnswerSheets(allDays, cfg, cols) {
+  let html = '';
+  const allProbs = cfg.mode === 'daily'
+    ? allDays.map((d,i)=>({day:i+1,probs:d}))
+    : [{day:0, probs:allDays.flat()}];
+  const perSheet = 12; // days per answer sheet
+  const sheets = Math.ceil(allProbs.length / perSheet);
+  for (let s=0;s<sheets;s++){
+    const start=s*perSheet, end=Math.min(start+perSheet, allProbs.length);
+    html += `<div class="sheet" style="font-size:11pt">`;
+    html += `<div class="page-head"><div><span class="title">答案</span><span class="sub">${cfg.gradeLabel}</span></div><span class="pgnum">答案 ${s+1}/${sheets}</span></div>`;
+    html += '<div class="days">';
+    for (let d=start; d<end; d++){
+      const {day,probs} = allProbs[d];
+      let items = probs.map((p,i)=>`<span class="ans-item"><span class="ai-n">${i+1}.</span><span class="ai-v">${p.ans}</span></span>`).join('');
+      html += `<div class="ans-block"><div class="ans-day">${cfg.mode==='daily'?'第'+day+'天':'答案'}</div><div class="ans-grid">${items}</div></div>`;
+    }
+    html += '</div></div>';
+  }
+  return html;
+}
+
+// ============================================================
+//  SETTINGS READ/WRITE
+// ============================================================
+function readSettings() {
+  const activePresets = getActivePresets();
+  const basePreset = activePresets[0];
+  const ops = {
+    add: document.getElementById('opAdd').checked,
+    sub: document.getElementById('opSub').checked,
+    mul: document.getElementById('opMul').checked,
+    div: document.getElementById('opDiv').checked,
+    mix: document.getElementById('opMix').checked,
+    reasoning: (document.getElementById('opReason')||{}).checked === true,
+    word: (document.getElementById('opWord')||{}).checked === true,
+  };
+  const rangeMin = parseInt(document.getElementById('rangeMin').value) || 0;
+  const rangeMax = parseInt(document.getElementById('rangeMax').value) || basePreset.addMax;
+
+  const scopeMode = document.getElementById('scopeMode').value;
+  let gradeLabel;
+  if (scopeMode === 'focus') {
+    gradeLabel = basePreset.label;
+  } else {
+    const gradeNum = parseInt(document.getElementById('grade').value);
+    gradeLabel = `一至${GRADE_NAMES[gradeNum-1]}年级复习`;
+  }
+
+  return {
+    activePresets,
+    gradeLabel,
+    scopeMode,
+    ops,
+    rangeMin, rangeMax,
+    divMode: document.getElementById('divMode').value,
+    carryMode: document.getElementById('carryMode').value,
+    perDay: parseInt(document.getElementById('perDay').value) || 20,
+    days: parseInt(document.getElementById('days').value) || 50,
+    fmtStd: document.getElementById('fmtStd').checked,
+    fmtMiss: document.getElementById('fmtMiss').checked,
+    mode: document.getElementById('mode').value,
+    perPageDays: parseInt(document.getElementById('perPageDays').value) || 3,
+    perPageCount: parseInt(document.getElementById('perPageCount').value) || 50,
+    fontSize: document.getElementById('fontSize').value,
+    infoClass: document.getElementById('infoClass').checked,
+    infoName: document.getElementById('infoName').checked,
+    infoDate: document.getElementById('infoDate').checked,
+    infoTime: document.getElementById('infoTime').checked,
+    infoScore: document.getElementById('infoScore').checked,
+    showAnswer: document.getElementById('showAnswer').checked,
+  };
+}
+
+function saveSettings() {
+  try {
+    const fields = ['scopeMode','grade','perDay','days','rangeMin','rangeMax','divMode','carryMode',
+      'fmtStd','fmtMiss','mode','perPageDays','perPageCount','fontSize',
+      'infoClass','infoName','infoDate','infoTime','infoScore','showAnswer',
+      'opAdd','opSub','opMul','opDiv','opMix','opReason','opWord'];
+    const s = {};
+    fields.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      s[id] = el.type === 'checkbox' ? el.checked : el.value;
+    });
+    localStorage.setItem('mathTool', JSON.stringify(s));
+  } catch(e){}
+}
+
+function loadSettings() {
+  try {
+    const s = JSON.parse(localStorage.getItem('mathTool')||'{}');
+    for (const id in s) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      if (el.type==='checkbox') el.checked = s[id];
+      else el.value = s[id];
+    }
+    return Object.keys(s).length > 0;
+  } catch(e){ return false; }
+}
+
+// ============================================================
+//  SCOPE & GRADE SELECTION — 复习模式 / 专项模式
+// ============================================================
+const GRADE_REVIEW = [
+  {v:'1', t:'一年级（全）'},
+  {v:'2', t:'二年级（全）'},
+  {v:'3', t:'三年级（全）'},
+  {v:'4', t:'四年级（全）'},
+  {v:'5', t:'五年级（全）'},
+  {v:'6', t:'六年级（全）'},
+];
+const ALL_SEMESTER_KEYS = ['1上','1下','2上','2下','3上','3下','4上','4下','5上','5下','6上','6下'];
+const GRADE_NAMES = ['一','二','三','四','五','六'];
+
+function onScopeModeChange() {
+  const mode = document.getElementById('scopeMode').value;
+  const sel = document.getElementById('grade');
+  sel.innerHTML = '';
+  if (mode === 'review') {
+    document.getElementById('gradeLabel2').textContent = '复习到几年级';
+    document.getElementById('scopeHint').textContent = '覆盖该年级及以下所有知识点，适合假期复习';
+    GRADE_REVIEW.forEach(g => {
+      const opt = document.createElement('option');
+      opt.value = g.v;
+      opt.textContent = g.t;
+      sel.appendChild(opt);
+    });
+  } else {
+    document.getElementById('gradeLabel2').textContent = '年级学期';
+    document.getElementById('scopeHint').textContent = '只练选定学期的内容，适合预习/巩固当前进度';
+    ALL_SEMESTER_KEYS.forEach(key => {
+      const opt = document.createElement('option');
+      opt.value = key;
+      opt.textContent = PRESETS[key].label;
+      sel.appendChild(opt);
+    });
+  }
+  onGradeChange();
+  saveSettings();
+}
+
+function getActivePresets() {
+  const mode = document.getElementById('scopeMode').value;
+  const gradeVal = document.getElementById('grade').value;
+  if (mode === 'focus') {
+    return [PRESETS[gradeVal]];
+  }
+  const gradeNum = parseInt(gradeVal);
+  const cutoff = gradeNum * 2;
+  return ALL_SEMESTER_KEYS.slice(0, cutoff).map(k => PRESETS[k]);
+}
+
+// ============================================================
+//  SETTINGS TOOL — 参数化版本，供各子页面使用
+// ============================================================
+function saveSettingsTool(name, fields) {
+  try {
+    const s = {};
+    fields.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      s[id] = el.type === 'checkbox' ? el.checked : el.value;
+    });
+    localStorage.setItem(name, JSON.stringify(s));
+  } catch(e){}
+}
+
+function loadSettingsTool(name, fields) {
+  try {
+    const s = JSON.parse(localStorage.getItem(name) || '{}');
+    fields.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el || s[id] === undefined) return;
+      if (el.type === 'checkbox') el.checked = s[id];
+      else el.value = s[id];
+    });
+    return s;
+  } catch(e){ return {}; }
+}
+
+// ============================================================
+//  SIDEBAR TOGGLE — 移动端侧边栏开关
+// ============================================================
+function toggleSidebar() {
+  const sidebar = document.querySelector('.sidebar');
+  const overlay = document.querySelector('.sidebar-overlay');
+  if (!sidebar) return;
+  sidebar.classList.toggle('open');
+  if (overlay) {
+    overlay.classList.toggle('show');
+    overlay.onclick = function() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+    };
+  }
+}
+
+// Close sidebar on overlay click
+document.addEventListener('DOMContentLoaded', function() {
+  const overlay = document.querySelector('.sidebar-overlay');
+  if (overlay) {
+    overlay.addEventListener('click', function() {
+      const sidebar = document.querySelector('.sidebar');
+      if (sidebar) sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+    });
+  }
+});
+
+// ============================================================
+//  水印 & 打印次数追踪
+// ============================================================
+const WATERMARK_KEY = 'printWorkbench_watermarkText';
+const PRINT_COUNT_KEY = 'printWorkbench_printCount';
+const PRINT_LIMIT = 3; // 打印达到 N 次后加水印
+const DEFAULT_WATERMARK = '小学练习工具箱 · 仅供个人学习使用';
+
+function getWatermarkText() {
+  try {
+    const t = localStorage.getItem(WATERMARK_KEY);
+    return t && t.trim() ? t.trim() : DEFAULT_WATERMARK;
+  } catch(e) { return DEFAULT_WATERMARK; }
+}
+
+// 获取打印次数
+function getPrintCount() {
+  try {
+    const s = JSON.parse(localStorage.getItem(PRINT_COUNT_KEY) || '{}');
+    const today = new Date().toDateString();
+    if (s.date !== today) {
+      s.count = 0;
+      s.date = today;
+      localStorage.setItem(PRINT_COUNT_KEY, JSON.stringify(s));
+    }
+    return s.count || 0;
+  } catch(e) { return 0; }
+}
+
+// 记录一次打印
+function recordPrint() {
+  try {
+    const s = JSON.parse(localStorage.getItem(PRINT_COUNT_KEY) || '{"date":"","count":0}');
+    s.count = (s.count || 0) + 1;
+    s.date = new Date().toDateString();
+    localStorage.setItem(PRINT_COUNT_KEY, JSON.stringify(s));
+    updateWatermark();
+  } catch(e){}
+}
+
+// 更新水印显示（全页斜向均匀分布）
+function updateWatermark() {
+  // 检查是否已有水印容器
+  let el = document.getElementById('pw-watermark');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'pw-watermark';
+    el.setAttribute('data-text', getWatermarkText());
+    // 插入到 .preview-wrap 中，只覆盖右侧展示区域
+    const previewWrap = document.querySelector('.preview-wrap');
+    if (previewWrap) {
+      previewWrap.appendChild(el);
+    } else {
+      document.body.appendChild(el);
+    }
+  }
+  // 更新水印文本并重新生成背景
+  const text = getWatermarkText();
+  el.setAttribute('data-text', text);
+  applyWatermarkStyle(el, text);
+}
+
+// 应用水印样式（使用 CSS background 实现均匀分布）
+function applyWatermarkStyle(el, text) {
+  // 创建 SVG 水印图案
+  const svg = createWatermarkSVG(text);
+  const svgDataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+
+  // 应用样式 - 只覆盖右侧展示区域 (.preview-wrap)
+  el.style.cssText = `
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: url("${svgDataUri}");
+    background-repeat: repeat;
+    background-size: 240px 160px;
+    background-position: center;
+    opacity: 1;
+    display: block;
+  `;
+}
+
+// 创建 SVG 水印图案
+function createWatermarkSVG(text) {
+  // 构建多行文本（3x3 网格覆盖）
+  const lines = [];
+  for (let i = 0; i < 3; i++) {
+    const row = [];
+    for (let j = 0; j < 3; j++) {
+      row.push(text);
+    }
+    lines.push(row.join('　　'));
+  }
+  const content = lines.join('\n');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160">
+    <defs>
+      <pattern id="wm" x="0" y="0" width="240" height="160" patternUnits="userSpaceOnUse">
+        <text x="120" y="85" font-family="PingFang SC, Microsoft YaHei, sans-serif"
+              font-size="13" font-weight="500" fill="rgba(0,0,0,0.06)"
+              text-anchor="middle" transform="rotate(-30, 120, 80)">
+          ${content.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}
+        </text>
+      </pattern>
+    </defs>
+    <rect width="240" height="160" fill="url(#wm)"/>
+  </svg>`;
+}
+
+// ============================================================
+//  支持弹窗
+// ============================================================
+function showSupportModal() {
+  let el = document.getElementById('pw-support-modal');
+  if (el) { el.remove(); }
+  el = document.createElement('div');
+  el.id = 'pw-support-modal';
+  el.className = 'pw-modal-overlay';
+  el.innerHTML = `
+    <div class="pw-modal">
+      <button class="pw-modal-close" onclick="this.parentElement.parentElement.remove()">✕</button>
+      <div class="pw-modal-icon">💖</div>
+      <div class="pw-modal-title">感谢支持</div>
+      <div class="pw-modal-body">
+        <p>小学数学练习站完全免费<br>无广告 · 不收一分钱</p>
+        <p style="color:#888;font-size:13px;margin:12px 0">如果这个工具帮到了您<br>可以扫下面的码请我喝杯咖啡 ☕</p>
+        <div class="pw-zanshang">
+          <img src="zanshang.png" alt="赞赏码" />
+        </div>
+        <p class="pw-zanshang-tip">打开微信扫一扫即可</p>
+        <div class="pw-divider"></div>
+        <p class="pw-hint">感谢您让这个项目继续下去 ❤️</p>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(el);
+  el.addEventListener('click', function(e) {
+    if (e.target === el) el.remove();
+  });
+}
+
+function applyWatermark() {
+  const input = document.getElementById('pw-watermark-input');
+  if (input && input.value.trim()) {
+    setWatermarkText(input.value.trim());
+    const preview = document.getElementById('pw-watermark-preview');
+    if (preview) preview.style.display = 'block';
+    updateWatermark();
+  }
+}
+
+// 重写 window.print 以追踪次数
+const _origPrint = window.print.bind(window);
+window.print = function() {
+  recordPrint();
+  _origPrint();
+};
+
+// 页面加载时初始化水印
+document.addEventListener('DOMContentLoaded', updateWatermark);
+// 同时触发一次，确保 SPA 场景下也能正确初始化
+if (document.readyState !== 'loading') updateWatermark();
+
+</script>
+  <script>
+
+const TOOL_FIELDS = ['grade','displayMode','fontSize','showExample'];
+
+// ============================================================
+//  数学公式库 — 按年级+分类
+// ============================================================
+const FORMULAS = {
+  1: {
+    label: '一年级',
+    categories: {
+      '20以内加减法': [
+        {formula:'进位加法', rule:'凑十法：拆小数，凑大数', example:'8+5=8+2+3=10+3=13', tip:'见8想2，见9想1'},
+        {formula:'退位减法', rule:'破十法：被减数拆成10和几', example:'13-8=10-8+3=2+3=5', tip:'见8想2，10-2=8'},
+      ],
+      '认识图形': [
+        {formula:'长方形', rule:'对边相等，4个直角', example:'📐 课本封面是长方形', tip:'长长方方'},
+        {formula:'正方形', rule:'四条边都相等，4个直角', example:'📐 方桌桌面是正方形', tip:'四四方方'},
+        {formula:'三角形', rule:'三条边，三个角', example:'📐 三角形旗', tip:'三个角'},
+        {formula:'圆', rule:'没有尖尖的角，是弯曲的线', example:'📐 硬币是圆形的', tip:'圆溜溜'},
+      ],
+    }
+  },
+  2: {
+    label: '二年级',
+    categories: {
+      '乘法口诀': [
+        {formula:'1-9的乘法口诀', rule:'二二得四，三三得九……九九八十一', example:'7×8=56，6×9=54', tip:'每天背一遍，牢固掌握'},
+      ],
+      '长度单位': [
+        {formula:'米与厘米', rule:'1米 = 100厘米', example:'教室长约8米，铅笔长约15厘米', tip:'米用m表示，厘米用cm表示'},
+        {formula:'1米=10分米', rule:'1米 = 10分米 = 100厘米', example:'课桌高约7分米', tip:'分米用dm表示'},
+      ],
+      '角的认识': [
+        {formula:'直角', rule:'等于90度，像"□"的角', example:'书本的角是直角', tip:'用三角板的直角去比'},
+        {formula:'锐角', rule:'比直角小', example:'三角形的小角', tip:'尖尖的角'},
+        {formula:'钝角', rule:'比直角大', example:'打开的扇子角度', tip:'比直角胖'},
+      ],
+    }
+  },
+  3: {
+    label: '三年级',
+    categories: {
+      '周长': [
+        {formula:'长方形周长', rule:'C = (长 + 宽) × 2', example:'长5cm宽3cm → C=(5+3)×2=16cm', tip:'先加后乘2'},
+        {formula:'正方形周长', rule:'C = 边长 × 4', example:'边长6cm → C=6×4=24cm', tip:'四条边相等'},
+      ],
+      '面积': [
+        {formula:'长方形面积', rule:'S = 长 × 宽', example:'长5cm宽3cm → S=5×3=15cm²', tip:'注意单位是平方'},
+        {formula:'正方形面积', rule:'S = 边长 × 边长', example:'边长6cm → S=6×6=36cm²', tip:'边长乘自己'},
+        {formula:'面积单位换算', rule:'1平方米=100平方分米，1平方分米=100平方厘米', example:'3m²=300dm²', tip:'进率是100'},
+      ],
+      '时间': [
+        {formula:'时间单位换算', rule:'1时=60分，1分=60秒', example:'2时=120分，90分=1时30分', tip:'时→分乘60，分→时除以60'},
+      ],
+      '质量': [
+        {formula:'质量单位换算', rule:'1吨=1000千克，1千克=1000克', example:'3吨=3000千克，5000克=5千克', tip:'吨→千克乘1000'},
+      ],
+    }
+  },
+  4: {
+    label: '四年级',
+    categories: {
+      '运算定律': [
+        {formula:'加法交换律', rule:'a + b = b + a', example:'35+68=68+35', tip:'交换位置结果不变'},
+        {formula:'加法结合律', rule:'(a+b)+c = a+(b+c)', example:'(28+37)+63=28+(37+63)', tip:'先算好算的'},
+        {formula:'乘法交换律', rule:'a × b = b × a', example:'25×37×4=25×4×37=3700', tip:'凑整先算'},
+        {formula:'乘法结合律', rule:'(a×b)×c = a×(b×c)', example:'(125×8)×17=1000×17=17000', tip:'125配8，25配4'},
+        {formula:'乘法分配律', rule:'(a+b)×c = a×c + b×c', example:'(100+2)×34=3400+68=3468', tip:'拆开分别乘再相加'},
+      ],
+      '三角形': [
+        {formula:'三角形内角和', rule:'三角形内角和 = 180°', example:'已知两个角60°、70°，第三个角=180-60-70=50°', tip:'三个角加起来180'},
+        {formula:'三角形分类', rule:'按角：锐角三角形、直角三角形、钝角三角形\n按边：等腰三角形、等边三角形', example:'等边三角形是特殊的等腰三角形', tip:'三条边相等=三个角都是60°'},
+      ],
+      '运算定律应用': [
+        {formula:'简便计算', rule:'利用运算定律使计算简便', example:'36×25=9×4×25=9×100=900\n48×101=48×(100+1)=4800+48=4848', tip:'凑整是核心'},
+      ],
+    }
+  },
+  5: {
+    label: '五年级',
+    categories: {
+      '多边形面积': [
+        {formula:'平行四边形面积', rule:'S = 底 × 高（S = ah）', example:'底8cm高5cm → S=8×5=40cm²', tip:'高必须是对应底边的高'},
+        {formula:'三角形面积', rule:'S = 底 × 高 ÷ 2（S = ah÷2）', example:'底10cm高6cm → S=10×6÷2=30cm²', tip:'记得除以2'},
+        {formula:'梯形面积', rule:'S = (上底 + 下底) × 高 ÷ 2（S=(a+b)h÷2）', example:'上底3下底5高4 → S=(3+5)×4÷2=16cm²', tip:'先加再乘高再除以2'},
+      ],
+      '小数乘除法': [
+        {formula:'小数乘法', rule:'先按整数乘法算，再看因数一共有几位小数', example:'2.5×0.4=1.00=1', tip:'末尾0可以省略'},
+        {formula:'小数除法', rule:'除数变整数，被除数同步移位', example:'4.8÷0.6=48÷6=8', tip:'除几位移几位'},
+      ],
+      '因数与倍数': [
+        {formula:'2的倍数特征', rule:'个位是0、2、4、6、8', example:'12、28、100都是2的倍数', tip:'偶数'},
+        {formula:'3的倍数特征', rule:'各位数字之和是3的倍数', example:'123→1+2+3=6，是3的倍数', tip:'把各位数字加起来'},
+        {formula:'5的倍数特征', rule:'个位是0或5', example:'15、100、205都是5的倍数', tip:'个位0或5'},
+        {formula:'质数与合数', rule:'质数：只有1和本身两个因数\n合数：有3个或更多因数', example:'2,3,5,7,11是质数；4,6,8,9是合数', tip:'1既不是质数也不是合数'},
+      ],
+    }
+  },
+  6: {
+    label: '六年级',
+    categories: {
+      '圆': [
+        {formula:'圆的周长', rule:'C = πd = 2πr（d是直径，r是半径）', example:'r=5cm → C=2×3.14×5=31.4cm', tip:'π≈3.14'},
+        {formula:'圆的面积', rule:'S = πr²', example:'r=5cm → S=3.14×25=78.5cm²', tip:'半径先平方再乘π'},
+        {formula:'半圆的周长', rule:'C = πr + 2r = r(π+2)', example:'r=5cm → C=5×(3.14+2)=25.7cm', tip:'半圆弧+直径'},
+        {formula:'半圆的面积', rule:'S = πr² ÷ 2', example:'r=5cm → S=78.5÷2=39.25cm²', tip:'圆面积除以2'},
+      ],
+      '立体图形': [
+        {formula:'长方体体积', rule:'V = 长×宽×高（V=abh）', example:'长5宽3高4 → V=5×3×4=60cm³', tip:'底面积×高'},
+        {formula:'正方体体积', rule:'V = 棱长³', example:'棱长5cm → V=5×5×5=125cm³', tip:'棱长乘自己3次'},
+        {formula:'圆柱体积', rule:'V = πr²h', example:'r=3h=10 → V=3.14×9×10=282.6cm³', tip:'底面积×高'},
+        {formula:'圆锥体积', rule:'V = πr²h ÷ 3', example:'r=3h=10 → V=282.6÷3=94.2cm³', tip:'等底等高的圆柱的1/3'},
+      ],
+      '百分数': [
+        {formula:'百分数与分数互化', rule:'百分数→分数：写成/100再约分\n分数→百分数：先化成小数再乘100%', example:'75%=3/4，3/5=60%', tip:'除以100即得小数'},
+        {formula:'百分数与小数互化', rule:'百分数→小数：去掉%除以100\n小数→百分数：乘100%加%', example:'25%=0.25，1.5=150%', tip:'小数点移动两位'},
+        {formula:'求一个数是另一个数的百分之几', rule:'百分比 = 比较量 ÷ 标准量 × 100%', example:'80是200的百分之几？80÷200=40%', tip:'比较量÷标准量'},
+        {formula:'求比一个数多/少百分之几', rule:'(差值 ÷ 标准量) × 100%', example:'80比100少百分之几？(100-80)÷100=20%', tip:'差值÷单位1'},
+      ],
+      '比和比例': [
+        {formula:'比的基本性质', rule:'比的前项和后项同时乘或除以相同的数（0除外），比值不变', example:'6:8=3:4', tip:'和分数约分类似'},
+        {formula:'比例的基本性质', rule:'两个外项的积等于两个内项的积', example:'a:b=c:d → ad=bc', tip:'内项积=外项积'},
+        {formula:'正比例', rule:'y/x = k（k一定），图像是过原点的直线', example:'速度一定，路程和时间成正比例', tip:'比值一定'},
+        {formula:'反比例', rule:'xy = k（k一定）', example:'路程一定，速度和时间成反比例', tip:'积一定'},
+      ],
+    }
+  }
+};
+
+function onGradeChange() {
+  const g = parseInt(document.getElementById('grade').value);
+  (document.getElementById('gradeHint')||{}).textContent = FORMULAS[g]?.label + '公式定理参考表';
+  renderCategories(g);
+  saveSettingsTool('mathTool', TOOL_FIELDS);
+}
+
+function renderCategories(grade) {
+  const data = FORMULAS[grade];
+  if (!data) return;
+  const container = document.getElementById('categoryChecks');
+  container.innerHTML = '';
+  const cats = Object.keys(data.categories);
+  cats.forEach((cat, i) => {
+    const label = document.createElement('label');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.id = 'cat_' + cat;
+    cb.checked = i < 2;
+    cb.onchange = () => saveSettingsTool('mathTool', TOOL_FIELDS);
+    label.appendChild(cb);
+    label.appendChild(document.createTextNode(' ' + cat));
+    container.appendChild(label);
+  });
+}
+
+function buildData() {
+  const grade = parseInt(document.getElementById('grade').value);
+  const data = FORMULAS[grade];
+  if (!data) return null;
+
+  const checkedCats = [];
+  Object.keys(data.categories).forEach(cat => {
+    const cb = document.getElementById('cat_' + cat);
+    if (cb && cb.checked) checkedCats.push(cat);
+  });
+  if (checkedCats.length === 0) checkedCats.push(Object.keys(data.categories)[0]);
+
+  const allFormulas = [];
+  checkedCats.forEach(cat => {
+    data.categories[cat].forEach(f => {
+      allFormulas.push({...f, category: cat});
+    });
+  });
+
+  return {
+    formulas: allFormulas,
+    label: data.label,
+    categories: checkedCats
+  };
+}
+
+function generate() {
+  const data = buildData();
+  if (!data) return;
+  const { formulas, label } = data;
+  const displayMode = document.getElementById('displayMode').value;
+  const fs = document.getElementById('fontSize').value;
+  const showExample = document.getElementById('showExample').checked;
+  const total = formulas.length;
+
+  let html = `<div class="sheet formula-sheet" style="font-size:${fs}">`;
+  html += `<div class="page-head"><div><span class="title">${label}数学公式定理</span><span class="sub">共 ${total} 个公式 · 打印背诵用</span></div></div>`;
+
+  if (displayMode === 'table') {
+    html += '<table class="formula-table">';
+    html += '<tr><th>分类</th><th>公式/定理</th><th>内容</th><th>示例</th><th>提示</th></tr>';
+    let currentCat = '';
+    formulas.forEach(f => {
+      if (f.category !== currentCat) {
+        currentCat = f.category;
+        html += `<tr class="cat-row"><td colspan="5">${currentCat}</td></tr>`;
+      }
+      const ex = showExample ? `<td class="ex">${f.example}</td>` : '<td class="ex">—</td>';
+      html += `<tr>
+        <td class="cat-cell"></td>
+        <td class="formula-name">${f.formula}</td>
+        <td class="formula-rule">${f.rule.replace(/\n/g, '<br>')}</td>
+        ${ex}
+        <td class="tip">${f.tip}</td>
+      </tr>`;
+    });
+    html += '</table>';
+  } else {
+    html += '<div class="formula-cards">';
+    let currentCat = '';
+    formulas.forEach(f => {
+      if (f.category !== currentCat) {
+        currentCat = f.category;
+        html += `<div class="card-cat">${currentCat}</div>`;
+      }
+      const exHtml = showExample ? `<div class="fc-ex">例：${f.example}</div>` : '';
+      html += `<div class="formula-card">
+        <div class="fc-name">${f.formula}</div>
+        <div class="fc-rule">${f.rule.replace(/\n/g, '<br>')}</div>
+        ${exHtml}
+        <div class="fc-tip">💡 ${f.tip}</div>
+      </div>`;
+    });
+    html += '</div>';
+  }
+
+  html += '</div>';
+
+  document.getElementById('worksheet').innerHTML = html;
+  document.getElementById('previewInfo').innerHTML = `<b>${label}数学公式</b> · 共 <b>${total}</b> 个`;
+  saveSettingsTool('mathTool', TOOL_FIELDS);
+}
+
+function init() {
+  const saved = loadSettingsTool('mathTool', TOOL_FIELDS);
+  (document.getElementById('grade')||{}).value = saved.grade || '3';
+  ['displayMode','fontSize','showExample'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el || saved[id] === undefined) return;
+    if (el.type === 'checkbox') el.checked = saved[id]; else el.value = saved[id];
+  });
+  onGradeChange();
+  generate();
+}
+
+init();
+  </script>
+
+</body>
+</html>

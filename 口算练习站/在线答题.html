@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>在线计时答题 · 小学口算</title>
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/quiz-v3.css">
+
+
+<!-- 赞赏区块样式 -->
+
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <span class="m-title">在线计时答题</span>
+  <a class="m-home" href="index.html">首页</a>
+</div>
+<div class="sidebar-overlay"></div>
+<div class="sidebar">
+  <div class="sidebar-scroll">
+    <a class="nav-back" href="index.html"><span class="arrow">←</span> 返回工具箱</a>
+    <h1>在线计时答题</h1>
+    <p class="subtitle">等号后直接输入 · 自动跳转 · 不费纸</p>
+
+    <div class="sgroup">
+      <label>练习范围</label>
+      <select id="scopeMode" onchange="onScopeModeChange()">
+        <option value="review">复习模式（1~X年级综合）</option>
+        <option value="focus">专项模式（指定学期）</option>
+      </select>
+      <p class="hint" id="scopeHint">覆盖该年级及以下所有知识点</p>
+    </div>
+
+    <div class="sgroup">
+      <label id="gradeLabel2">年级</label>
+      <select id="grade" onchange="onGradeChange()"></select>
+      <p class="hint" id="gradeHint"></p>
+    </div>
+
+    <div class="sgroup">
+      <label>题型</label>
+      <div class="checks">
+        <label><input type="checkbox" id="opAdd" checked onchange="onOpsChange()"> 加</label>
+        <label><input type="checkbox" id="opSub" checked onchange="onOpsChange()"> 减</label>
+        <label><input type="checkbox" id="opMul" checked onchange="onOpsChange()"> 乘</label>
+        <label><input type="checkbox" id="opDiv" checked onchange="onOpsChange()"> 除</label>
+        <label><input type="checkbox" id="opMix" onchange="onOpsChange()"> 混合</label>
+      </div>
+    </div>
+
+    <div class="sgroup">
+      <label>练习模式</label>
+      <select id="quizMode" onchange="onQuizModeChange()">
+        <option value="normal" selected>普通模式（全部做完）</option>
+        <option value="sprint">冲刺模式（60秒限时）</option>
+      </select>
+      <p class="hint" id="modeHint">普通：做完所有题 · 冲刺：60秒答对越多越好</p>
+    </div>
+
+    <div class="sgroup">
+      <label>题数</label>
+      <select id="count">
+        <option value="20">20 题</option>
+        <option value="50" selected>50 题</option>
+        <option value="100">100 题</option>
+        <option value="200">200 题</option>
+      </select>
+    </div>
+
+    <div class="sgroup" id="timeGroup">
+      <label>限时</label>
+      <select id="timeLimit">
+        <option value="0">不限时</option>
+        <option value="60">1 分钟</option>
+        <option value="180">3 分钟</option>
+        <option value="300" selected>5 分钟</option>
+        <option value="600">10 分钟</option>
+      </select>
+    </div>
+
+    <div class="sgroup">
+      <label>数值范围上限</label>
+      <div class="range-row">
+        <input type="number" id="rangeMax" value="100" min="1">
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sgroup">
+      <label>错题本</label>
+      <div class="promo-preview" id="wrongBookDisplay">暂无错题</div>
+      <button class="btn-support" id="wrongBookBtn" onclick="startWrongBook()" style="margin-top:6px;width:100%;display:none">📋 只练错题</button>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sgroup">
+      <label>历史最佳</label>
+      <div class="promo-preview" id="historyDisplay">暂无记录</div>
+    </div>
+  </div>
+  <div class="sidebar-bottom">
+    <button class="btn-gen" id="startBtn" onclick="startQuiz()">⚡ 开始答题</button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="toolbar-v2" id="quizToolbar" style="display:none">
+    <span class="info" id="quizProgress" style="font-variant-numeric:tabular-nums;font-weight:600;min-width:70px">0 / 0</span>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="quiz-timer-bar"><div class="quiz-timer-fill" id="timerFill" style="width:100%"></div></div>
+    <span class="info" id="timerText" style="font-variant-numeric:tabular-nums;font-weight:700;min-width:52px;text-align:right;color:var(--accent)">5:00</span>
+    <button class="btn-print" id="submitBtn" onclick="submitQuiz()">✓ 交卷</button>
+  </div>
+  <div class="preview-wrap" id="quizArea">
+    <div class="empty-state-v2">
+      <h2>选择年级和题型，点击「开始答题」</h2>
+      <p>题目后直接输入答案 · 输入完稍等自动判定 · 按 Enter 立即提交</p>
+      <p style="margin-top:8px;font-size:12px;color:var(--text-muted)">💡 只允许输入数字</p>
+    </div>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+  <script src="js/quiz-v3.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>古诗词在线练习 · 填空+选择</title>
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/quiz-v3.css">
+
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <span class="m-title">古诗词练习</span>
+  <a class="m-home" href="index.html">首页</a>
+</div>
+<div class="sidebar-overlay"></div>
+<div class="sidebar">
+  <div class="sidebar-scroll">
+    <a class="nav-back" href="index.html"><span class="arrow">←</span> 返回工具箱</a>
+    <h1>古诗词练习</h1>
+    <p class="subtitle">填空 · 选择 · 默写背诵</p>
+
+    <div class="sgroup">
+      <label>练习模式</label>
+      <div class="mode-tabs">
+        <button class="mode-tab active" onclick="switchMode('fill')" id="tabFill">✍️ 填空模式</button>
+        <button class="mode-tab" onclick="switchMode('choice')" id="tabChoice">🔘 选择模式</button>
+      </div>
+      <p class="hint" id="modeHint">从诗句中填入缺失的字</p>
+    </div>
+
+    <div class="sgroup">
+      <label>年级</label>
+      <select id="grade" onchange="onGradeChange()">
+        <option value="1">一年级</option>
+        <option value="2">二年级</option>
+        <option value="3" selected>三年级</option>
+        <option value="4">四年级</option>
+        <option value="5">五年级</option>
+        <option value="6">六年级</option>
+      </select>
+      <p class="hint" id="gradeHint">古诗 + 词</p>
+    </div>
+
+    <div class="sgroup">
+      <label>题数</label>
+      <select id="count">
+        <option value="5">5 题</option>
+        <option value="10" selected>10 题</option>
+        <option value="20">20 题</option>
+        <option value="30">30 题</option>
+      </select>
+    </div>
+
+    <div class="sgroup">
+      <label>难度</label>
+      <select id="difficulty">
+        <option value="easy">简单（挖1个字）</option>
+        <option value="medium" selected>中等（挖2个字）</option>
+        <option value="hard">困难（挖整句）</option>
+      </select>
+      <p class="hint">填空模式：挖掉的字越少越简单</p>
+    </div>
+
+    <div class="sgroup">
+      <label>限时</label>
+      <select id="timeLimit">
+        <option value="0">不限时</option>
+        <option value="180">3 分钟</option>
+        <option value="300" selected>5 分钟</option>
+        <option value="600">10 分钟</option>
+      </select>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sgroup">
+      <label>错题本</label>
+      <div class="promo-preview" id="wrongBookDisplay">暂无错题</div>
+      <button class="btn-support" id="wrongBookBtn" onclick="startWrongBook()" style="margin-top:6px;width:100%;display:none">📋 只练错题</button>
+    </div>
+
+    <div class="sidebar-bottom">
+      <button class="btn-gen" onclick="generate()">⚡ 生成题目</button>
+      <button class="btn-support" onclick="showSupportModal()" style="margin-top:8px;width:100%">❤️ 支持我们</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="toolbar-v2" id="quizToolbar" style="display:none">
+    <span class="info" id="quizProgress" style="font-variant-numeric:tabular-nums;font-weight:600;min-width:70px">0 / 0</span>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="quiz-timer-bar"><div class="quiz-timer-fill" id="timerFill" style="width:100%"></div></div>
+    <span class="info" id="timerText" style="font-variant-numeric:tabular-nums;font-weight:700;min-width:52px;text-align:right;color:var(--accent)">5:00</span>
+    <button class="btn-print" id="submitBtn" onclick="submitQuiz()">✓ 交卷</button>
+  </div>
+  <div class="preview-wrap" id="quizArea">
+    <div class="empty-state-v2">
+      <h2>选择年级和模式，点击「开始练习」</h2>
+      <p>填空模式：填入诗句中缺失的字</p>
+      <p>选择模式：从四个选项中选出正确的诗句</p>
+    </div>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/poems-data.js"></script>
+<script src="js/poem-quiz.js"></script>
+
+</body>
+</html>

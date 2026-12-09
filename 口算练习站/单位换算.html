@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>单位换算练习 · 小学练习</title>
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/common.css">
+
+<!-- 赞赏区块样式 -->
+
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <span class="m-title">单位换算</span>
+  <a class="m-home" href="index.html">首页</a>
+</div>
+<div class="sidebar-overlay"></div>
+<div class="sidebar">
+  <div class="sidebar-scroll">
+    <a class="nav-back" href="index.html"><span class="arrow">←</span> 返回工具箱</a>
+    <h1>单位换算</h1>
+    <p class="subtitle">长度·重量·时间·人民币</p>
+
+    <div class="sgroup">
+      <label>年级</label>
+      <select id="grade" onchange="onGradeChange()">
+        <option value="2">二年级（人民币+简单长度）</option>
+        <option value="3" selected>三年级（长度+重量+时间）</option>
+        <option value="4">四年级（长度+重量+时间）</option>
+        <option value="5">五年级（全面综合）</option>
+        <option value="6">六年级（全面综合）</option>
+      </select>
+      <p class="hint" id="gradeHint">长度、重量、时间单位换算</p>
+    </div>
+
+    <div class="sgroup">
+      <label>换算类型（可多选）</label>
+      <div class="checks">
+        <label><input type="checkbox" id="catLen" checked> 长度</label>
+        <label><input type="checkbox" id="catWt" checked> 重量</label>
+        <label><input type="checkbox" id="catTime" checked> 时间</label>
+        <label><input type="checkbox" id="catMoney" checked> 人民币</label>
+      </div>
+    </div>
+
+    <div class="sgroup">
+      <label>出题方向</label>
+      <select id="direction">
+        <option value="mixed" selected>混合（大→小 和 小→大）</option>
+        <option value="big2small">大单位→小单位</option>
+        <option value="small2big">小单位→大单位</option>
+      </select>
+    </div>
+
+    <div class="row2">
+      <div class="sgroup">
+        <label>每天题数</label>
+        <input type="number" id="perDay" value="20" min="1" max="100">
+      </div>
+      <div class="sgroup">
+        <label>练习天数</label>
+        <input type="number" id="days" value="30" min="1" max="200">
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sub-label">排版输出</div>
+
+    <div class="sgroup">
+      <label>每页天数</label>
+      <input type="number" id="perPageDays" value="3" min="1" max="10">
+    </div>
+
+    <div class="sgroup">
+      <label>字号</label>
+      <select id="fontSize">
+        <option value="13pt">小（13pt）</option>
+        <option value="15pt" selected>中（15pt）</option>
+        <option value="18pt">大（18pt）</option>
+      </select>
+    </div>
+
+    <div class="sgroup">
+      <label>信息栏</label>
+      <div class="checks">
+        <label><input type="checkbox" id="infoClass"> 班级</label>
+        <label><input type="checkbox" id="infoName"> 姓名</label>
+        <label><input type="checkbox" id="infoDate" checked> 日期</label>
+        <label><input type="checkbox" id="infoTime" checked> 用时</label>
+        <label><input type="checkbox" id="infoScore" checked> 得分</label>
+      </div>
+    </div>
+
+    <div class="sgroup">
+      <label><input type="checkbox" id="showAnswer" style="width:15px;height:15px;vertical-align:middle;margin-right:5px;accent-color:var(--accent);cursor:pointer">附答案（单独几页）</label>
+    </div>
+
+    <div class="sidebar-bottom">
+      <button class="btn-gen" onclick="generate()">⚡ 生成题目</button>
+      <button class="btn-support" onclick="showSupportModal()" style="margin-top:8px;width:100%">❤️ 支持我们</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="toolbar">
+    <span class="info" id="previewInfo">设置完成后点击「生成题目」</span>
+    <button class="btn-print" onclick="window.print()">🖨 打印 / 导出PDF</button>
+  </div>
+  <div class="preview-wrap">
+    <div id="worksheet">
+      <div class="empty-state">
+        <h2>选择年级和类型，点击生成</h2>
+        <p>长度·重量·时间·人民币单位换算</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+  <script>
+const TOOL_FIELDS = ['grade','direction','perDay','days','perPageDays','fontSize',
+  'infoClass','infoName','infoDate','infoTime','infoScore','showAnswer',
+  'catLen','catWt','catTime','catMoney'];
+
+// Unit definitions — 小学常用单位换算（只保留大纲要求的核心单位）
+const UNITS = {
+  length: [
+    {name:'千米', factor:1000}, {name:'米', factor:1}, {name:'分米', factor:0.1},
+    {name:'厘米', factor:0.01}, {name:'毫米', factor:0.001},
+  ],
+  weight: [
+    {name:'吨', factor:1000}, {name:'千克', factor:1}, {name:'克', factor:0.001},
+  ],
+  time: [
+    {name:'日', factor:24}, {name:'时', factor:1}, {name:'分', factor:1/60},
+  ],
+  money: [
+    {name:'元', factor:1}, {name:'角', factor:0.1}, {name:'分', factor:0.01},
+  ],
+};
+
+// 各年级适用的单位类型（简化版）
+const GRADE_CATS = {
+  2: ['money','length'],
+  3: ['length','weight','time'],
+  4: ['length','weight','time'],
+  5: ['length','weight','time','money'],
+  6: ['length','weight','time','money'],
+};
+
+// 各年级数值上限（避免过大数）
+const GRADE_MAX = {
+  2: 100,
+  3: 500,
+  4: 1000,
+  5: 2000,
+  6: 5000,
+};
+
+const GRADE_DESC = {
+  2: '人民币 + 简单长度（米/厘米）',
+  3: '长度 + 重量 + 时间单位换算',
+  4: '长度 + 重量 + 时间单位换算',
+  5: '全部类型综合换算',
+  6: '全部类型综合换算',
+};
+
+function onGradeChange() {
+  const g = parseInt(document.getElementById('grade').value);
+  (document.getElementById('gradeHint')||{}).textContent = GRADE_DESC[g];
+  // Auto-check categories by grade
+  const cats = GRADE_CATS[g];
+  (document.getElementById('catLen')||{}).checked = cats.includes('length');
+  (document.getElementById('catWt')||{}).checked = cats.includes('weight');
+  (document.getElementById('catTime')||{}).checked = cats.includes('time');
+  (document.getElementById('catMoney')||{}).checked = cats.includes('money');
+  saveSettingsTool('unitTool', TOOL_FIELDS);
+}
+
+function genUnitProblem(grade) {
+  const maxAnswer = 100; // 最大答案限制为100
+  const cats = [];
+  if (document.getElementById('catLen').checked) cats.push('length');
+  if (document.getElementById('catWt').checked) cats.push('weight');
+  if (document.getElementById('catTime').checked) cats.push('time');
+  if (document.getElementById('catMoney').checked) cats.push('money');
+  if (cats.length === 0) cats.push('length');
+  const cat = pick(cats);
+  const units = UNITS[cat];
+  const direction = document.getElementById('direction').value;
+
+  // 只允许相邻或相近的单位（比例不超过1000）
+  let i1, i2;
+  let attempts = 0;
+  do {
+    attempts++;
+    if (direction === 'big2small') {
+      i1 = ri(0, units.length - 2);
+      i2 = ri(i1 + 1, Math.min(i1 + 2, units.length - 1)); // 最多跨2个单位
+    } else if (direction === 'small2big') {
+      i2 = ri(1, units.length - 1);
+      i1 = ri(Math.max(0, i2 - 2), i2 - 1); // 最多跨2个单位
+    } else {
+      i1 = ri(0, units.length - 1);
+      i2 = ri(0, units.length - 1);
+      if (i1 === i2) continue;
+      // 确保比例不超过1000
+      const ratio = Math.abs(units[i1].factor / units[i2].factor);
+      if (ratio > 1000) continue;
+      if (i1 > i2) [i1, i2] = [i2, i1];
+    }
+    const ratio = Math.abs(units[i1].factor / units[i2].factor);
+    if (ratio > 1000) continue; // 跳过跨度过大的单位对
+    break;
+  } while (attempts < 20);
+
+  const u1 = units[i1], u2 = units[i2];
+  const ratio = u1.factor / u2.factor;
+  const absRatio = Math.abs(ratio);
+
+  let value, answer;
+  if (absRatio >= 1) {
+    // 大→小
+    const maxV = Math.max(1, Math.floor(maxAnswer / absRatio));
+    value = ri(1, maxV);
+    answer = value * absRatio;
+  } else {
+    // 小→大
+    const invRatio = Math.abs(1 / ratio);
+    const maxK = Math.max(1, Math.floor(maxAnswer / invRatio));
+    const k = ri(1, maxK);
+    value = Math.round(k * invRatio * 100) / 100;
+    answer = k;
+  }
+
+  const ansStr = formatAnswer(answer);
+  return { expr: `${value}${u1.name} = ___${u2.name}`, ans: ansStr };
+}
+
+// 格式化答案：避免过多小数位和过多位数
+function formatAnswer(n) {
+  // 如果是整数，直接返回
+  if (Number.isInteger(n)) return n.toString();
+  // 保留最多2位小数
+  const rounded = Math.round(n * 100) / 100;
+  // 如果四舍五入后是整数，返回整数形式
+  if (Number.isInteger(rounded)) return rounded.toString();
+  // 否则保留2位小数，去掉末尾的0
+  return rounded.toFixed(2).replace(/\.?0+$/, '');
+}
+
+function formatNum(n) {
+  // 格式化数字，限制小数位数
+  if (Number.isInteger(n)) return n.toString();
+  // 最多保留2位小数
+  const rounded = Math.round(n * 100) / 100;
+  if (Number.isInteger(rounded)) return rounded.toString();
+  return rounded.toFixed(2).replace(/\.?0+$/, '');
+}
+
+
+
+function generate() {
+  const grade = parseInt(document.getElementById('grade').value);
+  const cfg = {
+    grade, perDay: parseInt(document.getElementById('perDay').value) || 20,
+    days: parseInt(document.getElementById('days').value) || 30,
+    perPageDays: parseInt(document.getElementById('perPageDays').value) || 3,
+    fontSize: document.getElementById('fontSize').value,    infoClass: document.getElementById('infoClass').checked,
+    infoName: document.getElementById('infoName').checked,
+    infoDate: document.getElementById('infoDate').checked,
+    infoTime: document.getElementById('infoTime').checked,
+    infoScore: document.getElementById('infoScore').checked,
+    showAnswer: document.getElementById('showAnswer').checked,
+  };
+  const gradeLabel = GRADE_NAMES[grade-1] + '年级';
+
+  const allDays = [];
+  for (let d = 0; d < cfg.days; d++) {
+    const probs = [];
+    const seen = new Set();
+    for (let i = 0; i < cfg.perDay; i++) {
+      let p, tries = 0;
+      do { p = genUnitProblem(grade); tries++; } while (seen.has(p.expr) && tries < 50);
+      seen.add(p.expr);
+      probs.push(p);
+    }
+    allDays.push(probs);
+  }
+  const totalProbs = allDays.reduce((s,d)=>s+d.length, 0);
+  const cols = cfg.perPageDays >= 4 ? 4 : 3;
+  const fs = cfg.fontSize || '15pt';
+
+  let html = '';
+  const dpp = cfg.perPageDays;
+  const totalSheets = Math.ceil(allDays.length / dpp);
+  for (let s = 0; s < totalSheets; s++) {
+    const start = s * dpp, end = Math.min(start + dpp, allDays.length);
+    html += `<div class="sheet" style="--cols:${cols};font-size:${fs}">`;
+    html += `<div class="page-head"><div><span class="title">单位换算练习</span><span class="sub">${gradeLabel} · ${cfg.days}天 · 每天${cfg.perDay}题</span></div><span class="pgnum">第 ${s+1} / ${totalSheets} 页</span></div>`;
+    html += '<div class="days">';
+    for (let d = start; d < end; d++) {
+      const probs = allDays[d];
+      let meta = '';      if (cfg.infoClass) meta += '班级<span class="fill"></span>';
+
+      if (cfg.infoName) meta += '姓名<span class="fill"></span>';
+      if (cfg.infoDate) meta += '日期<span class="fill"></span>';
+      if (cfg.infoTime) meta += '用时<span class="fill"></span>分';
+      if (cfg.infoScore) meta += `正确<span class="fill"></span>/${probs.length}`;
+      if (!meta) meta = '&nbsp;';
+      let inner = probs.map(p => `<div class="problem"><span class="expr">${p.expr}</span></div>`).join('');
+      html += `<div class="day"><div class="day-head"><span class="day-tag">第 ${d+1} 天</span><span class="day-meta">${meta}</span></div><div class="problems">${inner}</div></div>`;
+    }
+    html += '</div>' + '</div>';
+  }
+
+  if (cfg.showAnswer) {
+    const perSheet = 12;
+    const sheets = Math.ceil(allDays.length / perSheet);
+    for (let s = 0; s < sheets; s++) {
+      const start = s * perSheet, end = Math.min(start + perSheet, allDays.length);
+      html += `<div class="sheet" style="font-size:11pt">`;
+      html += `<div class="page-head"><div><span class="title">答案</span><span class="sub">单位换算 · ${gradeLabel}</span></div><span class="pgnum">答案 ${s+1}/${sheets}</span></div>`;
+      html += '<div class="days">';
+      for (let d = start; d < end; d++) {
+        const probs = allDays[d];
+        let items = probs.map((p,i) => `<span class="ans-item"><span class="ai-n">${i+1}.</span><span class="ai-v">${p.ans}</span></span>`).join('');
+        html += `<div class="ans-block"><div class="ans-day">第${d+1}天</div><div class="ans-grid">${items}</div></div>`;
+      }
+      html += '</div></div>';
+    }
+  }
+
+  document.getElementById('worksheet').innerHTML = html;
+  document.getElementById('previewInfo').innerHTML = `<b>单位换算</b> · ${gradeLabel} · 共 <b>${totalProbs}</b> 题 · 约 <b>${totalSheets}</b> 页${cfg.showAnswer ? '（含答案页）' : ''}`;
+  saveSettingsTool('unitTool', TOOL_FIELDS);
+}
+
+function init() {
+  loadSettingsTool('unitTool', TOOL_FIELDS);
+}
+
+init();
+  </script>
+
+</body>
+</html>

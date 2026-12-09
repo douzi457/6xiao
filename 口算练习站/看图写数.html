@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看图写数 · 在线练习</title>
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/count-quiz.css">
+
+<!-- 赞赏区块样式 -->
+
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <span class="m-title">看图写数</span>
+  <a class="m-home" href="index.html">首页</a>
+</div>
+<div class="sidebar-overlay"></div>
+<div class="sidebar">
+  <div class="sidebar-scroll">
+    <a class="nav-back" href="index.html"><span class="arrow">←</span> 返回工具箱</a>
+    <h1>看图写数</h1>
+    <p class="subtitle">数一数 · 选答案 · 培养数感</p>
+
+    <div class="sgroup">
+      <label>难度范围</label>
+      <select id="countRange">
+        <option value="10">1-10（基础）</option>
+        <option value="20" selected>1-20（进阶）</option>
+        <option value="50">1-50（挑战）</option>
+      </select>
+    </div>
+
+    <div class="sgroup">
+      <label>题目数量</label>
+      <select id="countNum">
+        <option value="10">10 题</option>
+        <option value="20" selected>20 题</option>
+        <option value="30">30 题</option>
+        <option value="50">50 题</option>
+      </select>
+    </div>
+
+    <div class="sgroup">
+      <label>显示模式</label>
+      <select id="displayMode">
+        <option value="inline" selected>单行排列（1-10题）</option>
+        <option value="two-row">两行排列（11-20题）</option>
+        <option value="random">随机分组</option>
+      </select>
+    </div>
+
+    <div class="sgroup">
+      <label>图标类型</label>
+      <div class="checks">
+        <label><input type="checkbox" id="iconFruit" checked> 水果 🍎</label>
+        <label><input type="checkbox" id="iconAnimal" checked> 动物 🐱</label>
+        <label><input type="checkbox" id="iconStar" checked> 星星 ⭐</label>
+        <label><input type="checkbox" id="iconHeart" checked> 爱心 ❤️</label>
+      </div>
+    </div>
+
+    <div class="sgroup">
+      <label>选项范围</label>
+      <div class="checks">
+        <label><input type="checkbox" id="optRange" checked> 四选一（3个干扰项）</label>
+      </div>
+      <p class="hint" id="optHint">干扰项在正确答案附近随机生成</p>
+    </div>
+
+    <div class="sgroup">
+      <label>计时模式</label>
+      <select id="timerMode">
+        <option value="0" selected>不限时</option>
+        <option value="60">1 分钟</option>
+        <option value="180">3 分钟</option>
+        <option value="300">5 分钟</option>
+      </select>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sgroup">
+      <label>历史记录</label>
+      <div class="promo-preview" id="historyDisplay">暂无记录</div>
+    </div>
+  </div>
+  <div class="sidebar-bottom">
+    <button class="btn-gen" id="startBtn" onclick="startQuiz()">🎯 开始练习</button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="toolbar-v3" id="quizToolbar" style="display:none">
+    <span class="info" id="quizProgress" style="font-variant-numeric:tabular-nums;font-weight:600;min-width:70px">0 / 0</span>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="quiz-timer-bar"><div class="quiz-timer-fill" id="timerFill" style="width:100%"></div></div>
+    <span class="info" id="timerText" style="font-variant-numeric:tabular-nums;font-weight:700;min-width:52px;text-align:right;color:var(--accent)">不限时</span>
+    <button class="btn-print" id="submitBtn" onclick="submitQuiz()" style="display:none">✓ 交卷</button>
+  </div>
+  <div class="preview-wrap" id="quizArea">
+    <div class="empty-state-v3">
+      <h2>🎨 看图写数练习</h2>
+      <p>数出图中物品的数量，选择正确答案</p>
+      <p style="margin-top:12px;font-size:13px;color:var(--text-muted)">💡 点击选项即可答题，自动进入下一题</p>
+    </div>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/count-quiz.js"></script>
+
+</body>
+</html>

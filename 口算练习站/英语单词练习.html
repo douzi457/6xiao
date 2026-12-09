@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语单词练习 · 小学3-6年级</title>
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/english-quiz.css">
+
+<!-- 赞赏区块样式 -->
+
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <span class="m-title">英语单词练习</span>
+  <a class="m-home" href="index.html">首页</a>
+</div>
+<div class="sidebar-overlay"></div>
+<div class="sidebar">
+  <div class="sidebar-scroll">
+    <a class="nav-back" href="index.html"><span class="arrow">←</span> 返回工具箱</a>
+    <h1>英语单词练习</h1>
+    <p class="subtitle">四选一选择题 · 在线答题</p>
+
+    <div class="sgroup">
+      <label>年级</label>
+      <select id="grade" onchange="onCategoryChange()">
+        <option value="3" selected>三年级（入门词汇）</option>
+        <option value="4">四年级（进阶词汇）</option>
+        <option value="5">五年级（综合词汇）</option>
+        <option value="6">六年级（复习词汇）</option>
+      </select>
+    </div>
+
+    <div class="sgroup">
+      <label>词汇分类</label>
+      <select id="category" onchange="onCategoryChange()">
+        <option value="all" selected>全部词汇</option>
+      </select>
+      <p class="hint" id="categoryHint">选择词汇分类</p>
+    </div>
+
+    <div class="sgroup">
+      <label>题数</label>
+      <select id="count">
+        <option value="10">10 题</option>
+        <option value="20" selected>20 题</option>
+        <option value="30">30 题</option>
+        <option value="50">50 题</option>
+      </select>
+    </div>
+
+    <div class="sgroup">
+      <label>练习模式</label>
+      <select id="quizMode" onchange="onModeChange()">
+        <option value="normal" selected>普通模式（全部做完）</option>
+        <option value="sprint">冲刺模式（60秒限时）</option>
+      </select>
+      <p class="hint" id="modeHint">普通：做完所有题 · 冲刺：60秒答对越多越好</p>
+    </div>
+
+    <div class="sgroup" id="timeGroup">
+      <label>限时（秒）</label>
+      <select id="timeLimit">
+        <option value="0" selected>不限时</option>
+        <option value="60">1 分钟</option>
+        <option value="120">2 分钟</option>
+        <option value="180">3 分钟</option>
+        <option value="300">5 分钟</option>
+      </select>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sgroup">
+      <label>错题本</label>
+      <div class="promo-preview" id="wrongBookDisplay">暂无错题</div>
+      <button class="btn-support" id="wrongBookBtn" onclick="startWrongBook()" style="margin-top:6px;width:100%;display:none">📋 只练错题</button>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sgroup">
+      <label>历史最佳</label>
+      <div class="promo-preview" id="historyDisplay">暂无记录</div>
+    </div>
+  </div>
+  <div class="sidebar-bottom">
+    <button class="btn-gen" id="startBtn" onclick="startQuiz()">⚡ 开始答题</button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="toolbar-v2" id="quizToolbar" style="display:none">
+    <span class="info" id="quizProgress" style="font-variant-numeric:tabular-nums;font-weight:600;min-width:70px">0 / 0</span>
+    <div class="vocab-progress-bar"><div class="vocab-progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="vocab-timer-bar"><div class="vocab-timer-fill" id="timerFill" style="width:100%"></div></div>
+    <span class="info" id="timerText" style="font-variant-numeric:tabular-nums;font-weight:700;min-width:52px;text-align:right;color:var(--accent)">不限时</span>
+  </div>
+  <div class="preview-wrap" id="quizArea">
+    <div class="vocab-empty-state">
+      <h2>选择年级和题数，点击「开始答题」</h2>
+      <p>English → 选择正确的中文意思 · 四选一</p>
+      <p style="margin-top:8px;font-size:12px;color:var(--text-muted)">💡 答对自动跳下一题 · 支持计时模式</p>
+    </div>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/english-quiz.js"></script>
+
+</body>
+</html>

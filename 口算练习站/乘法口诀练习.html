@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>乘法口诀在线练习</title>
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/quiz-v3.css">
+
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <span class="m-title">乘法口诀练习</span>
+  <a class="m-home" href="index.html">首页</a>
+</div>
+<div class="sidebar-overlay"></div>
+<div class="sidebar">
+  <div class="sidebar-scroll">
+    <a class="nav-back" href="index.html"><span class="arrow">←</span> 返回工具箱</a>
+    <h1>乘法口诀练习</h1>
+    <p class="subtitle">在线填空 · 自动判定 · 错题巩固</p>
+
+    <div class="sgroup">
+      <label>练习模式</label>
+      <select id="mode" onchange="onModeChange()">
+        <option value="random" selected>随机抽测</option>
+        <option value="sequential">顺序背诵（2~9行）</option>
+        <option value="row">指定口诀行</option>
+      </select>
+    </div>
+
+    <div class="sgroup" id="rowGroup" style="display:none">
+      <label>选择口诀行</label>
+      <div class="checks">
+        <label><input type="checkbox" class="row-check" value="2" checked> 二</label>
+        <label><input type="checkbox" class="row-check" value="3" checked> 三</label>
+        <label><input type="checkbox" class="row-check" value="4" checked> 四</label>
+        <label><input type="checkbox" class="row-check" value="5" checked> 五</label>
+        <label><input type="checkbox" class="row-check" value="6" checked> 六</label>
+        <label><input type="checkbox" class="row-check" value="7" checked> 七</label>
+        <label><input type="checkbox" class="row-check" value="8" checked> 八</label>
+        <label><input type="checkbox" class="row-check" value="9" checked> 九</label>
+      </div>
+    </div>
+
+    <div class="sgroup">
+      <label>题目数量</label>
+      <select id="count">
+        <option value="10">10 题</option>
+        <option value="20" selected>20 题</option>
+        <option value="36">36 题（全套）</option>
+        <option value="50">50 题</option>
+        <option value="81">81 题（全口诀）</option>
+      </select>
+    </div>
+
+    <div class="sgroup">
+      <label>填空类型</label>
+      <select id="fillType">
+        <option value="product" selected>填积（3×4=__）</option>
+        <option value="factor">填因数（__×4=12）</option>
+        <option value="mixed">混合（随机）</option>
+      </select>
+    </div>
+
+    <div class="sgroup">
+      <label>
+        <input type="checkbox" id="showTable" style="width:15px;height:15px;vertical-align:middle;margin-right:5px;accent-color:var(--accent)">
+        显示参考表（可隐藏）
+      </label>
+    </div>
+
+    <div class="sgroup">
+      <label>
+        <input type="checkbox" id="showHint" checked style="width:15px;height:15px;vertical-align:middle;margin-right:5px;accent-color:var(--accent)">
+        显示提示（答案范围）
+      </label>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sub-label">计时设置</div>
+
+    <div class="sgroup">
+      <label>限时模式</label>
+      <select id="timeLimit">
+        <option value="0" selected>不限时</option>
+        <option value="60">1 分钟（冲刺）</option>
+        <option value="120">2 分钟</option>
+        <option value="180">3 分钟</option>
+      </select>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sub-label">错题本</div>
+    <div class="sgroup">
+      <div class="promo-preview" id="wrongBookDisplay">暂无错题</div>
+      <button class="btn-support" id="wrongBookBtn" onclick="startWrongBook()" style="margin-top:6px;width:100%;display:none">📋 只练错题</button>
+    </div>
+  </div>
+  <div class="sidebar-bottom">
+    <button class="btn-gen" id="startBtn" onclick="startQuiz()">⚡ 开始练习</button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="quiz-toolbar-mul" id="quizToolbar" style="display:none">
+    <span class="info" id="quizProgress" style="font-variant-numeric:tabular-nums;font-weight:600;min-width:70px">0 / 0</span>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="quiz-timer-bar" id="timerBar" style="display:none"><div class="quiz-timer-fill" id="timerFill" style="width:100%"></div></div>
+    <span class="info" id="timerText" style="font-variant-numeric:tabular-nums;font-weight:700;min-width:52px;text-align:right;color:var(--accent);display:none">不限时</span>
+    <button class="btn-print" id="submitBtn" onclick="submitQuiz()">✓ 交卷</button>
+  </div>
+  <div class="preview-wrap" id="quizArea">
+    <div class="empty-state-v3">
+      <h2>🎯 乘法口诀在线练习</h2>
+      <p>选择练习模式，点击「开始练习」</p>
+      <p style="margin-top:8px;font-size:12px;color:var(--text-muted)">💡 等号后直接输入答案 · 按 Enter 提交</p>
+    </div>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+// ============================================================
+//  乘法口诀练习逻辑
+// ============================================================
+const TOOL_FIELDS = ['mode','count','fillType','showTable','showHint','timeLimit'];
+let quizProblems = [];
+let quizStartTime = 0;
+let quizTimer = null;
+let quizSubmitted = false;
+let comboCount = 0;
+let maxCombo = 0;
+
+function onModeChange() {
+  const mode = document.getElementById('mode').value;
+  const rowGroup = document.getElementById('rowGroup');
+  rowGroup.style.display = mode === 'row' ? 'block' : 'none';
+  saveSettings('mulQuiz', TOOL_FIELDS);
+}
+
+// 生成乘法题目
+function generateMulProblems(cfg, count) {
+  const probs = [];
+  const seen = new Set();
+  let rows = [];
+  
+  if (cfg.mode === 'sequential' || cfg.mode === 'row') {
+    if (cfg.mode === 'row') {
+      document.querySelectorAll('.row-check:checked').forEach(cb => {
+        rows.push(parseInt(cb.value));
+      });
+    } else {
+      rows = [2,3,4,5,6,7,8,9];
+    }
+    // 顺序/指定行：遍历所有组合
+    for (const row of rows) {
+      for (let col = 1; col <= 9; col++) {
+        const expr = generateFillExpr(row, col, cfg.fillType);
+        probs.push(expr);
+        seen.add(expr.expr);
+      }
+    }
+  } else {
+    // 随机模式
+    const allRows = [2,3,4,5,6,7,8,9];
+    while (probs.length < count) {
+      const row = allRows[Math.floor(Math.random() * 8)];
+      const col = Math.floor(Math.random() * 9) + 1;
+      const expr = generateFillExpr(row, col, cfg.fillType);
+      if (!seen.has(expr.expr)) {
+        seen.add(expr.expr);
+        probs.push(expr);
+      }
+    }
+  }
+  return shuffle(probs).slice(0, count);
+}
+
+function generateFillExpr(a, b, type) {
+  const product = a * b;
+  if (type === 'product') {
+    return { expr: `${a} × ${b} = ___`, ans: product, answerType: 'product' };
+  } else if (type === 'factor') {
+    if (Math.random() < 0.5) {
+      return { expr: `___ × ${b} = ${product}`, ans: a, answerType: 'factor' };
+    } else {
+      return { expr: `${a} × ___ = ${product}`, ans: b, answerType: 'factor' };
+    }
+  } else {
+    // mixed
+    const r = Math.random();
+    if (r < 0.4) {
+      return { expr: `${a} × ${b} = ___`, ans: product, answerType: 'product' };
+    } else if (r < 0.7) {
+      return { expr: `___ × ${b} = ${product}`, ans: a, answerType: 'factor' };
+    } else {
+      return { expr: `${a} × ___ = ${product}`, ans: b, answerType: 'factor' };
+    }
+  }
+}
+
+function startQuiz() {
+  const cfg = readCfg();
+  quizProblems = generateMulProblems(cfg, cfg.count);
+  quizSubmitted = false;
+  quizStartTime = Date.now();
+  comboCount = 0;
+  maxCombo = 0;
+
+  renderQuizGrid(cfg);
+  document.getElementById('quizToolbar').style.display = 'flex';
+  document.getElementById('startBtn').textContent = '🔄 重新开始';
+  updateProgress();
+
+  // 计时器
+  if (cfg.timeLimit > 0) {
+    document.getElementById('timerBar').style.display = 'block';
+    document.getElementById('timerText').style.display = 'block';
+    updateTimer(cfg.timeLimit);
+    quizTimer = setInterval(() => updateTimer(cfg.timeLimit), 1000);
+  } else {
+    document.getElementById('timerFill').style.width = '100%';
+    document.getElementById('timerText').textContent = '不限时';
+  }
+
+  // 聚焦第一个输入框
+  setTimeout(() => focusInput(0), 100);
+}
+
+function startWrongBook() {
+  let wrongBook = [];
+  try { wrongBook = JSON.parse(localStorage.getItem('mulWrongBook') || '[]'); } catch(e) {}
+  if (wrongBook.length === 0) { showToast('错题本是空的，先做一轮练习积累错题吧'); return; }
+  
+  quizProblems = wrongBook.map(w => ({
+    expr: w.expr, ans: w.ans, fromWrongBook: true
+  }));
+  quizSubmitted = false;
+  quizStartTime = Date.now();
+  comboCount = 0;
+  maxCombo = 0;
+
+  const cfg = readCfg();
+  renderQuizGrid(cfg);
+  document.getElementById('quizToolbar').style.display = 'flex';
+  document.getElementById('startBtn').textContent = '🔄 重新开始';
+  updateProgress();
+  setTimeout(() => focusInput(0), 100);
+  if (cfg.timeLimit > 0) {
+    document.getElementById('timerBar').style.display = 'block';
+    document.getElementById('timerText').style.display = 'block';
+    updateTimer(cfg.timeLimit);
+    quizTimer = setInterval(() => updateTimer(cfg.timeLimit), 1000);
+  } else {
+    document.getElementById('timerFill').style.width = '100%';
+    document.getElementById('timerText').textContent = '不限时';
+  }
+}
+
+function renderQuizGrid(cfg) {
+  const count = quizProblems.length;
+  const cols = count <= 10 ? 2 : count <= 20 ? 3 : 4;
+  let html = `<div class="quiz-grid-v3" style="--qcols:${cols}">`;
+  
+  quizProblems.forEach((p, i) => {
+    const exprHtml = p.expr.replace(/___/g, '');
+    const hint = cfg.showHint 
+      ? `<span class="q-ans-tip">答案: 1~81</span>` 
+      : '';
+    
+    html += `
+      <div class="q-row-v3" id="qrow-${i}">
+        <span class="q-num-v3">${i + 1}</span>
+        <span class="q-expr-v3">${exprHtml}${hint}</span>
+        <input type="text"
+          id="a${i}"
+          class="q-input-v3"
+          inputmode="numeric"
+          autocomplete="off"
+          size="4"
+          maxlength="3"
+          data-idx="${i}"
+          onkeydown="handleInputKey(event, ${i})"
+          oninput="sanitizeInput(this); scheduleSubmit(${i})"
+          placeholder="">
+      </div>
+    `;
+  });
+  
+  html += '</div>';
+  
+  // 可选：显示参考表
+  if (cfg.showTable) {
+    html += renderMulTable('mulTableDisplay');
+  }
+  
+  document.getElementById('quizArea').innerHTML = html;
+}
+
+function renderMulTable(containerId) {
+  let html = '<div id="' + containerId + '" style="margin-top:20px">';
+  html += '<div style="text-align:center;font-weight:700;color:var(--text-mid);margin-bottom:10px">📚 九九乘法表（可参考）</div>';
+  html += '<div class="mul-table-mini">';
+  for (let r = 1; r <= 9; r++) {
+    for (let c = 1; c <= 9; c++) {
+      html += `<div class="cell">${r}×${c}=${r*c}</div>`;
+    }
+  }
+  html += '</div></div>';
+  return html;
+}
+
+function sanitizeInput(el) {
+  let v = el.value.replace(/[^0-9]/g, '');
+  el.value = v;
+}
+
+let submitTimer = null;
+function scheduleSubmit(idx) {
+  clearTimeout(submitTimer);
+  const input = document.getElementById('a' + idx);
+  if (!input || input.value.trim() === '') return;
+  submitTimer = setTimeout(() => submitAnswer(idx), 400);
+}
+
+function handleInputKey(e, idx) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    submitAnswer(idx);
+  } else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    focusInput(idx + 1);
+  } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    focusInput(idx - 1);
+  }
+}
+
+function submitAnswer(idx) {
+  const input = document.getElementById(`a${idx}`);
+  if (!input) return;
+  
+  const val = input.value.trim();
+  const currentProblem = quizProblems[idx];
+  
+  if (val === '') {
+    markWrong(idx, '（空）');
+  } else if (parseInt(val) === currentProblem.ans) {
+    markCorrect(idx);
+  } else {
+    markWrong(idx, val);
+  }
+  
+  // 跳到下一题
+  if (idx < quizProblems.length - 1) {
+    setTimeout(() => focusInput(idx + 1), 200);
+  } else {
+    setTimeout(() => submitQuiz(), 300);
+  }
+}
+
+function markCorrect(idx) {
+  const input = document.getElementById(`a${idx}`);
+  const row = document.getElementById(`qrow-${idx}`);
+  if (input) {
+    input.classList.add('correct');
+    input.disabled = true;
+  }
+  if (row) row.classList.add('correct');
+  comboCount++;
+  if (comboCount > maxCombo) maxCombo = comboCount;
+  if (comboCount >= 3) showComboToast(comboCount);
+}
+
+function markWrong(idx, userAns) {
+  const input = document.getElementById(`a${idx}`);
+  const row = document.getElementById(`qrow-${idx}`);
+  if (input) {
+    input.classList.add('wrong');
+    input.disabled = true;
+  }
+  if (row) row.classList.add('wrong');
+  comboCount = 0;
+}
+
+function showComboToast(n) {
+  let el = document.getElementById('comboToast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'comboToast';
+    el.className = 'combo-toast';
+    document.body.appendChild(el);
+  }
+  el.textContent = `🔥 连击 ×${n}`;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 700);
+}
+
+function focusInput(idx) {
+  if (idx < 0 || idx >= quizProblems.length) return;
+  const input = document.getElementById(`a${idx}`);
+  if (input && !input.disabled) {
+    input.focus();
+    input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+function updateProgress() {
+  let answered = 0;
+  for (let i = 0; i < quizProblems.length; i++) {
+    const inp = document.getElementById(`a${i}`);
+    if (inp && inp.disabled) answered++;
+  }
+  document.getElementById('quizProgress').textContent = `${answered} / ${quizProblems.length}`;
+  const pct = (answered / quizProblems.length) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function updateTimer(limit) {
+  const elapsed = Math.floor((Date.now() - quizStartTime) / 1000);
+  const remaining = Math.max(0, limit - elapsed);
+  const pct = (remaining / limit) * 100;
+  
+  const fill = document.getElementById('timerFill');
+  fill.style.width = pct + '%';
+  fill.className = 'quiz-timer-fill' + (pct < 15 ? ' danger' : pct < 40 ? ' warn' : '');
+  
+  const m = Math.floor(remaining / 60);
+  const s = remaining % 60;
+  document.getElementById('timerText').textContent = `${m}:${s.toString().padStart(2, '0')}`;
+  
+  if (remaining <= 0 && !quizSubmitted) {
+    submitQuiz();
+  }
+}
+
+function submitQuiz() {
+  if (quizSubmitted) return;
+  quizSubmitted = true;
+  if (quizTimer) { clearInterval(quizTimer); quizTimer = null; }
+  
+  let correct = 0, wrong = 0, blank = 0;
+  const wrongList = [];
+  
+  for (let i = 0; i < quizProblems.length; i++) {
+    const inp = document.getElementById(`a${i}`);
+    const userAns = inp ? inp.value.trim() : '';
+    const correctAns = quizProblems[i].ans;
+    
+    if (userAns === '') {
+      blank++;
+      wrongList.push({ idx: i + 1, expr: quizProblems[i].expr, your: '（空）', right: correctAns });
+    } else if (parseInt(userAns) === correctAns) {
+      correct++;
+    } else {
+      wrong++;
+      wrongList.push({ idx: i + 1, expr: quizProblems[i].expr, your: userAns, right: correctAns });
+    }
+  }
+  
+  const total = quizProblems.length;
+  const score = Math.round(correct / total * 100);
+  const elapsed = Math.floor((Date.now() - quizStartTime) / 1000);
+  const m = Math.floor(elapsed / 60);
+  const s = elapsed % 60;
+  const timeStr = `${m}:${s.toString().padStart(2, '0')}`;
+  
+  saveHistory(score, correct, total, timeStr);
+  saveWrongBook(wrongList);
+  
+  renderResult(score, correct, wrong, blank, total, timeStr, wrongList, maxCombo);
+}
+
+function saveWrongBook(wrongList) {
+  try {
+    let book = JSON.parse(localStorage.getItem('mulWrongBook') || '[]');
+    wrongList.forEach(w => {
+      const exists = book.some(b => b.expr === w.expr && String(b.ans) === String(w.right));
+      if (!exists) book.unshift({ expr: w.expr, ans: w.right, date: new Date().toLocaleDateString() });
+    });
+    book = book.slice(0, 100);
+    localStorage.setItem('mulWrongBook', JSON.stringify(book));
+    displayWrongBook();
+  } catch(e) {}
+}
+
+function displayWrongBook() {
+  try {
+    const book = JSON.parse(localStorage.getItem('mulWrongBook') || '[]');
+    const el = document.getElementById('wrongBookDisplay');
+    const btn = document.getElementById('wrongBookBtn');
+    if (book.length === 0) {
+      if (el) el.textContent = '暂无错题';
+      if (btn) btn.style.display = 'none';
+      return;
+    }
+    if (el) el.innerHTML = `共 <b>${book.length}</b> 道错题，可点击下方按钮重练`;
+    if (btn) btn.style.display = 'block';
+  } catch(e) {}
+}
+
+function renderResult(score, correct, wrong, blank, total, timeStr, wrongList, maxCombo) {
+  let stars = '';
+  if (score === 100) stars = '★★★★★';
+  else if (score >= 90) stars = '★★★★☆';
+  else if (score >= 75) stars = '★★★☆☆';
+  else if (score >= 60) stars = '★★☆☆☆';
+  else if (score >= 40) stars = '★☆☆☆☆';
+  else stars = '☆';
+  
+  let encouragement = '';
+  if (score === 100) encouragement = '🎉 太棒了！全部答对！';
+  else if (score >= 90) encouragement = '👏 非常优秀！继续保持！';
+  else if (score >= 70) encouragement = '👍 不错哦！再加把劲！';
+  else if (score >= 50) encouragement = '💪 加油！多练习会更好！';
+  else encouragement = '📚 别灰心，多练习就会进步！';
+  
+  const comboHtml = maxCombo >= 3
+    ? `<div class="combo-result">🔥 最高连击 <b>${maxCombo}</b> 题</div>`
+    : '';
+  
+  let html = `
+    <div class="result-container-v3">
+      <div class="result-header-v3">
+        <div class="result-score-v3">${score}<span class="score-unit">分</span></div>
+        <div class="result-stars">${stars}</div>
+        <div class="result-encouragement">${encouragement}</div>
+        ${comboHtml}
+      </div>
+      
+      <div class="result-stats-v3">
+        <div class="stat-item-v3">
+          <div class="stat-num-v3 green">${correct}</div>
+          <div class="stat-label-v3">正确</div>
+        </div>
+        <div class="stat-item-v3">
+          <div class="stat-num-v3 red">${wrong + blank}</div>
+          <div class="stat-label-v3">错误/未答</div>
+        </div>
+        <div class="stat-item-v3">
+          <div class="stat-num-v3 blue">${timeStr}</div>
+          <div class="stat-label-v3">用时</div>
+        </div>
+        <div class="stat-item-v3">
+          <div class="stat-num-v3">${total}</div>
+          <div class="stat-label-v3">总题数</div>
+        </div>
+      </div>
+      
+      <div class="result-actions-v3">
+        <button class="btn-primary-v3" onclick="startQuiz()">🔄 再来一局</button>
+        ${wrongList.length > 0 ? `<button class="btn-secondary-v3" onclick="startWrongBook()">🎯 只练错题 (${wrongList.length})</button>` : ''}
+        <button class="btn-secondary-v3" onclick="resetQuiz()">⚙️ 重设</button>
+      </div>
+    </div>
+  `;
+  
+  if (wrongList.length > 0 && wrongList.length <= 50) {
+    html += `
+      <div class="wrong-list-v3">
+        <h3>错题解析</h3>
+        ${wrongList.map(w => `
+          <div class="wrong-item-v3">
+            <span class="wrong-idx">${w.idx}.</span>
+            <span class="wrong-expr">${w.expr}</span>
+            <span class="wrong-your">${w.your}</span>
+            <span class="wrong-arrow">→</span>
+            <span class="wrong-right">${w.right}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+  
+  document.getElementById('quizArea').innerHTML = html;
+  document.getElementById('quizToolbar').style.display = 'none';
+  document.getElementById('startBtn').textContent = '⚡ 开始练习';
+}
+
+function resetQuiz() {
+  document.getElementById('quizArea').innerHTML = `
+    <div class="empty-state-v3">
+      <h2>🎯 乘法口诀在线练习</h2>
+      <p>选择练习模式，点击「开始练习」</p>
+      <p style="margin-top:8px;font-size:12px;color:var(--text-muted)">💡 等号后直接输入答案 · 按 Enter 提交</p>
+    </div>
+  `;
+  document.getElementById('quizToolbar').style.display = 'none';
+  document.getElementById('startBtn').textContent = '⚡ 开始练习';
+}
+
+function saveHistory(score, correct, total, timeStr) {
+  try {
+    let h = JSON.parse(localStorage.getItem('mulHistory') || '[]');
+    h.unshift({ score, correct, total, timeStr, date: new Date().toLocaleDateString() });
+    h = h.slice(0, 10);
+    localStorage.setItem('mulHistory', JSON.stringify(h));
+    displayHistory();
+  } catch(e) {}
+}
+
+function displayHistory() {
+  try {
+    const h = JSON.parse(localStorage.getItem('mulHistory') || '[]');
+    if (h.length === 0) return;
+    // 可以在这里显示历史记录
+  } catch(e) {}
+}
+
+function showToast(msg, duration = 2000) {
+  const el = document.createElement('div');
+  el.style.cssText = `
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+    background:#1f2329;color:#fff;padding:12px 24px;border-radius:8px;
+    font-size:14px;z-index:9999;animation:pwSlideUp 0.2s ease;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+  `;
+  el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transition = 'opacity 0.3s';
+    setTimeout(() => el.remove(), 300);
+  }, duration);
+}
+
+function readCfg() {
+  return {
+    mode: document.getElementById('mode').value,
+    count: parseInt(document.getElementById('count').value) || 20,
+    fillType: document.getElementById('fillType').value,
+    showTable: document.getElementById('showTable').checked,
+    showHint: document.getElementById('showHint').checked,
+    timeLimit: parseInt(document.getElementById('timeLimit').value) || 0,
+  };
+}
+
+function saveSettings(name, fields) {
+  try {
+    const s = {};
+    fields.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      s[id] = el.type === 'checkbox' ? el.checked : el.value;
+    });
+    localStorage.setItem(name, JSON.stringify(s));
+  } catch(e){}
+}
+
+function init() {
+  try {
+    const s = JSON.parse(localStorage.getItem('mulQuiz') || '{}');
+    if (s.mode) document.getElementById('mode').value = s.mode;
+    if (s.count) document.getElementById('count').value = s.count;
+    if (s.fillType) document.getElementById('fillType').value = s.fillType;
+    if (s.showTable !== undefined) document.getElementById('showTable').checked = s.showTable;
+    if (s.showHint !== undefined) document.getElementById('showHint').checked = s.showHint;
+    if (s.timeLimit) document.getElementById('timeLimit').value = s.timeLimit;
+    onModeChange();
+  } catch(e) {}
+  displayWrongBook();
+}
+
+init();
+  </script>
+</body>
+</html>

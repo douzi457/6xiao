@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小知便民工具 - 免费小学练习</title>
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/home-design.css">
+</head>
+<body>
+
+<div class="site-wrapper">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <span class="logo-icon">🦉</span>
+        <span class="logo-text">小知便民工具</span>
+        <span class="logo-badge">免费</span>
+      </a>
+      <div class="header-actions">
+        <button class="btn-miniprogram" onclick="showMiniProgram()">
+          <span class="btn-icon">📱</span>
+          微信小程序
+        </button>
+        <button class="btn-collect" onclick="collectPage()">⭐</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-badge">小学数学练习工具</div>
+        <h1 class="hero-title">让孩子爱上数学<br>从每天10分钟开始</h1>
+        <p class="hero-desc">完全免费 · 无广告 · 无套路<br>专为中国小学生设计，覆盖1-6年级全部知识点</p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num">13</span>
+            <span class="stat-label">练习工具</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">1-6</span>
+            <span class="stat-label">年级覆盖</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">0</span>
+            <span class="stat-label">广告收费</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Start - 最核心的功能 -->
+      <section class="quick-start">
+        <div class="section-title">
+          <span class="title-dot"></span>
+          <span>快速开始</span>
+        </div>
+        <div class="quick-cards">
+          <a href="口算生成器.html" class="quick-card quick-card--primary">
+            <div class="card-icon card-icon--big">🧮</div>
+            <div class="card-content">
+              <div class="card-title">口算生成器</div>
+              <div class="card-desc">加减乘除 · 竖式计算 · 打印即用</div>
+            </div>
+            <div class="card-arrow">→</div>
+          </a>
+          
+          <a href="在线答题.html" class="quick-card">
+            <div class="card-icon">⚡</div>
+            <div class="card-content">
+              <div class="card-title">在线答题</div>
+              <div class="card-desc">错题本 · 冲刺模式</div>
+            </div>
+          </a>
+          
+          <a href="乘法口诀练习.html" class="quick-card">
+            <div class="card-icon">✖️</div>
+            <div class="card-content">
+              <div class="card-title">乘法口诀练习</div>
+              <div class="card-desc">在线填空 · 自动判定</div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- All Tools -->
+      <section class="all-tools">
+        <div class="section-title">
+          <span class="title-dot"></span>
+          <span>全部工具</span>
+          <span class="tool-count">共 13 个</span>
+        </div>
+        
+        <div class="tools-categories">
+          <div class="category-group">
+            <div class="category-label"><span class="category-num">01</span>数学核心</div>
+            <div class="tools-list">
+              <a href="乘法口诀.html" class="tool-link">乘法口诀打印</a>
+              <a href="比大小练习.html" class="tool-link">比大小练习</a>
+              <a href="单位换算.html" class="tool-link">单位换算</a>
+              <a href="数图形练习.html" class="tool-link">数图形练习</a>
+              <a href="数学公式.html" class="tool-link">数学公式</a>
+              <a href="看图写数.html" class="tool-link">看图写数</a>
+            </div>
+          </div>
+          
+          <div class="category-group">
+            <div class="category-label"><span class="category-num">02</span>语文学习</div>
+            <div class="tools-list">
+              <a href="语文诗词.html" class="tool-link">语文诗词</a>
+              <a href="古诗词练习.html" class="tool-link">古诗词练习</a>
+            </div>
+          </div>
+          
+          <div class="category-group">
+            <div class="category-label"><span class="category-num">03</span>英语学习</div>
+            <div class="tools-list">
+              <a href="英语词汇.html" class="tool-link">英语词汇</a>
+              <a href="英语单词练习.html" class="tool-link">英语单词练习</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mini Program Section -->
+      <section class="mini-program-section">
+        <div class="mini-program-card">
+          <div class="mini-program-content">
+            <div class="mini-program-icon">📱</div>
+            <div class="mini-program-info">
+              <div class="mini-program-title">推荐使用微信小程序版</div>
+              <div class="mini-program-features">
+                <span class="feature-tag">错题本</span>
+                <span class="feature-tag">连续打卡</span>
+                <span class="feature-tag">数学游戏</span>
+                <span class="feature-tag">学习报告</span>
+              </div>
+            </div>
+            <button class="btn-qrcode" onclick="showMiniProgram()">查看小程序码</button>
+          </div>
+        </div>
+        <p class="slogan">让每个孩子爱上学习 🌟</p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">🦉</span>
+        <span>小知便民工具</span>
+        <span class="watermark-tag">微信小程序：小知便民工具</span>
+      </div>
+      <p class="footer-desc">完全免费 · 无广告 · 可部署至任意静态托管</p>
+      <button class="btn-collect-footer" onclick="collectPage()">⭐ 收藏本页</button>
+    </div>
+  </footer>
+
+</div>
+
+<!-- Mini Program Modal -->
+<div id="miniProgramModal" class="modal">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeMiniProgram()">&times;</span>
+    <h3>微信小程序版</h3>
+    <div class="mini-programs">
+      <div class="mini-program-item" onclick="showToast('已保存图片')">
+        <img src="xiaochengxu.jpg" alt="口算练习小程序">
+        <span>口算练习</span>
+      </div>
+      <div class="mini-program-item" onclick="showToast('已保存图片')">
+        <img src="xiaochengxu2.jpg" alt="小学数学练习">
+        <span>小学数学</span>
+      </div>
+    </div>
+    <p class="mini-hint">长按图片保存，微信扫一扫即可使用</p>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script>
+function showMiniProgram() {
+  document.getElementById('miniProgramModal').style.display = 'flex';
+}
+
+function closeMiniProgram() {
+  document.getElementById('miniProgramModal').style.display = 'none';
+}
+
+document.getElementById('miniProgramModal').addEventListener('click', function(e) {
+  if (e.target === this) closeMiniProgram();
+});
+
+function collectPage() {
+  if (navigator.share) {
+    navigator.share({
+      title: document.title,
+      url: location.href
+    }).catch(err => console.log('分享取消'));
+  } else {
+    const url = location.href;
+    const tempInput = document.createElement('input');
+    tempInput.value = url;
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    try {
+      document.execCommand('copy');
+      showToast('链接已复制，Ctrl+V 收藏吧！');
+    } catch (err) {
+      showToast('请按 Ctrl+D 收藏本页');
+    }
+    document.body.removeChild(tempInput);
+  }
+}
+
+function showToast(msg) {
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.classList.add('show'), 10);
+  setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(() => toast.remove(), 300);
+  }, 2500);
+}
+</script>
+</body>
+</html>

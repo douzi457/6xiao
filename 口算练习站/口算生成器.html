@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>口算生成器 · 小学1-6年级</title>
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/common.css">
+
+<!-- 赞赏区块样式 -->
+
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <span class="m-title">口算生成器</span>
+  <a class="m-home" href="index.html">首页</a>
+</div>
+<div class="sidebar-overlay"></div>
+<div class="sidebar">
+  <div class="sidebar-scroll">
+    <a class="nav-back" href="index.html"><span class="arrow">←</span> 返回工具箱</a>
+    <h1>口算生成器</h1>
+    <p class="subtitle">小学1-6年级 · 按教学大纲 · 打印即用</p>
+
+    <div class="sgroup">
+      <label>练习范围</label>
+      <select id="scopeMode" onchange="onScopeModeChange()">
+        <option value="review">复习模式（1~X年级综合）</option>
+        <option value="focus">专项模式（指定学期）</option>
+      </select>
+      <p class="hint" id="scopeHint">覆盖该年级及以下所有知识点，适合假期复习</p>
+    </div>
+
+    <div class="sgroup">
+      <label id="gradeLabel2">年级</label>
+      <select id="grade" onchange="onGradeChange()"></select>
+      <p class="hint" id="gradeHint"></p>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sub-label">出题内容</div>
+
+    <div class="sgroup">
+      <label>题型</label>
+      <div class="checks">
+        <label><input type="checkbox" id="opAdd" onchange="onOpsChange()"> 加法</label>
+        <label><input type="checkbox" id="opSub" onchange="onOpsChange()"> 减法</label>
+        <label><input type="checkbox" id="opMul" onchange="onOpsChange()"> 乘法</label>
+        <label><input type="checkbox" id="opDiv" onchange="onOpsChange()"> 除法</label>
+        <label><input type="checkbox" id="opMix" onchange="onOpsChange()"> 混合运算</label>
+      </div>
+    </div>
+
+    <div class="sgroup">
+      <label>思维题型</label>
+      <div class="checks">
+        <label><input type="checkbox" id="opReason" onchange="onOpsChange()"> 算理理解</label>
+        <label><input type="checkbox" id="opWord" onchange="onOpsChange()"> 生活应用</label>
+      </div>
+      <p class="hint">算理：凑十/拆数/分配律，应用：真实情境。低年级自动匹配难度。</p>
+    </div>
+
+    <div class="row2">
+      <div class="sgroup">
+        <label>每天题数</label>
+        <input type="number" id="perDay" value="20" min="1" max="300">
+      </div>
+      <div class="sgroup">
+        <label>练习天数</label>
+        <input type="number" id="days" value="50" min="1" max="365">
+      </div>
+    </div>
+
+    <div class="sgroup" id="rangeGroup">
+      <label>加减数值范围</label>
+      <div class="range-row">
+        <input type="number" id="rangeMin" value="0" min="0">
+        <span>~</span>
+        <input type="number" id="rangeMax" value="100" min="1">
+      </div>
+    </div>
+
+    <div class="sgroup" id="divModeGroup" style="display:none">
+      <label>除法模式</label>
+      <select id="divMode">
+        <option value="exact" selected>整除</option>
+        <option value="remainder">有余数</option>
+      </select>
+    </div>
+
+    <div class="sgroup" id="carryGroup" style="display:none">
+      <label>进位 / 退位</label>
+      <select id="carryMode">
+        <option value="any">不限</option>
+        <option value="must">必须进位/退位</option>
+        <option value="none">不进位/不退位</option>
+      </select>
+    </div>
+
+    <div class="sgroup">
+      <label>题型格式</label>
+      <div class="checks">
+        <label><input type="checkbox" id="fmtStd" checked> 等号填空</label>
+        <label><input type="checkbox" id="fmtMiss"> 缺数填空</label>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sub-label">排版输出</div>
+
+    <div class="sgroup">
+      <label>练习模式</label>
+      <select id="mode" onchange="onModeChange()">
+        <option value="daily">每日打卡（按天分组）</option>
+        <option value="flat">纯题海（连续编号）</option>
+      </select>
+    </div>
+
+    <div class="sgroup" id="perPageDaysGroup">
+      <label>每页天数</label>
+      <input type="number" id="perPageDays" value="3" min="1" max="10">
+    </div>
+
+    <div class="sgroup" id="perPageCountGroup" style="display:none">
+      <label>每页题数</label>
+      <input type="number" id="perPageCount" value="50" min="10" max="300">
+    </div>
+
+    <div class="sgroup">
+      <label>字号</label>
+      <select id="fontSize">
+        <option value="11pt">小（11pt）</option>
+        <option value="13pt" selected>中（13pt）</option>
+        <option value="15pt">大（15pt）</option>
+      </select>
+    </div>
+
+    <div class="sgroup">
+      <label>信息栏（打卡模式）</label>
+      <div class="checks">
+        <label><input type="checkbox" id="infoClass"> 班级</label>
+        <label><input type="checkbox" id="infoName"> 姓名</label>
+        <label><input type="checkbox" id="infoDate" checked> 日期</label>
+        <label><input type="checkbox" id="infoTime" checked> 用时</label>
+        <label><input type="checkbox" id="infoScore" checked> 得分</label>
+      </div>
+    </div>
+
+    <div class="sgroup">
+      <label><input type="checkbox" id="showAnswer" style="width:15px;height:15px;vertical-align:middle;margin-right:5px;accent-color:var(--accent);cursor:pointer">附答案（单独几页）</label>
+    </div>
+
+    <div class="sidebar-bottom">
+      <button class="btn-gen" onclick="generate()">⚡ 生成题目</button>
+      <button class="btn-support" onclick="showSupportModal()" style="margin-top:8px;width:100%">❤️ 支持我们</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="toolbar">
+    <span class="info" id="previewInfo">设置完成后点击「生成题目」</span>
+    <button class="btn-print" onclick="window.print()">🖨 打印 / 导出PDF</button>
+  </div>
+  <div class="preview-wrap">
+    <div id="worksheet">
+      <div class="empty-state">
+        <h2>选择年级和题型，点击生成</h2>
+        <p>左侧设置参数 → 点击「生成题目」→ 右侧预览 → 打印</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+  <script>
+
+const TOOL_FIELDS = ['scopeMode','grade','perDay','days','rangeMin','rangeMax','divMode','carryMode',
+  'fmtStd','fmtMiss','mode','perPageDays','perPageCount','fontSize',
+  'infoClass','infoName','infoDate','infoTime','infoScore','showAnswer',
+  'opAdd','opSub','opMul','opDiv','opMix','opReason','opWord'];
+
+function onGradeChange() {
+  const scopeMode = document.getElementById('scopeMode').value;
+  const gradeVal = document.getElementById('grade').value;
+  const presets = getActivePresets();
+  if (presets.length === 1) {
+    const p = presets[0];
+    (document.getElementById('gradeHint')||{}).textContent = p.desc;
+    (document.getElementById('opAdd')||{}).checked = p.ops.add;
+    (document.getElementById('opSub')||{}).checked = p.ops.sub;
+    (document.getElementById('opMul')||{}).checked = p.ops.mul;
+    (document.getElementById('opDiv')||{}).checked = p.ops.div;
+    (document.getElementById('opMix')||{}).checked = p.ops.mix;
+    (document.getElementById('opReason')||{}).checked = p.gradeNum >= 1;
+    (document.getElementById('opVertical')||{}).checked = p.gradeNum <= 4;
+    (document.getElementById('opWord')||{}).checked = p.gradeNum >= 1;
+    (document.getElementById('rangeMin')||{}).value = 0;
+    (document.getElementById('rangeMax')||{}).value = p.addMax;
+    document.getElementById('divModeGroup').style.display = (p.ops.div && p.features.remainder) ? '' : 'none';
+    document.getElementById('carryGroup').style.display = (p.features.carry || p.features.borrow) ? '' : 'none';
+  } else {
+    const merged = { ops:{add:false,sub:false,mul:false,div:false,mix:false}, addMax:0,
+      features:{carry:false,borrow:false,remainder:false,decimal:false,fraction:false,mixSteps:0} };
+    presets.forEach(p => {
+      merged.ops.add = merged.ops.add || p.ops.add;
+      merged.ops.sub = merged.ops.sub || p.ops.sub;
+      merged.ops.mul = merged.ops.mul || p.ops.mul;
+      merged.ops.div = merged.ops.div || p.ops.div;
+      merged.ops.mix = merged.ops.mix || p.ops.mix;
+      merged.addMax = Math.max(merged.addMax, p.addMax);
+      merged.features.carry = merged.features.carry || p.features.carry;
+      merged.features.borrow = merged.features.borrow || p.features.borrow;
+      merged.features.remainder = merged.features.remainder || p.features.remainder;
+    });
+    const gradeNum = parseInt(gradeVal);
+    (document.getElementById('gradeHint')||{}).textContent = `覆盖一至${GRADE_NAMES[gradeNum-1]}年级全部内容，共${presets.length}个学期知识点`;
+    (document.getElementById('opAdd')||{}).checked = merged.ops.add;
+    (document.getElementById('opSub')||{}).checked = merged.ops.sub;
+    (document.getElementById('opMul')||{}).checked = merged.ops.mul;
+    (document.getElementById('opDiv')||{}).checked = merged.ops.div;
+    (document.getElementById('opMix')||{}).checked = merged.ops.mix;
+    (document.getElementById('rangeMin')||{}).value = 0;
+    (document.getElementById('rangeMax')||{}).value = merged.addMax;
+    document.getElementById('divModeGroup').style.display = (merged.ops.div && merged.features.remainder) ? '' : 'none';
+    document.getElementById('carryGroup').style.display = (merged.features.carry || merged.features.borrow) ? '' : 'none';
+  }
+  onOpsChange();
+}
+
+function onOpsChange() { saveSettingsTool('mathTool', TOOL_FIELDS); }
+
+function onModeChange() {
+  const mode = document.getElementById('mode').value;
+  document.getElementById('perPageDaysGroup').style.display = mode==='daily' ? '' : 'none';
+  document.getElementById('perPageCountGroup').style.display = mode==='flat' ? '' : 'none';
+  saveSettingsTool('mathTool', TOOL_FIELDS);
+}
+
+function generate() {
+  const cfg = readSettings();
+  const anyOp = cfg.ops.add || cfg.ops.sub || cfg.ops.mul || cfg.ops.div || cfg.ops.mix || cfg.ops.reasoning || cfg.ops.vertical || cfg.ops.word;
+  if (!anyOp) {
+    document.getElementById('worksheet').innerHTML = '<div class="empty-state"><h2>请至少选择一种题型</h2></div>';
+    (document.getElementById('previewInfo')||{}).textContent = '⚠️ 请至少勾选一种题型';
+    return;
+  }
+  const allDays = [];
+  for (let d = 0; d < cfg.days; d++) allDays.push(generateDay(cfg, cfg.perDay));
+  const totalProbs = allDays.reduce((s,d)=>s+d.length, 0);
+  document.getElementById('worksheet').innerHTML = renderWorksheet(allDays, cfg);
+  const sheets = Math.ceil(cfg.mode==='daily' ? cfg.days/cfg.perPageDays : totalProbs/cfg.perPageCount);
+  let info = `<b>${cfg.gradeLabel}</b> · 共 <b>${totalProbs}</b> 题 · `;
+  if (cfg.mode==='daily') info += `${cfg.days}天 × ${cfg.perDay}题/天 · 每页${cfg.perPageDays}天 · `;
+  info += `约 <b>${sheets}</b> 页`;
+  if (cfg.showAnswer) info += '（含答案页）';
+  document.getElementById('previewInfo').innerHTML = info;
+  saveSettingsTool('mathTool', TOOL_FIELDS);
+}
+
+function init() {
+  const saved = loadSettingsTool('mathTool', TOOL_FIELDS);
+  const scopeMode = saved.scopeMode || 'review';
+  (document.getElementById('scopeMode')||{}).value = scopeMode;
+  const sel = document.getElementById('grade');
+  sel.innerHTML = '';
+  if (scopeMode === 'review') {
+    GRADE_REVIEW.forEach(g => { const o=document.createElement('option'); o.value=g.v; o.textContent=g.t; sel.appendChild(o); });
+    (document.getElementById('gradeLabel2')||{}).textContent = '复习到几年级';
+    (document.getElementById('scopeHint')||{}).textContent = '覆盖该年级及以下所有知识点，适合假期复习';
+  } else {
+    ALL_SEMESTER_KEYS.forEach(key => { const o=document.createElement('option'); o.value=key; o.textContent=PRESETS[key].label; sel.appendChild(o); });
+    (document.getElementById('gradeLabel2')||{}).textContent = '年级学期';
+    (document.getElementById('scopeHint')||{}).textContent = '只练选定学期的内容，适合预习/巩固当前进度';
+  }
+  sel.value = saved.grade || (scopeMode === 'review' ? '2' : '2上');
+  TOOL_FIELDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el || saved[id] === undefined) return;
+    if (el.type === 'checkbox') el.checked = saved[id]; else el.value = saved[id];
+  });
+  onGradeChange(); onModeChange();
+  generate();
+}
+
+init();
+
+</script>
+</body>
+</html>

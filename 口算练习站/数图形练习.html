@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数图形练习 · 小学练习</title>
+
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <span class="m-title">数图形练习</span>
+  <a class="m-home" href="index.html">首页</a>
+</div>
+<div class="sidebar-overlay"></div>
+<div class="sidebar">
+  <div class="sidebar-scroll">
+    <a class="nav-back" href="index.html"><span class="arrow">←</span> 返回工具箱</a>
+    <h1>数图形练习</h1>
+    <p class="subtitle">图形计数选择题 · 自动判定 · 错题本</p>
+
+    <div class="sgroup">
+      <label>年级</label>
+      <select id="grade">
+        <option value="1">一年级</option>
+        <option value="2">二年级</option>
+        <option value="3" selected>三年级</option>
+        <option value="4">四年级</option>
+        <option value="5">五年级</option>
+        <option value="6">六年级</option>
+      </select>
+      <p class="hint">选择年级，难度自动适配</p>
+    </div>
+
+    <div class="sgroup">
+      <label>题型</label>
+      <select id="shapeType">
+        <option value="mixed" selected>综合练习</option>
+        <option value="triangle_line">三角形（底边分段）</option>
+        <option value="triangle_grid">三角形网格</option>
+        <option value="rectangle_grid">长方形网格</option>
+        <option value="square_grid">正方形网格</option>
+        <option value="star">星形线段</option>
+      </select>
+    </div>
+
+    <div class="sgroup">
+      <label>练习模式</label>
+      <select id="quizMode">
+        <option value="normal" selected>普通模式（全部做完）</option>
+        <option value="sprint">冲刺模式（60秒限时）</option>
+      </select>
+      <p class="hint">普通：做完所有题 · 冲刺：60秒答对越多越好</p>
+    </div>
+
+    <div class="sgroup">
+      <label>题数</label>
+      <select id="count">
+        <option value="10">10 题</option>
+        <option value="20" selected>20 题</option>
+        <option value="30">30 题</option>
+        <option value="50">50 题</option>
+      </select>
+    </div>
+
+    <div class="sgroup" id="timeGroup">
+      <label>限时</label>
+      <select id="timeLimit">
+        <option value="0">不限时</option>
+        <option value="60">1 分钟</option>
+        <option value="180">3 分钟</option>
+        <option value="300" selected>5 分钟</option>
+        <option value="600">10 分钟</option>
+      </select>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sgroup">
+      <label>错题本</label>
+      <div class="promo-preview" id="wrongBookDisplay">暂无错题</div>
+      <button class="btn-secondary" id="wrongBookBtn" onclick="startWrongBook()" style="margin-top:6px;width:100%;display:none">📋 只练错题</button>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sgroup">
+      <label>历史最佳</label>
+      <div class="promo-preview" id="historyDisplay">暂无记录</div>
+    </div>
+  </div>
+  <div class="sidebar-bottom">
+    <button class="btn-gen" id="startBtn" onclick="startQuiz()">⚡ 开始答题</button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="toolbar-v2" id="quizToolbar" style="display:none">
+    <span class="info" id="quizProgress" style="font-variant-numeric:tabular-nums;font-weight:600;min-width:70px">0 / 0</span>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="quiz-timer-bar"><div class="quiz-timer-fill" id="timerFill" style="width:100%"></div></div>
+    <span class="info" id="timerText" style="font-variant-numeric:tabular-nums;font-weight:700;min-width:52px;text-align:right;color:var(--accent)">5:00</span>
+    <button class="btn-print" id="submitBtn" onclick="submitQuiz()">✓ 交卷</button>
+  </div>
+  <div class="preview-wrap" id="quizArea">
+    <div class="empty-state">
+      <h2>选择年级和题型，点击「开始答题」</h2>
+      <p>数图形选择题 · 自动判定 · 错题本 + 冲刺模式</p>
+      <p style="margin-top:8px;font-size:12px;color:var(--text-muted)">💡 一年级：基础图形计数 · 六年级：组合图形难题</p>
+    </div>
+  </div>
+</div>
+
+<script src="js/shape-quiz.js"></script>
+
+</body>
+</html>

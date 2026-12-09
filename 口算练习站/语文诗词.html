@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>语文诗词积累 · 小学1-6年级</title>
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/common.css">
+
+<!-- 赞赏区块样式 -->
+
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <span class="m-title">语文诗词积累</span>
+  <a class="m-home" href="index.html">首页</a>
+</div>
+<div class="sidebar-overlay"></div>
+<div class="sidebar">
+  <div class="sidebar-scroll">
+    <a class="nav-back" href="index.html"><span class="arrow">←</span> 返回工具箱</a>
+    <h1>语文诗词积累</h1>
+    <p class="subtitle">古诗 · 词 · 成语 · 统编教材必背</p>
+
+    <div class="sgroup">
+      <label>年级</label>
+      <select id="grade" onchange="onGradeChange()">
+        <option value="1">一年级</option>
+        <option value="2">二年级</option>
+        <option value="3" selected>三年级</option>
+        <option value="4">四年级</option>
+        <option value="5">五年级</option>
+        <option value="6">六年级</option>
+      </select>
+      <p class="hint" id="gradeHint">古诗 + 词 + 成语</p>
+    </div>
+
+    <div class="sgroup">
+      <label>内容类型</label>
+      <div class="checks">
+        <label><input type="checkbox" id="typeShi" checked> 古诗</label>
+        <label><input type="checkbox" id="typeCi" checked> 词</label>
+        <label><input type="checkbox" id="typeChengyu" checked> 成语</label>
+      </div>
+    </div>
+
+    <div class="sgroup">
+      <label>展示方式</label>
+      <select id="displayMode">
+        <option value="list">列表式</option>
+        <option value="cards">卡片式</option>
+      </select>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sub-label">排版输出</div>
+
+    <div class="sgroup">
+      <label>字号</label>
+      <select id="fontSize">
+        <option value="10pt">小（10pt）</option>
+        <option value="12pt" selected>中（12pt）</option>
+        <option value="14pt">大（14pt）</option>
+      </select>
+    </div>
+    <div class="sgroup">
+      <label><input type="checkbox" id="showPinyin" style="width:15px;height:15px;vertical-align:middle;margin-right:5px;accent-color:var(--accent);cursor:pointer">古诗标题显示拼音</label>
+    </div>
+    <div class="sgroup">
+      <label><input type="checkbox" id="showAnswer" style="width:15px;height:15px;vertical-align:middle;margin-right:5px;accent-color:var(--accent);cursor:pointer">附默写自测页</label>
+    </div>
+
+    <div class="sidebar-bottom">
+      <button class="btn-gen" onclick="generate()">⚡ 生成题目</button>
+      <button class="btn-support" onclick="showSupportModal()" style="margin-top:8px;width:100%">❤️ 支持我们</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="toolbar">
+    <span class="info" id="previewInfo">设置完成后点击「生成积累表」</span>
+    <button class="btn-print" onclick="window.print()">🖨 打印 / 导出PDF</button>
+  </div>
+  <div class="preview-wrap">
+    <div id="worksheet">
+      <div class="empty-state">
+        <h2>选择年级和内容，点击生成</h2>
+        <p>古诗 · 词 · 成语 · 统编教材必背</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+  <script>
+
+const TOOL_FIELDS = ['grade','typeShi','typeCi','typeChengyu','displayMode','fontSize','showPinyin','showAnswer'];
+
+// ============================================================
+//  古诗 — 统编教材1-6年级必背篇目（约70首）
+// ============================================================
+const SHI = {
+  1: [
+    {title:'咏鹅', pinyin:'yǒng é', author:'骆宾王', lines:['鹅，鹅，鹅','曲项向天歌','白毛浮绿水','红掌拨清波']},
+    {title:'画', pinyin:'huà', author:'王维', lines:['远看山有色','近听水无声','春去花还在','人来鸟不惊']},
+    {title:'春晓', pinyin:'chūn xiǎo', author:'孟浩然', lines:['春眠不觉晓','处处闻啼鸟','夜来风雨声','花落知多少']},
+    {title:'静夜思', pinyin:'jìng yè sī', author:'李白', lines:['床前明月光','疑是地上霜','举头望明月','低头思故乡']},
+    {title:'江南', pinyin:'jiāng nán', author:'汉乐府', lines:['江南可采莲','莲叶何田田','鱼戏莲叶间','鱼戏莲叶东','鱼戏莲叶西','鱼戏莲叶南','鱼戏莲叶北']},
+    {title:'古朗月行（节选）', pinyin:'gǔ lǎng yuè xíng', author:'李白', lines:['小时不识月','呼作白玉盘','又疑瑶台镜','飞在青云端']},
+    {title:'风', pinyin:'fēng', author:'李峤', lines:['解落三秋叶','能开二月花','过江千尺浪','入竹万竿斜']},
+    {title:'敕勒歌', pinyin:'chì lè gē', author:'北朝民歌', lines:['敕勒川，阴山下','天似穹庐，笼盖四野','天苍苍，野茫茫','风吹草低见牛羊']},
+  ],
+  2: [
+    {title:'赠汪伦', pinyin:'zèng wāng lún', author:'李白', lines:['李白乘舟将欲行','忽闻岸上踏歌声','桃花潭水深千尺','不及汪伦送我情']},
+    {title:'夜宿山寺', pinyin:'yè sù shān sì', author:'李白', lines:['危楼高百尺','手可摘星辰','不敢高声语','恐惊天上人']},
+    {title:'敕勒歌', pinyin:'chì lè gē', author:'北朝民歌', lines:['敕勒川，阴山下','天似穹庐，笼盖四野','天苍苍，野茫茫','风吹草低见牛羊']},
+    {title:'晓出净慈寺送林子方', pinyin:'xiǎo chū jìng cí sì', author:'杨万里', lines:['毕竟西湖六月中','风光不与四时同','接天莲叶无穷碧','映日荷花别样红']},
+    {title:'小池', pinyin:'xiǎo chí', author:'杨万里', lines:['泉眼无声惜细流','树阴照水爱晴柔','小荷才露尖尖角','早有蜻蜓立上头']},
+    {title:'江雪', pinyin:'jiāng xuě', author:'柳宗元', lines:['千山鸟飞绝','万径人踪灭','孤舟蓑笠翁','独钓寒江雪']},
+    {title:'塞下曲', pinyin:'sài xià qǔ', author:'卢纶', lines:['月黑雁飞高','单于夜遁逃','欲将轻骑逐','大雪满弓刀']},
+    {title:'悯农（其二）', pinyin:'mǐn nóng', author:'李绅', lines:['锄禾日当午','汗滴禾下土','谁知盘中餐','粒粒皆辛苦']},
+  ],
+  3: [
+    {title:'绝句', pinyin:'jué jù', author:'杜甫', lines:['两个黄鹂鸣翠柳','一行白鹭上青天','窗含西岭千秋雪','门泊东吴万里船']},
+    {title:'赠刘景文', pinyin:'zèng liú jǐng wén', author:'苏轼', lines:['荷尽已无擎雨盖','菊残犹有傲霜枝','一年好景君须记','最是橙黄橘绿时']},
+    {title:'夜书所见', pinyin:'yè shū suǒ jiàn', author:'叶绍翁', lines:['萧萧梧叶送寒声','江上秋风动客情','知有儿童挑促织','夜深篱落一灯明']},
+    {title:'山行', pinyin:'shān xíng', author:'杜牧', lines:['远上寒山石径斜','白云生处有人家','停车坐爱枫林晚','霜叶红于二月花']},
+    {title:'望天门山', pinyin:'wàng tiān mén shān', author:'李白', lines:['天门中断楚江开','碧水东流至此回','两岸青山相对出','孤帆一片日边来']},
+    {title:'饮湖上初晴后雨', pinyin:'yǐn hú shàng chū qíng hòu yǔ', author:'苏轼', lines:['水光潋滟晴方好','山色空蒙雨亦奇','欲把西湖比西子','淡妆浓抹总相宜']},
+    {title:'早发白帝城', pinyin:'zǎo fā bái dì chéng', author:'李白', lines:['朝辞白帝彩云间','千里江陵一日还','两岸猿声啼不住','轻舟已过万重山']},
+    {title:'寒食', pinyin:'hán shí', author:'韩翃', lines:['春城无处不飞花','寒食东风御柳斜','日暮汉宫传蜡烛','轻烟散入五侯家']},
+    {title:'迢迢牵牛星', pinyin:'tiáo tiáo qiān niú xīng', author:'古诗十九首', lines:['迢迢牵牛星','皎皎河汉女','纤纤擢素手','札札弄机杼','终日不成章','泣涕零如雨','河汉清且浅','相去复几许','盈盈一水间','脉脉不得语']},
+    {title:'马诗', pinyin:'mǎ shī', author:'李贺', lines:['大漠沙如雪','燕山月似钩','何当金络脑','快走踏清秋']},
+  ],
+  4: [
+    {title:'鹿柴', pinyin:'lù zhài', author:'王维', lines:['空山不见人','但闻人语响','返景入深林','复照青苔上']},
+    {title:'暮江吟', pinyin:'mù jiāng yín', author:'白居易', lines:['一道残阳铺水中','半江瑟瑟半江红','可怜九月初三夜','露似真珠月似弓']},
+    {title:'题西林壁', pinyin:'tí xī lín bì', author:'苏轼', lines:['横看成岭侧成峰','远近高低各不同','不识庐山真面目','只缘身在此山中']},
+    {title:'出塞', pinyin:'chū sài', author:'王昌龄', lines:['秦时明月汉时关','万里长征人未还','但使龙城飞将在','不教胡马度阴山']},
+    {title:'夏日绝句', pinyin:'xià rì jué jù', author:'李清照', lines:['生当作人杰','死亦为鬼雄','至今思项羽','不肯过江东']},
+    {title:'送元二使安西', pinyin:'sòng yuán èr shǐ ān xī', author:'王维', lines:['渭城朝雨浥轻尘','客舍青青柳色新','劝君更尽一杯酒','西出阳关无故人']},
+    {title:'凉州词', pinyin:'liáng zhōu cí', author:'王翰', lines:['葡萄美酒夜光杯','欲饮琵琶马上催','醉卧沙场君莫笑','古来征战几人回']},
+    {title:'芙蓉楼送辛渐', pinyin:'fú róng lóu sòng xīn jiàn', author:'王昌龄', lines:['寒雨连江夜入吴','平明送客楚山孤','洛阳亲友如相问','一片冰心在玉壶']},
+    {title:'九月九日忆山东兄弟', pinyin:'jiǔ yuè jiǔ rì yì shān dōng xiōng dì', author:'王维', lines:['独在异乡为异客','每逢佳节倍思亲','遥知兄弟登高处','遍插茱萸少一人']},
+    {title:'清平调·村居', pinyin:'qīng píng tiáo', author:'辛弃疾', lines:['茅檐低小，溪上青青草。','醉里吴音相媚好，白发谁家翁媪？','大儿锄豆溪东，中儿正织鸡笼。','最喜小儿亡赖，溪头卧剥莲蓬。']},
+    {title:'清平调·田园春晓', pinyin:'qīng píng tiáo', author:'辛弃疾', lines:['稻花香里说丰年，听取蛙声一片。','七八个星天外，两三点雨山前。','旧时茅店社林边，路转溪桥忽见。']},
+    {title:'宿新市徐公店', pinyin:'sù xīn shì xú gōng diàn', author:'杨万里', lines:['篱落疏疏一径深','树头新绿未成阴','儿童急走追黄蝶','飞入菜花无处寻']},
+    {title:'四时田园杂兴（其二十五）', pinyin:'sì shí tián yuán zá xìng', author:'范成大', lines:['梅子金黄杏子肥','麦花雪白菜花稀','日长篱落无人过','唯有蜻蜓蛱蝶飞']},
+    {title:'四时田园杂兴（其三十）', pinyin:'sì shí tián yuán zá xìng', author:'范成大', lines:['昼出耘田夜绩麻，村庄儿女各当家。','童孙未解供耕织，也傍桑阴学种瓜。']},
+  ],
+  5: [
+    {title:'牧童', pinyin:'mù tóng', author:'吕岩', lines:['草铺横野六七里','笛弄晚风三四声','归来饱饭黄昏后','不脱蓑衣卧月明']},
+    {title:'舟过安仁', pinyin:'zhōu guò ān rén', author:'杨万里', lines:['一叶渔船两小童','收篙停棹坐船中','怪生无雨都张伞','不是遮头是使风']},
+    {title:'秋夜将晓出篱门迎凉有感', pinyin:'qiū yè jiāng xiǎo', author:'陆游', lines:['三万里河东入海','五千仞岳上摩天','遗民泪尽胡尘里','南望王师又一年']},
+    {title:'稚子弄冰', pinyin:'zhì zǐ nòng bīng', author:'杨万里', lines:['稚子金盆脱晓冰','彩丝穿取当银钲','敲成玉磬穿林响','忽作玻璃碎地声']},
+    {title:'对韵歌', pinyin:'duì yùn gē', author:'佚名', lines:['云对雨，雪对风，花对树，鸟对虫。','山清对水秀，柳绿对桃红。']},
+    {title:'马诗', pinyin:'mǎ shī', author:'李贺', lines:['大漠沙如雪','燕山月似钩','何当金络脑','快走踏清秋']},
+    {title:'石灰吟', pinyin:'shí huī yín', author:'于谦', lines:['千锤万凿出深山','烈火焚烧若等闲','粉骨碎身浑不怕','要留清白在人间']},
+    {title:'竹石', pinyin:'zhú shí', author:'郑燮', lines:['咬定青山不放松','立根原在破岩中','千磨万击还坚劲','任尔东西南北风']},
+    {title:'闻官军收河南河北', pinyin:'wén guān jūn shōu hé nán hé běi', author:'杜甫', lines:['剑外忽传收蓟北','初闻涕泪满衣裳','却看妻子愁何在','漫卷诗书喜欲狂','白日放歌须纵酒','青春作伴好还乡','即从巴峡穿巫峡','便下襄阳向洛阳']},
+    {title:'示儿', pinyin:'shì ér', author:'陆游', lines:['死去元知万事空','但悲不见九州同','王师北定中原日','家祭无忘告乃翁']},
+    {title:'题临安邸', pinyin:'tí lín ān dǐ', author:'林升', lines:['山外青山楼外楼','西湖歌舞几时休','暖风熏得游人醉','直把杭州作汴州']},
+    {title:'己亥杂诗', pinyin:'jǐ hài zá shī', author:'龚自珍', lines:['九州生气恃风雷','万马齐喑究可哀','我劝天公重抖擞','不拘一格降人才']},
+    {title:'蝉', pinyin:'chán', author:'虞世南', lines:['垂緌饮清露','流响出疏桐','居高声自远','非是藉秋风']},
+  ],
+  6: [
+    {title:'寒菊', pinyin:'hán jú', author:'郑思肖', lines:['花开不并百花丛','独立疏篱趣未穷','宁可枝头抱香死','何曾吹落北风中']},
+    {title:'马诗', pinyin:'mǎ shī', author:'李贺', lines:['大漠沙如雪','燕山月似钩','何当金络脑','快走踏清秋']},
+    {title:'石灰吟', pinyin:'shí huī yín', author:'于谦', lines:['千锤万凿出深山','烈火焚烧若等闲','粉骨碎身浑不怕','要留清白在人间']},
+    {title:'竹石', pinyin:'zhú shí', author:'郑燮', lines:['咬定青山不放松','立根原在破岩中','千磨万击还坚劲','任尔东西南北风']},
+    {title:'七步诗', pinyin:'qī bù shī', author:'曹植', lines:['煮豆持作羹','漉菽以为汁','萁在釜下燃','豆在釜中泣','本自同根生','相煎何太急']},
+    {title:'江上渔者', pinyin:'jiāng shàng yú zhě', author:'范仲淹', lines:['江上往来人','但爱鲈鱼美','君看一叶舟','出没风波里']},
+    {title:'泊船瓜洲', pinyin:'bó chuán guā zhōu', author:'王安石', lines:['京口瓜洲一水间','钟山只隔数重山','春风又绿江南岸','明月何时照我还']},
+    {title:'秋思', pinyin:'qiū sī', author:'张籍', lines:['洛阳城里见秋风','欲作家书意万重','复恐匆匆说不尽','行人临发又开封']},
+    {title:'长歌行', pinyin:'cháng gē xíng', author:'汉乐府', lines:['青青园中葵','朝露待日晞','阳春布德泽','万物生光辉','常恐秋节至','焜黄华叶衰','百川东到海','何时复西归','少壮不努力','老大徒伤悲']},
+    {title:'十五夜望月', pinyin:'shí wǔ yè wàng yuè', author:'王建', lines:['中庭地白树栖鸦','冷露无声湿桂花','今夜月明人尽望','不知秋思落谁家']},
+    {title:'迢迢牵牛星', pinyin:'tiáo tiáo qiān niú xīng', author:'古诗十九首', lines:['迢迢牵牛星','皎皎河汉女','纤纤擢素手','札札弄机杼','终日不成章','泣涕零如雨','河汉清且浅','相去复几许','盈盈一水间','脉脉不得语']},
+    {title:'寒食', pinyin:'hán shí', author:'韩翃', lines:['春城无处不飞花','寒食东风御柳斜','日暮汉宫传蜡烛','轻烟散入五侯家']},
+    {title:'芙蓉楼送辛渐', pinyin:'fú róng lóu sòng xīn jiàn', author:'王昌龄', lines:['寒雨连江夜入吴','平明送客楚山孤','洛阳亲友如相问','一片冰心在玉壶']},
+    {title:'送柴侍御', pinyin:'sòng chái shì yù', author:'王昌龄', lines:['沅水通波接武冈','送君不觉有离伤','青山一道同云雨','明月何曾是两乡']},
+    {title:'夜雨寄北', pinyin:'yè yǔ jì běi', author:'李商隐', lines:['君问归期未有期','巴山夜雨涨秋池','何当共剪西窗烛','却话巴山夜雨时']},
+    {title:'浣溪沙', pinyin:'huàn xī shā', author:'苏轼', lines:['山下兰芽短浸溪','松间沙路净无泥','潇潇暮雨子规啼','谁道人生无再少','门前流水尚能西','休将白发唱黄鸡']},
+    {title:'登飞来峰', pinyin:'dēng fēi lái fēng', author:'王安石', lines:['飞来山上千寻塔','闻说鸡鸣见日升','不畏浮云遮望眼','自缘身在最高层']},
+    {title:'浣溪沙·游蕲水清泉寺', pinyin:'huàn xī shā', author:'苏轼', lines:['山下兰芽短浸溪','松间沙路净无泥','潇潇暮雨子规啼','谁道人生无再少','门前流水尚能西','休将白发唱黄鸡']},
+    {title:'菩萨蛮·书江西造口壁', pinyin:'pú sà mán', author:'辛弃疾', lines:['郁孤台下清江水','中间多少行人泪','西北望长安','可怜无数山','青山遮不住','毕竟东流去','江晚正愁余','山深闻鹧鸪']},
+    {title:'清平调·村居', pinyin:'qīng píng tiáo', author:'辛弃疾', lines:['茅檐低小','溪上青青草','醉里吴音相媚好','白发谁家翁媪','大儿锄豆溪东','中儿正织鸡笼','最喜小儿亡赖','溪头卧剥莲蓬']},
+    {title:'西江月·夜行黄沙道中', pinyin:'xī jiāng yuè', author:'辛弃疾', lines:['明月别枝惊鹊','清风半夜鸣蝉','稻花香里说丰年','听取蛙声一片','七八个星天外','两三点雨山前','旧时茅店社林边','路转溪桥忽见']},
+    {title:'破阵子·为陈同甫赋壮词以寄之', pinyin:'pò zhèn zǐ', author:'辛弃疾', lines:['醉里挑灯看剑','梦回吹角连营','八百里分麾下炙','五十弦翻塞外声','沙场秋点兵','马作的卢飞快','弓如霹雳弦惊','了却君王天下事','赢得生前身后名','可怜白发生']},
+    {title:'南乡子·登京口北固亭有怀', pinyin:'nán xiāng zǐ', author:'辛弃疾', lines:['何处望神州','满眼风光北固楼','千古兴亡多少事','悠悠','不尽长江滚滚流','年少万兜鍪','坐断东南战未休','天下英雄谁敌手','曹刘','生子当如孙仲谋']},
+    {title:'过零丁洋', pinyin:'guò líng dīng yáng', author:'文天祥', lines:['辛苦遭逢起一经','干戈寥落四周星','山河破碎风飘絮','身世浮沉雨打萍','惶恐滩头说惶恐','零丁洋里叹零丁','人生自古谁无死','留取丹心照汗青']},
+    {title:'己亥杂诗', pinyin:'jǐ hài zá shī', author:'龚自珍', lines:['九州生气恃风雷','万马齐喑究可哀','我劝天公重抖擞','不拘一格降人才']},
+    {title:'浣溪沙', pinyin:'huàn xī shā', author:'晏殊', lines:['一曲新词酒一杯','去年天气旧亭台','夕阳西下几时回','无可奈何花落去','似曾相识燕归来','小园香径独徘徊']},
+    {title:'鹊桥仙', pinyin:'què qiáo xiān', author:'秦观', lines:['纤云弄巧','飞星传恨','银汉迢迢暗度','金风玉露一相逢','便胜却人间无数','柔情似水','佳期如梦','忍顾鹊桥归路','两情若是久长时','又岂在朝朝暮暮']},
+    {title:'论诗', pinyin:'lùn shī', author:'赵翼', lines:['李杜诗篇万口传','至今已觉不新鲜','江山代有才人出','各领风骚数百年']},
+    {title:'已亥岁', pinyin:'yǐ hài suì', author:'曹松', lines:['泽国江山入战图','生民何计乐樵苏','凭君莫话封侯事','一将功成万骨枯']},
+    {title:'题破山寺后禅院', pinyin:'tí pò shān sì hòu chán yuàn', author:'常建', lines:['清晨入古寺','初日照高林','曲径通幽处','禅房花木深','山光悦鸟性','潭影空人心','万籁此都寂','但余钟磬音']},
+    {title:'望岳', pinyin:'wàng yuè', author:'杜甫', lines:['岱宗夫如何','齐鲁青未了','造化钟神秀','阴阳割昏晓','荡胸生曾云','决眦入归鸟','会当凌绝顶','一览众山小']},
+    {title:'春望', pinyin:'chūn wàng', author:'杜甫', lines:['国破山河在','城春草木深','感时花溅泪','恨别鸟惊心','烽火连三月','家书抵万金','白头搔更短','浑欲不胜簪']},
+    {title:'茅屋为秋风所破歌', pinyin:'máo wū wéi qiū fēng suǒ pò gē', author:'杜甫', lines:['八月秋高风怒号','卷我屋上三重茅','茅飞渡江洒江郊','高者挂罥长林梢','下者飘转沉塘坳','南村群童欺我老无力','忍能对面为盗贼','公然抱茅入竹去','唇焦口燥呼不得','归来倚杖自叹息','俄顷风定云墨色','秋天漠漠向昏黑','布衾多年冷似铁','娇儿恶卧踏里裂','床头屋漏无干处','雨脚如麻未断绝','自经丧乱少睡眠','长夜沾湿何由彻','安得广厦千万间','大庇天下寒士俱欢颜','风雨不动安如山','呜呼！何时眼前突兀见此屋','吾庐独破受冻死亦足']},
+    {title:'白雪歌送武判官归京', pinyin:'bái xuě gē sòng wǔ pàn guān guī jīng', author:'岑参', lines:['北风卷地白草折','胡天八月即飞雪','忽如一夜春风来','千树万树梨花开','散入珠帘湿罗幕','狐裘不暖锦衾薄','将军角弓不得控','都护铁衣冷难着','瀚海阑干百丈冰','愁云惨淡万里凝','中军置酒饮归客','胡琴琵琶与羌笛','纷纷暮雪下辕门','风掣红旗冻不翻','轮台东门送君去','去时雪满天山路','山回路转不见君','雪上空留马行处']},
+    {title:'卖炭翁', pinyin:'mài tàn wēng', author:'白居易', lines:['卖炭翁','伐薪烧炭南山中','满面尘灰烟火色','两鬓苍苍十指黑','卖炭得钱何所营','身上衣裳口中食','可怜身上衣正单','心忧炭贱愿天寒','夜来城外一尺雪','晓驾炭车辗冰辙','牛困人饥日已高','市南门外泥中歇','翩翩两骑来是谁','黄衣使者白衫儿','手把文书口称敕','回车叱牛牵向北','一车炭，千余斤','宫使驱将惜不得','半匹红纱一丈绫','系向牛头充炭直']},
+    {title:'钱塘湖春行', pinyin:'qián táng hú chūn xíng', author:'白居易', lines:['孤山寺北贾亭西','水面初平云脚低','几处早莺争暖树','谁家新燕啄春泥','乱花渐欲迷人眼','浅草才能没马蹄','最爱湖东行不足','绿杨阴里白沙堤']},
+    {title:'雁门太守行', pinyin:'yàn mén tài shǒu xíng', author:'李贺', lines:['黑云压城城欲摧','甲光向日金鳞开','角声满天秋色里','塞上燕脂凝夜紫','半卷红旗临易水','霜重鼓寒声不起','报君黄金台上意','提携玉龙为君死']},
+    {title:'卜算子·黄州定慧院寓居作', pinyin:'bǔ suàn zǐ', author:'苏轼', lines:['缺月挂疏桐','漏断人初静','谁见幽人独往来','缥缈孤鸿影','惊起却回头','有恨无人省','拣尽寒枝不肯栖','寂寞沙洲冷']},
+    {title:'采桑子', pinyin:'cǎi sāng zǐ', author:'欧阳修', lines:['群芳过后西湖好','狼籍残红','飞絮濛濛','垂柳阑干尽日风','笙歌散尽游人去','始觉春空','垂下帘栊','双燕归来细雨中']},
+    {title:'浣溪沙', pinyin:'huàn xī shā', author:'欧阳修', lines:['堤上游人逐画船','拍堤春水四垂天','绿杨楼外出秋千','白发戴花君莫笑','六幺催拍盏频传','人生何处似尊前']},
+    {title:'相见欢', pinyin:'xiāng jiàn huān', author:'李煜', lines:['林花谢了春红','太匆匆','无奈朝来寒雨晚来风','胭脂泪','相留醉','几时重','自是人生长恨水长东']},
+    {title:'破阵子·春景', pinyin:'pò zhèn zǐ', author:'晏殊', lines:['燕子来时新社','梨花落后清明','池上碧苔三四点','叶底黄鹂一两声','日长飞絮轻','巧笑东邻女伴','采桑径里逢迎','疑怪昨宵春梦好','元是今朝斗草赢','笑从双脸生']},
+    {title:'西江月', pinyin:'xī jiāng yuè', author:'辛弃疾', lines:['明月别枝惊鹊','清风半夜鸣蝉','稻花香里说丰年','听取蛙声一片','七八个星天外','两三点雨山前','旧时茅店社林边','路转溪桥忽见']},
+    {title:'清平调·其三', pinyin:'qīng píng tiáo', author:'李白', lines:['名花倾国两相欢','长得君王带笑看','解释春风无限恨','沉香亭北倚栏杆']},
+    {title:'感遇', pinyin:'gǎn yù', author:'张九龄', lines:['兰叶春葳蕤','桂华秋皎洁','欣欣此生意','自尔为佳节','谁知林栖者','闻风坐相悦','草木有本心','何求美人折']},
+    {title:'送友人', pinyin:'sòng yǒu rén', author:'李白', lines:['青山横北郭','白水绕东城','此地一为别','孤蓬万里征','浮云游子意','落日故人情','挥手自兹去','萧萧班马鸣']},
+    {title:'渡荆门送别', pinyin:'dù jīng mén sòng bié', author:'李白', lines:['渡远荆门外','来从楚国游','山随平野尽','江入大荒流','月下飞天镜','云生结海楼','仍怜故乡水','万里送行舟']},
+    {title:'游山西村', pinyin:'yóu shān xī cūn', author:'陆游', lines:['莫笑农家腊酒浑','丰年留客足鸡豚','山重水复疑无路','柳暗花明又一村','箫鼓追随春社近','衣冠简朴古风存','从今若许闲乘月','拄杖无时夜叩门']},
+  ]
+};
+
+// ============================================================
+//  词 — 统编教材必背词（约10首）
+// ============================================================
+const CI = {
+  3: [
+    {title:'忆江南', ci:'忆江南', author:'白居易',
+     lines:['江南好，风景旧曾谙。','日出江花红胜火，春来江水绿如蓝。','能不忆江南？']},
+  ],
+  4: [
+    {title:'清平调·村居', ci:'清平调', author:'辛弃疾',
+     lines:['茅檐低小，溪上青青草。','醉里吴音相媚好，白发谁家翁媪？','大儿锄豆溪东，中儿正织鸡笼。','最喜小儿亡赖，溪头卧剥莲蓬。']},
+    {title:'清平调·田园春晓', ci:'清平调', author:'辛弃疾',
+     lines:['稻花香里说丰年，听取蛙声一片。','七八个星天外，两三点雨山前。','旧时茅店社林边，路转溪桥忽见。']},
+  ],
+  5: [
+    {title:'浣溪沙', ci:'浣溪沙', author:'苏轼',
+     lines:['山下兰芽短浸溪，松间沙路净无泥，潇潇暮雨子规啼。','谁道人生无再少？门前流水尚能西！休将白发唱黄鸡。']},
+    {title:'清平调·村居', ci:'清平调', author:'辛弃疾',
+     lines:['茅檐低小，溪上青青草。','醉里吴音相媚好，白发谁家翁媪？','大儿锄豆溪东，中儿正织鸡笼。','最喜小儿亡赖，溪头卧剥莲蓬。']},
+    {title:'清平调·田园春晓', ci:'清平调', author:'辛弃疾',
+     lines:['稻花香里说丰年，听取蛙声一片。','七八个星天外，两三点雨山前。','旧时茅店社林边，路转溪桥忽见。']},
+  ],
+  6: [
+    {title:'清平调·田园春晓', ci:'清平调', author:'辛弃疾',
+     lines:['稻花香里说丰年，听取蛙声一片。','七八个星天外，两三点雨山前。','旧时茅店社林边，路转溪桥忽见。']},
+    {title:'浣溪沙', ci:'浣溪沙', author:'苏轼',
+     lines:['山下兰芽短浸溪，松间沙路净无泥，潇潇暮雨子规啼。','谁道人生无再少？门前流水尚能西！休将白发唱黄鸡。']},
+    {title:'卜算子·送鲍浩然之浙东', ci:'卜算子', author:'王观',
+     lines:['水是眼波横，山是眉峰聚。欲问行人去那边？眉眼盈盈处。','才始送春归，又送君归去。若到江南赶上春，千万和春住。']},
+    {title:'清平调·村居', ci:'清平调', author:'辛弃疾',
+     lines:['茅檐低小，溪上青青草。','醉里吴音相媚好，白发谁家翁媪？','大儿锄豆溪东，中儿正织鸡笼。','最喜小儿亡赖，溪头卧剥莲蓬。']},
+  ]
+};
+
+// ============================================================
+//  成语 — 小学必考成语（每年级8-10个，共约60个）
+// ============================================================
+const CHENGYU = {
+  1: [
+    {chengyu:'一心一意', pinyin:'yì xīn yì yì', meaning:'形容做事专心，没有其他念头。'},
+    {chengyu:'二龙戏珠', pinyin:'èr lóng xì zhū', meaning:'形容两条龙在玩珠子的游戏。'},
+    {chengyu:'三心二意', pinyin:'sān xīn èr yì', meaning:'形容意志不坚定，犹豫不决。'},
+    {chengyu:'四面八方', pinyin:'sì miàn bā fāng', meaning:'指各个方面或各个地方。'},
+    {chengyu:'五颜六色', pinyin:'wǔ yán liù sè', meaning:'形容色彩复杂或花样繁多。'},
+    {chengyu:'六神无主', pinyin:'liù shén wú zhǔ', meaning:'形容惊慌着急，没了主意。'},
+    {chengyu:'七上八下', pinyin:'qī shàng bā xià', meaning:'形容心里慌乱不安。'},
+    {chengyu:'八面玲珑', pinyin:'bā miàn líng lóng', meaning:'形容人处世圆滑。'},
+    {chengyu:'九牛一毛', pinyin:'jiǔ niú yì máo', meaning:'比喻极大数量中极微小的部分。'},
+    {chengyu:'十全十美', pinyin:'shí quán shí měi', meaning:'形容十分完美。'},
+    {chengyu:'百发百中', pinyin:'bǎi fā bǎi zhòng', meaning:'形容射箭或射击非常准。'},
+    {chengyu:'千变万化', pinyin:'qiān biàn wàn huà', meaning:'形容变化非常多。'},
+    {chengyu:'万紫千红', pinyin:'wàn zǐ qiān hóng', meaning:'形容百花齐放，色彩艳丽。'},
+    {chengyu:'一帆风顺', pinyin:'yì fān fēng shùn', meaning:'比喻非常顺利。'},
+    {chengyu:'一目十行', pinyin:'yì mù shí háng', meaning:'形容看书非常快。'},
+    {chengyu:'三言两语', pinyin:'sān yán liǎng yǔ', meaning:'形容说话简短。'},
+    {chengyu:'四通八达', pinyin:'sì tōng bā dá', meaning:'形容交通十分便利。'},
+    {chengyu:'七手八脚', pinyin:'qī shǒu bā jiǎo', meaning:'形容很多人一起动手。'},
+    {chengyu:'九死一生', pinyin:'jiǔ sǐ yì shēng', meaning:'形容经历很大危险性。'},
+    {chengyu:'半信半疑', pinyin:'bàn xìn bàn yí', meaning:'有点相信，又有点怀疑。'},
+    {chengyu:'七嘴八舌', pinyin:'qī zuǐ bā shé', meaning:'形容人多口杂。'},
+    {chengyu:'三言两语', pinyin:'sān yán liǎng yǔ', meaning:'形容说话简短。'},
+    {chengyu:'四面八方', pinyin:'sì miàn bā fāng', meaning:'指各个方面。'},
+    {chengyu:'五光十色', pinyin:'wǔ guāng shí sè', meaning:'形容色彩鲜艳，花样繁多。'},
+    {chengyu:'六六大顺', pinyin:'liù liù dà shùn', meaning:'祝福人家万事顺利。'},
+    {chengyu:'八仙过海', pinyin:'bā xiān guò hǎi', meaning:'比喻各自拿出本领。'},
+    {chengyu:'九牛二虎', pinyin:'jiǔ niú èr hǔ', meaning:'比喻很大的力气。'},
+    {chengyu:'十全十美', pinyin:'shí quán shí měi', meaning:'十分完美。'},
+  ],
+  2: [
+    {chengyu:'七上八下', pinyin:'qī shàng bā xià', meaning:'形容心里慌乱不安。'},
+    {chengyu:'百发百中', pinyin:'bǎi fā bǎi zhòng', meaning:'形容射箭或射击非常准。'},
+    {chengyu:'千军万马', pinyin:'qiān jūn wàn mǎ', meaning:'形容雄壮的队伍或浩大的声势。'},
+    {chengyu:'万紫千红', pinyin:'wàn zǐ qiān hóng', meaning:'形容百花齐放，色彩艳丽。'},
+    {chengyu:'一目十行', pinyin:'yì mù shí háng', meaning:'形容看书非常快。'},
+    {chengyu:'三言两语', pinyin:'sān yán liǎng yǔ', meaning:'形容说话简短。'},
+    {chengyu:'四通八达', pinyin:'sì tōng bā dá', meaning:'形容交通十分便利。'},
+    {chengyu:'五颜六色', pinyin:'wǔ yán liù sè', meaning:'形容色彩复杂或花样繁多。'},
+    {chengyu:'七手八脚', pinyin:'qī shǒu bā jiǎo', meaning:'形容很多人一起动手。'},
+    {chengyu:'九牛一毛', pinyin:'jiǔ niú yì máo', meaning:'比喻极大数量中极微小的部分。'},
+    {chengyu:'十拿九稳', pinyin:'shí ná jiǔ wěn', meaning:'比喻很有把握。'},
+    {chengyu:'半信半疑', pinyin:'bàn xìn bàn yí', meaning:'有点相信，又有点怀疑。'},
+    {chengyu:'三长两短', pinyin:'sān cháng liǎng duǎn', meaning:'指意外的灾祸或事故。'},
+    {chengyu:'五湖四海', pinyin:'wǔ hú sì hǎi', meaning:'指全国各地。'},
+    {chengyu:'七零八落', pinyin:'qī líng bā luò', meaning:'形容零落稀疏的样子。'},
+    {chengyu:'八九不离十', pinyin:'bā jiǔ bù lí shí', meaning:'表示几乎、差不多。'},
+    {chengyu:'三番五次', pinyin:'sān fān wǔ cì', meaning:'屡次、多次。'},
+    {chengyu:'五体投地', pinyin:'wǔ tǐ tóu dì', meaning:'比喻佩服到了极点。'},
+    {chengyu:'七拼八凑', pinyin:'qī píng bā còu', meaning:'形容杂乱拼凑。'},
+    {chengyu:'九牛二虎', pinyin:'jiǔ niú èr hǔ', meaning:'比喻很大的力气。'},
+    {chengyu:'十室九空', pinyin:'shí shì jiǔ kōng', meaning:'形容灾荒或战乱造成的凄凉景象。'},
+    {chengyu:'百花齐放', pinyin:'bǎi huā qí fàng', meaning:'形容艺术界的繁荣景象。'},
+    {chengyu:'千真万确', pinyin:'qiān zhēn wàn què', meaning:'形容情况非常确实。'},
+    {chengyu:'万无一失', pinyin:'wàn wú yī shī', meaning:'形容有绝对把握。'},
+    {chengyu:'三思而行', pinyin:'sān sī ér xíng', meaning:'指经过反复考虑然后行动。'},
+    {chengyu:'七上八下', pinyin:'qī shàng bā xià', meaning:'形容心里慌乱不安。'},
+  ],
+  3: [
+    {chengyu:'守株待兔', pinyin:'shǒu zhū dài tù', meaning:'比喻死守狭隘经验，不知变通。'},
+    {chengyu:'亡羊补牢', pinyin:'wáng yáng bǔ láo', meaning:'比喻出了问题以后想办法补救。'},
+    {chengyu:'画蛇添足', pinyin:'huà shé tiān zú', meaning:'比喻做了多余的事，反而不恰当。'},
+    {chengyu:'掩耳盗铃', pinyin:'yǎn ěr dào líng', meaning:'比喻自己欺骗自己。'},
+    {chengyu:'井底之蛙', pinyin:'jǐng dǐ zhī wā', meaning:'比喻见识狭窄的人。'},
+    {chengyu:'狐假虎威', pinyin:'hú jiǎ hǔ wēi', meaning:'比喻倚仗别人的势力欺压人。'},
+    {chengyu:'对牛弹琴', pinyin:'duì niú tán qín', meaning:'比喻对不懂道理的人讲道理。'},
+    {chengyu:'拔苗助长', pinyin:'bá miáo zhù zhǎng', meaning:'比喻违反事物发展的客观规律，急于求成。'},
+    {chengyu:'自相矛盾', pinyin:'zì xiāng máo dùn', meaning:'比喻自己的言行前后抵触。'},
+    {chengyu:'杯弓蛇影', pinyin:'bēi gōng shé yǐng', meaning:'比喻疑神疑鬼，自己吓自己。'},
+    {chengyu:'刻舟求剑', pinyin:'kè zhōu qiú jiàn', meaning:'比喻不懂事物已发展变化而仍静止地看问题。'},
+    {chengyu:'郑人买履', pinyin:'zhèng rén mǎi lǚ', meaning:'比喻只信教条，不顾实际。'},
+    {chengyu:'杞人忧天', pinyin:'qǐ rén yōu tiān', meaning:'比喻不必要的或缺乏根据的忧虑和担心。'},
+    {chengyu:'愚公移山', pinyin:'yú gōng yí shān', meaning:'比喻做事有毅力，不怕困难。'},
+    {chengyu:'精卫填海', pinyin:'jīng wèi tián hǎi', meaning:'比喻意志坚决，不畏艰难。'},
+    {chengyu:'女娲补天', pinyin:'nǚ wā bǔ tiān', meaning:'比喻有补救苍天（大局）的能力。'},
+    {chengyu:'夸父逐日', pinyin:'kuā fù zhú rì', meaning:'比喻人有宏大的志向。'},
+    {chengyu:'开天辟地', pinyin:'kāi tiān pì dì', meaning:'比喻前所未有的伟大事业。'},
+    {chengyu:'叶公好龙', pinyin:'yè gōng hào lóng', meaning:'比喻口头上说爱好某事物，实际上并不真爱好。'},
+    {chengyu:'画龙点睛', pinyin:'huà lóng diǎn jīng', meaning:'比喻在关键处加上精辟语句，使内容更加生动。'},
+    {chengyu:'九牛二虎', pinyin:'jiǔ niú èr hǔ', meaning:'比喻很大的力气。'},
+    {chengyu:'三心二意', pinyin:'sān xīn èr yì', meaning:'形容意志不坚定。'},
+    {chengyu:'七上八下', pinyin:'qī shàng bā xià', meaning:'形容心里慌乱不安。'},
+    {chengyu:'五颜六色', pinyin:'wǔ yán liù sè', meaning:'形容色彩复杂或花样繁多。'},
+  ],
+  4: [
+    {chengyu:'胸有成竹', pinyin:'xiōng yǒu chéng zhú', meaning:'比喻做事之前已经有全面的考虑。'},
+    {chengyu:'滥竽充数', pinyin:'làn yú chōng shù', meaning:'比喻没有真才实学的人混在行家里面充数。'},
+    {chengyu:'画龙点睛', pinyin:'huà lóng diǎn jīng', meaning:'比喻在关键处加上精辟语句，使内容更加生动。'},
+    {chengyu:'惊弓之鸟', pinyin:'jīng gōng zhī niǎo', meaning:'比喻受过惊吓的人遇到一点动静就害怕。'},
+    {chengyu:'井底之蛙', pinyin:'jǐng dǐ zhī wā', meaning:'比喻见识狭窄的人。'},
+    {chengyu:'狐假虎威', pinyin:'hú jiǎ hǔ wēi', meaning:'比喻倚仗别人的势力欺压人。'},
+    {chengyu:'愚公移山', pinyin:'yú gōng yí shān', meaning:'比喻做事有毅力，不怕困难。'},
+    {chengyu:'刻舟求剑', pinyin:'kè zhōu qiú jiàn', meaning:'比喻不懂事物已发展变化而仍静止地看问题。'},
+    {chengyu:'掩耳盗铃', pinyin:'yǎn ěr dào líng', meaning:'比喻自己欺骗自己。'},
+    {chengyu:'画蛇添足', pinyin:'huà shé tiān zú', meaning:'比喻做了多余的事，反而不恰当。'},
+    {chengyu:'守株待兔', pinyin:'shǒu zhū dài tù', meaning:'比喻死守狭隘经验，不知变通。'},
+    {chengyu:'亡羊补牢', pinyin:'wáng yáng bǔ láo', meaning:'比喻出了问题以后想办法补救。'},
+    {chengyu:'自相矛盾', pinyin:'zì xiāng máo dùn', meaning:'比喻自己的言行前后抵触。'},
+    {chengyu:'杯弓蛇影', pinyin:'bēi gōng shé yǐng', meaning:'比喻疑神疑鬼，自己吓自己。'},
+    {chengyu:'郑人买履', pinyin:'zhèng rén mǎi lǚ', meaning:'比喻只信教条，不顾实际。'},
+    {chengyu:'杞人忧天', pinyin:'qǐ rén yōu tiān', meaning:'比喻不必要的或缺乏根据的忧虑和担心。'},
+    {chengyu:'对牛弹琴', pinyin:'duì niú tán qín', meaning:'比喻对不懂道理的人讲道理。'},
+    {chengyu:'拔苗助长', pinyin:'bá miáo zhù zhǎng', meaning:'比喻违反事物发展的客观规律，急于求成。'},
+  ],
+  5: [
+    {chengyu:'熟能生巧', pinyin:'shú néng shēng qiǎo', meaning:'熟练了就能找到窍门。'},
+    {chengyu:'负荆请罪', pinyin:'fù jīng qǐng zuì', meaning:'主动向人认错赔礼。'},
+    {chengyu:'完璧归赵', pinyin:'wán bì guī zhào', meaning:'把原物完好地归还本人。'},
+    {chengyu:'草木皆兵', pinyin:'cǎo mù jiē bīng', meaning:'形容惊慌时疑神疑鬼。'},
+    {chengyu:'指鹿为马', pinyin:'zhǐ lù wéi mǎ', meaning:'比喻故意颠倒黑白。'},
+    {chengyu:'胸有成竹', pinyin:'xiōng yǒu chéng zhú', meaning:'比喻做事之前已有全面考虑。'},
+    {chengyu:'掩耳盗铃', pinyin:'yǎn ěr dào líng', meaning:'比喻自己欺骗自己。'},
+    {chengyu:'自相矛盾', pinyin:'zì xiāng máo dùn', meaning:'比喻自己的言行前后抵触。'},
+    {chengyu:'画蛇添足', pinyin:'huà shé tiān zú', meaning:'比喻做了多余的事，反而不恰当。'},
+    {chengyu:'守株待兔', pinyin:'shǒu zhū dài tù', meaning:'比喻死守狭隘经验，不知变通。'},
+    {chengyu:'亡羊补牢', pinyin:'wáng yáng bǔ láo', meaning:'比喻出了问题以后想办法补救。'},
+    {chengyu:'杯弓蛇影', pinyin:'bēi gōng shé yǐng', meaning:'比喻疑神疑鬼，自己吓自己。'},
+    {chengyu:'郑人买履', pinyin:'zhèng rén mǎi lǚ', meaning:'比喻只信教条，不顾实际。'},
+    {chengyu:'杞人忧天', pinyin:'qǐ rén yōu tiān', meaning:'比喻不必要的或缺乏根据的忧虑和担心。'},
+    {chengyu:'对牛弹琴', pinyin:'duì niú tán qín', meaning:'比喻对不懂道理的人讲道理。'},
+    {chengyu:'拔苗助长', pinyin:'bá miáo zhù zhǎng', meaning:'比喻违反事物发展的客观规律，急于求成。'},
+    {chengyu:'愚公移山', pinyin:'yú gōng yí shān', meaning:'比喻做事有毅力，不怕困难。'},
+    {chengyu:'精卫填海', pinyin:'jīng wèi tián hǎi', meaning:'比喻意志坚决，不畏艰难。'},
+  ],
+  6: [
+    {chengyu:'破釜沉舟', pinyin:'pò fǔ chén zhōu', meaning:'比喻下定决心，不顾一切地干到底。'},
+    {chengyu:'围魏救赵', pinyin:'wéi wèi jiù zhào', meaning:'比喻袭击敌人后方以迫使进攻之敌撤退。'},
+    {chengyu:'背水一战', pinyin:'bèi shuǐ yì zhàn', meaning:'比喻在艰难情况下跟敌人决一死战。'},
+    {chengyu:'卧薪尝胆', pinyin:'wò xīn cháng dǎn', meaning:'形容人刻苦自励，发愤图强。'},
+    {chengyu:'望梅止渴', pinyin:'wàng méi zhǐ kě', meaning:'比喻用空想安慰自己。'},
+    {chengyu:'纸上谈兵', pinyin:'zhǐ shàng tán bīng', meaning:'比喻空谈理论，不能解决实际问题。'},
+    {chengyu:'四面楚歌', pinyin:'sì miàn chǔ gē', meaning:'比喻陷入四面受敌的困境。'},
+    {chengyu:'初出茅庐', pinyin:'chū chū máo lú', meaning:'比喻刚离开家庭或学校出来工作，缺乏经验。'},
+    {chengyu:'三顾茅庐', pinyin:'sān gù máo lú', meaning:'比喻诚心诚意地邀请或拜访。'},
+    {chengyu:'指鹿为马', pinyin:'zhǐ lù wéi mǎ', meaning:'比喻故意颠倒黑白。'},
+    {chengyu:'草木皆兵', pinyin:'cǎo mù jiē bīng', meaning:'形容惊慌时疑神疑鬼。'},
+    {chengyu:'风声鹤唳', pinyin:'fēng shēng hè lì', meaning:'形容惊慌失措，自相惊扰。'},
+    {chengyu:'图穷匕见', pinyin:'tú qióng bǐ xiàn', meaning:'比喻事情发展到最后，真相或本意显露了出来。'},
+    {chengyu:'卧虎藏龙', pinyin:'wò hǔ cáng lóng', meaning:'指隐藏着未被发现的人才，也指隐藏不露的人才。'},
+    {chengyu:'投笔从戎', pinyin:'tóu bǐ cóng róng', meaning:'扔掉笔去参军。指文人从军。'},
+    {chengyu:'退避三舍', pinyin:'tuì bì sān shè', meaning:'比喻对人让步，不与相争。'},
+    {chengyu:'一鸣惊人', pinyin:'yì míng jīng rén', meaning:'比喻平时没有突出的表现，一下子做出惊人的成绩。'},
+    {chengyu:'买椟还珠', pinyin:'mǎi dú huán zhū', meaning:'比喻没有眼光，取舍不当。'},
+    {chengyu:'滥竽充数', pinyin:'làn yú chōng shù', meaning:'比喻无本领的冒充有本领的，次货冒充好货。'},
+    {chengyu:'掩耳盗铃', pinyin:'yǎn ěr dào líng', meaning:'比喻自己欺骗自己，明明掩盖不住的事情偏要想法子掩盖。'},
+    {chengyu:'刻舟求剑', pinyin:'kè zhōu qiú jiàn', meaning:'比喻拘泥不知变通，不懂得根据实际情况处理问题。'},
+    {chengyu:'守株待兔', pinyin:'shǒu zhū dài tù', meaning:'比喻死守狭隘经验，不知变通。'},
+    {chengyu:'画蛇添足', pinyin:'huà shé tiān zú', meaning:'比喻做了多余的事，反而不恰当。'},
+    {chengyu:'井底之蛙', pinyin:'jǐng dǐ zhī wā', meaning:'比喻见识狭窄的人。'},
+    {chengyu:'狐假虎威', pinyin:'hú jiǎ hǔ wēi', meaning:'比喻倚仗别人的势力欺压人。'},
+    {chengyu:'自相矛盾', pinyin:'zì xiāng máo dùn', meaning:'比喻自己的言行前后抵触。'},
+    {chengyu:'拔苗助长', pinyin:'bá miáo zhù zhǎng', meaning:'比喻违反事物发展的客观规律，急于求成。'},
+    {chengyu:'对牛弹琴', pinyin:'duì niú tán qín', meaning:'比喻对不懂道理的人讲道理。'},
+    {chengyu:'杯弓蛇影', pinyin:'bēi gōng shé yǐng', meaning:'比喻疑神疑鬼，自己吓自己。'},
+    {chengyu:'胸有成竹', pinyin:'xiōng yǒu chéng zhú', meaning:'比喻做事之前已经有全面的考虑。'},
+    {chengyu:'精卫填海', pinyin:'jīng wèi tián hǎi', meaning:'比喻意志坚决，不畏艰难。'},
+    {chengyu:'愚公移山', pinyin:'yú gōng yí shān', meaning:'比喻做事有毅力，不怕困难。'},
+    {chengyu:'夸父逐日', pinyin:'kuā fù zhú rì', meaning:'比喻人有宏大的志向或巨大的力量和气魄。'},
+    {chengyu:'女娲补天', pinyin:'nǚ wā bǔ tiān', meaning:'比喻有补救苍天（大局）的能力。'},
+    {chengyu:'神农尝草', pinyin:'shén nóng cháng cǎo', meaning:'比喻亲自体验，在实践中获得真知。'},
+    {chengyu:'大禹治水', pinyin:'dà yǔ zhì shuǐ', meaning:'比喻处理重大问题要顺应民意。'},
+    {chengyu:'后羿射日', pinyin:'hòu yì shè rì', meaning:'比喻有铲除祸患、解救民众的能力。'},
+    {chengyu:'嫦娥奔月', pinyin:'cháng é bēn yuè', meaning:'比喻女子得道升仙。'},
+    {chengyu:'盘古开天', pinyin:'pán gǔ kāi tiān', meaning:'比喻有开创性的大事业。'},
+    {chengyu:'八仙过海', pinyin:'bā xiān guò hǎi', meaning:'比喻各自拿出本领互相竞赛。'},
+    {chengyu:'七步成诗', pinyin:'qī bù chéng shī', meaning:'形容才思敏捷。'},
+    {chengyu:'望梅止渴', pinyin:'wàng méi zhǐ kě', meaning:'比喻用空想安慰自己。'},
+    {chengyu:'纸上谈兵', pinyin:'zhǐ shàng tán bīng', meaning:'比喻空谈理论，不能解决实际问题。'},
+    {chengyu:'图穷匕见', pinyin:'tú qióng bǐ xiàn', meaning:'比喻事情发展到最后，真相或本意显露了出来。'},
+    {chengyu:'卧薪尝胆', pinyin:'wò xīn cháng dǎn', meaning:'形容人刻苦自励，发愤图强。'},
+    {chengyu:'破釜沉舟', pinyin:'pò fǔ chén zhōu', meaning:'比喻下定决心，不顾一切地干到底。'},
+    {chengyu:'围魏救赵', pinyin:'wéi wèi jiù zhào', meaning:'比喻袭击敌人后方以迫使进攻之敌撤退。'},
+    {chengyu:'背水一战', pinyin:'bèi shuǐ yì zhàn', meaning:'比喻在艰难情况下跟敌人决一死战。'},
+    {chengyu:'四面楚歌', pinyin:'sì miàn chǔ gē', meaning:'比喻陷入四面受敌的困境。'},
+    {chengyu:'三顾茅庐', pinyin:'sān gù máo lú', meaning:'比喻诚心诚意地邀请或拜访。'},
+    {chengyu:'初出茅庐', pinyin:'chū chū máo lú', meaning:'比喻刚离开家庭或学校出来工作，缺乏经验。'},
+    {chengyu:'负荆请罪', pinyin:'fù jīng qǐng zuì', meaning:'主动向人认错赔礼。'},
+    {chengyu:'完璧归赵', pinyin:'wán bì guī zhào', meaning:'把原物完好地归还本人。'},
+    {chengyu:'指鹿为马', pinyin:'zhǐ lù wéi mǎ', meaning:'比喻故意颠倒黑白。'},
+    {chengyu:'草木皆兵', pinyin:'cǎo mù jiē bīng', meaning:'形容惊慌时疑神疑鬼。'},
+    {chengyu:'风声鹤唳', pinyin:'fēng shēng hè lì', meaning:'形容惊慌失措，自相惊扰。'},
+    {chengyu:'投笔从戎', pinyin:'tóu bǐ cóng róng', meaning:'扔掉笔去参军。指文人从军。'},
+    {chengyu:'退避三舍', pinyin:'tuì bì sān shè', meaning:'比喻对人让步，不与相争。'},
+    {chengyu:'一鸣惊人', pinyin:'yì míng jīng rén', meaning:'比喻平时没有突出的表现，一下子做出惊人的成绩。'},
+    {chengyu:'买椟还珠', pinyin:'mǎi dú huán zhū', meaning:'比喻没有眼光，取舍不当。'},
+  ]
+};
+
+const GRADE_HINTS = {
+  1: '古诗（五言）+ 数字成语',
+  2: '古诗（五言/七言）+ 数字成语',
+  3: '古诗（七言）+ 寓言成语 + 词',
+  4: '古诗（七言）+ 寓言成语 + 词',
+  5: '古诗（七言）+ 历史成语 + 词',
+  6: '古诗（七言）+ 历史成语 + 词',
+};
+
+function onGradeChange() {
+  const g = parseInt(document.getElementById('grade').value);
+  (document.getElementById('gradeHint')||{}).textContent = GRADE_HINTS[g];
+  saveSettingsTool('chineseTool', TOOL_FIELDS);
+}
+
+
+
+function generate() {
+  const grade = parseInt(document.getElementById('grade').value);
+  const typeShi = document.getElementById('typeShi').checked;
+  const typeCi = document.getElementById('typeCi').checked;
+  const typeChengyu = document.getElementById('typeChengyu').checked;
+  const displayMode = document.getElementById('displayMode').value;
+  const fs = document.getElementById('fontSize').value;
+  const showPinyin = document.getElementById('showPinyin').checked;
+  const showAnswer = document.getElementById('showAnswer').checked;
+
+  const gradeNum = ['','一','二','三','四','五','六'][grade] || '';
+  const titlePrefix = `第${gradeNum}年级语文`;
+
+  let html = '';
+  let totalCount = 0;
+
+  // ---- 古诗 ----
+  if (typeShi && SHI[grade]) {
+    const poems = SHI[grade];
+    totalCount += poems.length;
+    html += `<div class="sheet poem-sheet" style="font-size:${fs}">`;
+    html += `<div class="page-head"><div><span class="title">${titlePrefix}古诗积累</span><span class="sub">共 ${poems.length} 首</span></div></div>`;
+
+    if (displayMode === 'list') {
+      poems.forEach((poem, idx) => {
+        const pinyinHtml = showPinyin ? `<span class="pinyin">${poem.pinyin}</span>` : '';
+        html += `<div class="poem-card">
+          <div class="poem-title">${poem.title} ${pinyinHtml}<span class="poem-author">（${poem.author}）</span></div>
+          <div class="poem-lines">${poem.lines.map(l => `<div class="line">${l}</div>`).join('')}</div>
+        </div>`;
+      });
+    } else {
+      html += '<div class="poem-cards">';
+      poems.forEach(poem => {
+        const pinyinHtml = showPinyin ? `<div class="pinyin">${poem.pinyin}</div>` : '';
+        html += `<div class="poem-card-sm">
+          <div class="poem-title-sm">${poem.title}<span class="poem-author-sm">·${poem.author}</span></div>
+          ${pinyinHtml}
+          <div class="poem-lines-sm">${poem.lines.join('<br>')}</div>
+        </div>`;
+      });
+      html += '</div>';
+    }
+    html += '' + '</div>';
+  }
+
+  // ---- 词 ----
+  if (typeCi && CI[grade]) {
+    const ciList = CI[grade];
+    if (ciList.length > 0) {
+      totalCount += ciList.length;
+      html += `<div class="sheet ci-sheet" style="font-size:${fs}">`;
+      html += `<div class="page-head"><div><span class="title">${titlePrefix}词积累</span><span class="sub">共 ${ciList.length} 首</span></div></div>`;
+
+      if (displayMode === 'list') {
+        ciList.forEach(ci => {
+          html += `<div class="poem-card">
+            <div class="poem-title">${ci.title}·${ci.ci} <span class="poem-author">（${ci.author}）</span></div>
+            <div class="poem-lines ci-lines">${ci.lines.map(l => `<div class="line ci-line">${l}</div>`).join('')}</div>
+          </div>`;
+        });
+      } else {
+        html += '<div class="poem-cards">';
+        ciList.forEach(ci => {
+          html += `<div class="poem-card-sm">
+            <div class="poem-title-sm">${ci.title}·${ci.ci}<span class="poem-author-sm">·${ci.author}</span></div>
+            <div class="poem-lines-sm ci-lines-sm">${ci.lines.join('<br>')}</div>
+          </div>`;
+        });
+        html += '</div>';
+      }
+      html += '' + '</div>';
+    }
+  }
+
+  // ---- 成语 ----
+  if (typeChengyu && CHENGYU[grade]) {
+    const chengyuList = CHENGYU[grade];
+    totalCount += chengyuList.length;
+    html += `<div class="sheet chengyu-sheet" style="font-size:${fs}">`;
+    html += `<div class="page-head"><div><span class="title">${titlePrefix}成语积累</span><span class="sub">共 ${chengyuList.length} 个</span></div></div>`;
+
+    if (displayMode === 'list') {
+      html += '<table class="chengyu-table">';
+      html += '<tr><th>成语</th><th>拼音</th><th>释义</th></tr>';
+      chengyuList.forEach(c => {
+        html += `<tr><td class="cy-chengyu">${c.chengyu}</td><td class="cy-pinyin">${c.pinyin}</td><td class="cy-meaning">${c.meaning}</td></tr>`;
+      });
+      html += '</table>';
+    } else {
+      html += '<div class="chengyu-cards">';
+      chengyuList.forEach(c => {
+        html += `<div class="chengyu-card">
+          <div class="cy-title">${c.chengyu} <span class="cy-pinyin">${c.pinyin}</span></div>
+          <div class="cy-meaning">${c.meaning}</div>
+        </div>`;
+      });
+      html += '</div>';
+    }
+    html += '' + '</div>';
+  }
+
+  // ---- 默写自测页 ----
+  if (showAnswer) {
+    if (typeShi && SHI[grade]) {
+      const poems = SHI[grade];
+      html += `<div class="sheet poem-sheet" style="font-size:${fs}">`;
+      html += `<div class="page-head"><div><span class="title">${titlePrefix}古诗默写自测</span><span class="sub">请默写下列古诗</span></div></div>`;
+      poems.forEach(poem => {
+        html += `<div class="poem-card blank-mode">
+          <div class="poem-title">${poem.title} <span class="poem-author">（${poem.author}）</span></div>
+          <div class="poem-lines-blank">
+            ${poem.lines.map(() => `<div class="blank-line"></div>`).join('')}
+          </div>
+        </div>`;
+      });
+      html += '</div>';
+    }
+    if (typeCi && CI[grade]) {
+      const ciList = CI[grade];
+      if (ciList.length > 0) {
+        html += `<div class="sheet ci-sheet" style="font-size:${fs}">`;
+        html += `<div class="page-head"><div><span class="title">${titlePrefix}词默写自测</span><span class="sub">请默写下列词</span></div></div>`;
+        ciList.forEach(ci => {
+          html += `<div class="poem-card blank-mode">
+            <div class="poem-title">${ci.title}·${ci.ci} <span class="poem-author">（${ci.author}）</span></div>
+            <div class="poem-lines-blank">
+              ${ci.lines.map(() => `<div class="blank-line"></div>`).join('')}
+            </div>
+          </div>`;
+        });
+        html += '</div>';
+      }
+    }
+  }
+
+  document.getElementById('worksheet').innerHTML = html;
+  document.getElementById('previewInfo').innerHTML = `<b>${titlePrefix}</b> · 共 <b>${totalCount}</b> 篇${showAnswer ? '（含默写自测页）' : ''}`;
+  saveSettingsTool('chineseTool', TOOL_FIELDS);
+}
+
+function init() {
+  const saved = loadSettingsTool('chineseTool', TOOL_FIELDS);
+  (document.getElementById('grade')||{}).value = saved.grade || '3';
+  ['typeShi','typeCi','typeChengyu','displayMode','fontSize','showPinyin','showAnswer',
+   ].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el || saved[id] === undefined) return;
+    if (el.type === 'checkbox') el.checked = saved[id]; else el.value = saved[id];
+  });
+  onGradeChange();
+  generate();
+}
+
+init();
+  </script>
+
+</body>
+</html>
