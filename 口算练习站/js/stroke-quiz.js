@@ -63,8 +63,10 @@ function startQuiz() {
 function generateProblems(chars, count) {
   const problems = [];
   const used = new Set();
-
-  for (let i = 0; i < count && problems.length < count; i++) {
+  // 原循环按 count 次数抽取，抽到重复字会直接跳过，导致题数不足
+  // （如 10 题常只出 9 题）；改成抽满为止，上限 guard 防死循环
+  let guard = 0;
+  while (problems.length < count && guard++ < count * 10) {
     const charData = chars[Math.floor(Math.random() * chars.length)];
     const key = charData.char;
     if (used.has(key)) continue;
