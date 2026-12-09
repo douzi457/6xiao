@@ -1,0 +1,311 @@
+/* ============================================================
+   数学应用题 — 专属样式
+   2026-12-09 新增：读题填空式在线练习
+   配色对齐 toolbox 设计语言（砖红/赭金/深绿），暖纸底。
+   基础布局（侧栏/工具栏/进度条/结果页）走 design-system + common + quiz-v3。
+   ============================================================ */
+
+/* ============ 计时条（quiz-v3 未含此样式，从 count-quiz.css 同款补齐） ============ */
+.quiz-timer-bar {
+  height: 8px;
+  background: linear-gradient(90deg, var(--border) 0%, var(--border-strong) 100%);
+  border-radius: 4px;
+  overflow: hidden;
+  width: 120px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
+  flex-shrink: 0;
+}
+
+.quiz-timer-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-secondary) 0%, var(--accent) 100%);
+  border-radius: 4px;
+  transition: width 1s linear;
+}
+
+.quiz-timer-fill.warn {
+  background: linear-gradient(90deg, #8a6011 0%, #8a6011 100%);
+}
+
+.quiz-timer-fill.danger {
+  background: linear-gradient(90deg, #E74C3C 0%, #8d2c12 100%);
+}
+
+/* ============ 答题列表（纵向卡片，一题一行） ============ */
+.wp-quiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 8px 4px 24px;
+}
+
+.wp-q-card {
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 22px 18px;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 2px 8px rgba(178, 59, 27, 0.05);
+}
+
+.wp-q-card:hover:not(.correct):not(.wrong) {
+  border-color: #e8bda9;
+  box-shadow: 0 4px 16px rgba(178, 59, 27, 0.12);
+}
+
+.wp-q-card.correct {
+  background: linear-gradient(135deg, #e3ede6 0%, #e3ede6 100%);
+  border-color: #2c6446;
+  animation: wpCorrectBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.wp-q-card.wrong {
+  background: linear-gradient(135deg, #FADBD8 0%, #F5B7B1 100%);
+  border-color: #E74C3C;
+  animation: wpWrongShake 0.5s ease;
+}
+
+@keyframes wpCorrectBounce {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.02) rotate(-0.5deg); }
+  50% { transform: scale(0.99) rotate(0.5deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes wpWrongShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px) rotate(-0.5deg); }
+  40% { transform: translateX(5px) rotate(0.5deg); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+.wp-q-num {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 700;
+  background: var(--bg);
+  padding: 2px 10px;
+  border-radius: 10px;
+}
+
+.wp-q-text {
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--text);
+  font-weight: 500;
+  padding-right: 48px;
+}
+
+.wp-q-ask {
+  font-weight: 800;
+  color: var(--accent);
+}
+
+/* ============ 作答行 ============ */
+.wp-q-answer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.wp-q-eq {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.wp-q-input {
+  width: 120px !important;
+  height: 44px;
+  padding: 6px 10px;
+  border: 2px solid var(--border-strong);
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  background: #fbfaf5;
+  color: var(--text);
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+.wp-q-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(178, 59, 27, 0.15);
+  background: #fff;
+}
+
+.wp-q-input.correct {
+  border-color: #2c6446;
+  background: #e3ede6;
+  color: #2c6446;
+}
+
+.wp-q-input.wrong {
+  border-color: #E74C3C;
+  background: #FADBD8;
+  color: #8d2c12;
+}
+
+.wp-q-unit {
+  font-size: 15px;
+  color: var(--text-mid);
+  font-weight: 600;
+}
+
+.wp-q-check {
+  padding: 10px 24px;
+  background: linear-gradient(135deg, var(--accent) 0%, #d99a7e 100%);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 10px rgba(178, 59, 27, 0.25);
+}
+
+.wp-q-check:hover:not(.disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(178, 59, 27, 0.35);
+}
+
+.wp-q-check.disabled {
+  opacity: 0.45;
+  cursor: default;
+  box-shadow: none;
+}
+
+/* ============ 判分结果 + 算式讲解 ============ */
+.wp-q-result {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  min-height: 22px;
+}
+
+.wp-result-correct { color: #2c6446; }
+.wp-result-wrong { color: #E74C3C; }
+
+.wp-q-solution {
+  display: none;
+  margin-top: 10px;
+  background: var(--accent-light);
+  border-left: 4px solid var(--accent-yellow);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--text-mid);
+}
+
+.wp-q-solution.show { display: block; }
+
+.wp-sol-line { margin: 2px 0; }
+
+.wp-sol-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1px 8px;
+  margin-right: 8px;
+}
+
+/* ============ 错题回顾（结果页） ============ */
+.wp-wrong-list {
+  max-width: 640px;
+  margin: 24px auto 0;
+  text-align: left;
+  background: #fff;
+  border-radius: 18px;
+  border: 2px solid var(--border);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.wp-wrong-list h3 {
+  font-size: 16px;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+
+.wp-wrong-item {
+  padding: 14px 6px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.wp-wrong-item:last-child { border-bottom: none; }
+
+.wp-wrong-head {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.wp-wrong-idx {
+  color: var(--text-muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.wp-wrong-text {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.wp-wrong-detail {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--text-mid);
+  font-variant-numeric: tabular-nums;
+}
+
+.wp-wrong-your {
+  color: #E74C3C;
+  text-decoration: line-through;
+  font-weight: 600;
+}
+
+.wp-wrong-arrow { color: var(--text-muted); }
+
+.wp-wrong-right {
+  color: #2c6446;
+  font-weight: 700;
+}
+
+.wp-wrong-solution {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-mid);
+  background: var(--accent-light);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+/* ============ 移动端 ============ */
+@media screen and (max-width: 768px) {
+  .wp-quiz-list { padding: 4px 0 20px; }
+  .wp-q-card { padding: 16px 16px 14px; }
+  .wp-q-text { font-size: 16px; padding-right: 40px; }
+  .wp-q-input { width: 100px !important; height: 42px; font-size: 17px; }
+  .wp-q-check { padding: 10px 18px; }
+  .wp-wrong-list { padding: 18px; }
+}

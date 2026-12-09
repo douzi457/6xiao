@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学应用题 · 小学练习工具箱 · 豆子实验室</title>
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/quiz-v3.css">
+<link rel="stylesheet" href="css/word-problem.css">
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <span class="m-title">数学应用题</span>
+  <a class="m-home" href="index.html">首页</a>
+</div>
+<div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<div class="sidebar">
+  <div class="sidebar-scroll">
+    <div class="dz-brand"><a href="index.html">小学练习工具箱 · 豆子实验室</a></div>
+    <a class="nav-back" href="index.html"><span class="arrow">←</span> 返回工具箱</a>
+    <h1>数学应用题</h1>
+    <p class="subtitle">读题 · 列式 · 填空 · 在线判分</p>
+
+    <div class="sgroup">
+      <label>年级</label>
+      <select id="grade" onchange="onGradeChange()">
+        <option value="1">一年级</option>
+        <option value="2" selected>二年级</option>
+        <option value="3">三年级</option>
+        <option value="4">四年级</option>
+        <option value="5">五年级</option>
+        <option value="6">六年级</option>
+      </select>
+      <p class="hint" id="gradeHint">加减 + 表内乘除应用题：分组、平均分</p>
+    </div>
+
+    <div class="sgroup">
+      <label>题数</label>
+      <select id="count">
+        <option value="5">5 题</option>
+        <option value="10" selected>10 题</option>
+      </select>
+    </div>
+
+    <div class="sgroup">
+      <label>限时</label>
+      <select id="timeLimit">
+        <option value="0" selected>不限时</option>
+        <option value="120">2 分钟</option>
+        <option value="180">3 分钟</option>
+        <option value="300">5 分钟</option>
+        <option value="600">10 分钟</option>
+      </select>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sgroup">
+      <label>怎么做</label>
+      <p class="hint">读懂题目后，在横线处填上得数，点「确定」或按回车判分；答完会显示思路和算式讲解，交卷后可以看错题回顾。</p>
+    </div>
+
+  </div>
+  <div class="sidebar-bottom">
+    <button class="btn-gen" id="startBtn" onclick="startQuiz()">⚡ 开始练习</button>
+  </div>
+</div>
+
+<div class="main">
+  <div class="toolbar-v2" id="quizToolbar" style="display:none">
+    <span class="info" id="quizProgress" style="font-variant-numeric:tabular-nums;font-weight:600;min-width:70px">0 / 0</span>
+    <div class="quiz-progress-bar">
+      <div class="quiz-progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+    <div class="quiz-timer-bar">
+      <div class="quiz-timer-fill" id="timerFill" style="width:100%"></div>
+    </div>
+    <span class="info" id="timerText" style="font-variant-numeric:tabular-nums;font-weight:700;min-width:52px;text-align:right;color:var(--accent)">不限时</span>
+    <button class="btn-print" id="submitBtn" onclick="submitQuiz()">✓ 交卷</button>
+  </div>
+  <div class="preview-wrap" id="quizArea">
+    <div class="empty-state">
+      <h2>选择年级，点击「开始练习」</h2>
+      <p>读懂题目，填上得数，马上知道对不对</p>
+    </div>
+  </div>
+<div class="dz-footer">
+  <p class="dz-produced">豆子实验室出品</p>
+  <nav class="dz-links" aria-label="友情链接">
+    <span class="dz-links-title">友情链接</span>
+    <a href="https://douzi666.com.cn">豆子实验室</a>
+    <a href="https://tools.douzi666.com.cn">7 工具站</a>
+    <a href="https://hbdc.douzi666.com.cn">河北地情通</a>
+    <span class="dz-self">小学练习工具箱</span>
+    <a href="https://colour.douzi666.com.cn">传统色色卡</a>
+    <a href="https://avatar.douzi666.com.cn">头像工坊</a>
+    <a href="https://toolbox.douzi666.com.cn">小知工具箱</a>
+    <span class="dz-self">考试报名一站通（即将上线）</span>
+  </nav>
+</div>
+</div>
+<script src="js/word-problem.js"></script>
+</body>
+</html>

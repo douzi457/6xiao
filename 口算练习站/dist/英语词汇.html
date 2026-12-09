@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>英语词汇积累 · 小学3-6年级</title>
+<title>英语词汇积累 · 小学练习工具箱 · 豆子实验室</title>
 <style>/* ============================================================
    小学数学练习站 — 设计系统 v3（统一变量源）
    配色：toolbox 设计语言（2026-12-08 定，8 站统一）
@@ -108,6 +108,19 @@ footer {
 footer p {
   margin: 0;
 }
+
+/* ---- 豆子实验室统一品牌 + 友链页脚（2026-12-09，8 站统一） ---- */
+.dz-brand { margin-bottom: 10px; font-size: 14px; font-weight: 700; line-height: 1.5; }
+.dz-brand a { color: var(--accent); text-decoration: none; }
+.dz-brand a:hover { text-decoration: underline; }
+.dz-footer { flex-shrink: 0; border-top: 2px solid var(--border); background: var(--bg-card); padding: 12px 28px 14px; text-align: center; }
+.dz-produced { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--text); }
+.dz-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; font-size: 13px; line-height: 1.8; }
+.dz-links-title { font-weight: 700; color: var(--text-mid); }
+.dz-links a { color: var(--accent); text-decoration: none; }
+.dz-links a:hover { text-decoration: underline; }
+.dz-self { color: var(--text-muted); }
+@media print { .dz-footer, .dz-brand { display: none !important; } }
 </style>
 <style>/* ============================================================
    小学数学练习站 — 公共样式（工具页侧边栏、预览区等）
@@ -1584,6 +1597,7 @@ select:focus, input:focus {
 <div class="sidebar-overlay"></div>
 <div class="sidebar">
   <div class="sidebar-scroll">
+    <div class="dz-brand"><a href="index.html">小学练习工具箱 · 豆子实验室</a></div>
     <a class="nav-back" href="index.html"><span class="arrow">←</span> 返回工具箱</a>
     <h1>英语词汇积累</h1>
     <p class="subtitle">应知应会词汇表 · 按年级整理</p>
@@ -1644,8 +1658,21 @@ select:focus, input:focus {
       </div>
     </div>
   </div>
+<div class="dz-footer">
+  <p class="dz-produced">豆子实验室出品</p>
+  <nav class="dz-links" aria-label="友情链接">
+    <span class="dz-links-title">友情链接</span>
+    <a href="https://douzi666.com.cn">豆子实验室</a>
+    <a href="https://tools.douzi666.com.cn">7 工具站</a>
+    <a href="https://hbdc.douzi666.com.cn">河北地情通</a>
+    <span class="dz-self">小学练习工具箱</span>
+    <a href="https://colour.douzi666.com.cn">传统色色卡</a>
+    <a href="https://avatar.douzi666.com.cn">头像工坊</a>
+    <a href="https://toolbox.douzi666.com.cn">小知工具箱</a>
+    <span class="dz-self">考试报名一站通（即将上线）</span>
+  </nav>
 </div>
-
+</div>
 <script>
 // ============================================================
 //  GRADE PRESETS — 基于义务教育数学课程标准(2022版) + 人教/北师大教材

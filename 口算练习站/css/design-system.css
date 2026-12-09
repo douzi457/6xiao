@@ -102,3 +102,16 @@ footer {
 footer p {
   margin: 0;
 }
+
+/* ---- 豆子实验室统一品牌 + 友链页脚（2026-12-09，8 站统一） ---- */
+.dz-brand { margin-bottom: 10px; font-size: 14px; font-weight: 700; line-height: 1.5; }
+.dz-brand a { color: var(--accent); text-decoration: none; }
+.dz-brand a:hover { text-decoration: underline; }
+.dz-footer { flex-shrink: 0; border-top: 2px solid var(--border); background: var(--bg-card); padding: 12px 28px 14px; text-align: center; }
+.dz-produced { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--text); }
+.dz-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; font-size: 13px; line-height: 1.8; }
+.dz-links-title { font-weight: 700; color: var(--text-mid); }
+.dz-links a { color: var(--accent); text-decoration: none; }
+.dz-links a:hover { text-decoration: underline; }
+.dz-self { color: var(--text-muted); }
+@media print { .dz-footer, .dz-brand { display: none !important; } }
