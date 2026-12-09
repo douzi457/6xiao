@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>数图形练习 · 小学练习</title>
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/quiz-v3.css">
+<link rel="stylesheet" href="css/count-quiz.css">
+<link rel="stylesheet" href="css/shape-quiz.css">
 
 </head>
 <body>
@@ -13,7 +18,7 @@
   <span class="m-title">数图形练习</span>
   <a class="m-home" href="index.html">首页</a>
 </div>
-<div class="sidebar-overlay"></div>
+<div class="sidebar-overlay" onclick="toggleSidebar()"></div>
 <div class="sidebar">
   <div class="sidebar-scroll">
     <a class="nav-back" href="index.html"><span class="arrow">←</span> 返回工具箱</a>
@@ -111,6 +116,21 @@
 </div>
 
 <script src="js/shape-quiz.js"></script>
+<script>
+// 工具函数：本页不加载 common.js，shape-quiz.js 自带 showToast/loadSettingsTool，
+// 这里只补移动端菜单开关和结果页「错题」按钮（它在 shape-quiz.js 里没定义）。
+function toggleSidebar() {
+  document.querySelector('.sidebar').classList.toggle('open');
+  document.querySelector('.sidebar-overlay').classList.toggle('show');
+  document.body.classList.toggle('sidebar-open');
+}
+// 结果页已把错题解析列在下方，按钮只负责滚动定位
+function showWrongList() {
+  const el = document.querySelector('.wrong-list');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  else if (typeof showToast === 'function') showToast('暂无错题');
+}
+</script>
 
 </body>
 </html>

@@ -438,7 +438,9 @@ function selectAnswer(qIdx, optIdx, isCorrect) {
   });
   
   const selectedBtn = document.getElementById(`opt-${qIdx}-${optIdx}`);
-  
+    // 记录所选答案，交卷时错题解析才能显示「你选了」
+  quizProblems[qIdx].selectedOption = quizProblems[qIdx].options[optIdx];
+
   if (isCorrect) {
     selectedBtn.classList.add('correct');
     card.classList.add('correct');
